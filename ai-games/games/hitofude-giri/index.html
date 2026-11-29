@@ -41,12 +41,27 @@ h1 b{color:#d5341f}
 #pauseBtn{position:fixed;top:max(8px,env(safe-area-inset-top));right:10px;z-index:4;width:42px;height:42px;display:none;
   font:900 18px/1 serif;border:2px solid #1b1714;border-radius:50%;background:rgba(255,248,234,.85);color:#1b1714;cursor:pointer}
 #pauseBtn.on{display:block}
+#skillBtn{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;width:76px;height:76px;display:none;
+  border:3px solid #1b1714;border-radius:50%;cursor:pointer;font:900 19px/1 "Yu Mincho","Hiragino Mincho ProN",serif;color:#1b1714;letter-spacing:.05em;
+  background:conic-gradient(#d5341f var(--g,0%),rgba(255,248,234,.9) 0);box-shadow:3px 3px 0 #1b1714;opacity:.75}
+#skillBtn.on{display:block}
+#skillBtn.ready{opacity:1;color:#fff8ea;animation:pulse .6s infinite alternate}
+#skillBtn.aim{background:#1b1714;color:#ffd24a;animation:none}
+@keyframes pulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.14);box-shadow:0 0 22px #d5341f}}
+.up{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;background:rgba(255,252,243,.82);border:2px solid #1b1714;border-radius:6px;
+  padding:8px 12px;width:min(480px,92vw);text-align:left;font-weight:700;font-size:clamp(13px,2.5vmin,17px)}
+.up small{grid-column:1;font-size:.8em;opacity:.75;font-weight:700}
+.up .lv{color:#d5341f;letter-spacing:.1em}
+.up button{grid-row:1/3;grid-column:2;font:inherit;font-weight:900;padding:.5em .8em;border:2px solid #1b1714;border-radius:4px;background:#d5341f;color:#fff8ea;cursor:pointer;min-width:5.2em}
+.up button:disabled{background:#cfc6b2;color:#7d766b;cursor:default}
+.coin{font-weight:900;font-size:clamp(16px,3.2vmin,24px);color:#2a7fb8}
 .newrec{color:#d5341f;font-weight:900;font-size:clamp(14px,2.8vmin,20px);letter-spacing:.2em}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 <button id="pauseBtn" aria-label="一時停止">Ⅱ</button>
+<button id="skillBtn" aria-label="奥義">奥義</button>
 
 <div class="ov on" id="titleOv">
   <h1 id="titleH">一筆<b>斬</b>り</h1>
@@ -55,10 +70,13 @@ h1 b{color:#d5341f}
     <div>① <i>なぞって線を引き</i>、指を離すと斬る</div>
     <div>② 一本でたくさん斬るほど <i>倍率アップ</i></div>
     <div>③ 線は <i>短いほど鋭い</i>（硬いスライムは短く斬る）</div>
-    <div>④ <i>爆弾</i>は斬るな。<i>60秒</i>でどこまで稼げるか</div>
+    <div>④ 硬いのは弱らせて <i>三体まとめ斬り</i>で <i>2倍</i></div>
+    <div>⑤ 斬るとたまる <i>奥義</i>で、範囲をまとめて斬る</div>
+    <div>⑥ <i>爆弾</i>は斬るな。<i>60秒</i>でどこまで稼げるか</div>
   </div>
   <button class="btn" id="startBtn">はじめる</button>
   <div class="row">
+    <button class="btn s" id="shopBtn">⚔ 強化</button>
     <button class="btn s" id="setBtn">♪ 音量</button>
     <button class="btn s" id="lbBtnT">🏆 ランキング</button>
   </div>
@@ -74,12 +92,21 @@ h1 b{color:#d5341f}
     <span>一筆の最多</span><span id="stMax">0</span>
     <span>最長の連</span><span id="stStreak">0</span>
     <span>自己ベスト</span><span id="stBest">0</span>
+    <span>もらった しずく</span><span id="stCoin" style="color:#2a7fb8">0</span>
   </div>
   <button class="btn" id="retryBtn">もう一度</button>
   <div class="row">
     <button class="btn s" id="lbBtn">🏆 ランキングに登録</button>
     <button class="btn s" id="homeBtn">題字へ</button>
   </div>
+</div>
+
+<div class="ov" id="shopOv">
+  <div class="big" style="color:#1b1714;font-size:clamp(34px,8vmin,64px)">強化</div>
+  <div class="coin" id="shopCoin">しずく 0</div>
+  <div id="shopList" style="display:grid;gap:8px"></div>
+  <div class="best">しずくは遊ぶたびに、得点に応じてもらえます</div>
+  <button class="btn s" id="shopBack">もどる</button>
 </div>
 
 <div class="ov" id="pauseOv">
@@ -102,7 +129,13 @@ const INK='#1b1714',RED='#d5341f',PAPER='#efe6d2';
 const KAN=['〇','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十'];
 const kan=n=>KAN[n]||String(n);
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
-const GAME_TIME=60;
+let GAME_TIME=60;
+const UPS=[{k:'ink',n:'墨の量',d:'線を長く引ける（1段ごとに+7%）'},{k:'sharp',n:'切れ味',d:'長い線でも鋭さが落ちにくくなる'},{k:'time',n:'持ち時間',d:'制限時間が1段ごとに+2秒'},
+  {k:'skillR',n:'奥義の広さ',d:'奥義で斬れる範囲が広がる'},{k:'skillG',n:'奥義の早さ',d:'少ない数で奥義がたまる'}];
+const UPMAX=5;
+let SAVE={coin:0,up:{}};try{SAVE=Object.assign(SAVE,JSON.parse(localStorage.getItem('hg_save')||'{}'));}catch(e){}
+SAVE.up=SAVE.up||{};const lv=k=>SAVE.up[k]||0,cost=k=>40*Math.pow(2,lv(k));
+const saveGame=()=>{try{localStorage.setItem('hg_save',JSON.stringify(SAVE));}catch(e){}};
 
 /* ---------- 画面 ---------- */
 let W=0,H=0,DPR=1,R=30,INKMAX=600,stain=null,sctx=null,paper=null;
@@ -112,7 +145,7 @@ function resize(){
   W=window.innerWidth;H=window.innerHeight;
   cv.width=W*DPR|0;cv.height=H*DPR|0;
   R=clamp(Math.min(W,H)*0.07,25,56);
-  INKMAX=0.5*(W+H);
+  INKMAX=0.5*(W+H)*(1+.07*lv('ink'));
   stain=document.createElement('canvas');stain.width=cv.width;stain.height=cv.height;sctx=stain.getContext('2d');
   makePaper();
   if(ow&&oh)for(const e of enemies){e.x*=W/ow;e.y*=H/oh;}
@@ -194,7 +227,7 @@ function noise(t,dur,f1,f2,vol,q,dest){
 }
 const SCALE=[293.66,311.13,392,440,523.25,587.33,622.25,784,880,1046.5,1174.7,1244.5,1568,1760];
 const SND={};let voiceSrc=null,soundsLoaded=false;
-const SNDNAMES=['slash_1','slash_2','slash_3','cut_1','cut_2','cut_3','splat','clang','miss','flee','bomb','boss_in','boss_down','bonus','tick','gong','timeup','ui_click','result','newrecord','bgm',
+const SNDNAMES=['slash_1','slash_2','slash_3','cut_1','cut_2','cut_3','splat','clang','miss','flee','bomb','boss_in','boss_down','bonus','tick','gong','timeup','ui_click','result','newrecord','bgm','skill','skill_ready','coin','v_skill','v_ready','v_big','v_levelup',
   'v_kamae','v_kire','v_2','v_3','v_4','v_5','v_6','v_7','v_8','v_9','v_10','v_omigoto','v_bomb','v_boss','v_bossdown','v_last','v_owari','v_newrecord','v_rank_1','v_rank_2','v_rank_3','v_rank_4','v_rank_5'];
 function loadSounds(){if(soundsLoaded||!AC)return;soundsLoaded=true;
   for(const n of SNDNAMES)fetch('assets/sfx/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,ng)=>AC.decodeAudioData(b,ok,ng))).then(buf=>{SND[n]=buf;}).catch(()=>{});}
@@ -251,6 +284,7 @@ function bgmTick(){
 let state='title',enemies=[],parts=[],pops=[],halves=[];
 let score=0,shownScore=0,timeLeft=GAME_TIME,elapsed=0,streak=0,maxStreak=0,kills=0,maxMulti=0;
 let waveT=0,hardT=0,bossAt=[24,44],shake=0,timeScale=1,hitstop=0,flash=0,lastTick=0;
+let skillG=0,skillAim=false,skillFx=null,skillWasReady=false;const skillNeed=()=>22-2*lv('skillG'),skillRad=()=>Math.min(W,H)*(.36+.04*lv('skillR'));
 let lastCall=false;let stroke=null,slashFx=null,queue=[],hintT=0,banner=null,bonusLeft=20,readyT=0,jizoT=13,jizoSeen=false;
 function addTime(n){n=Math.min(n,bonusLeft,GAME_TIME-timeLeft);if(n<=0)return 0;bonusLeft-=n;timeLeft+=n;return n;}
 let best=+(localStorage.getItem('hg_best')||0);
@@ -259,19 +293,20 @@ window.__lbScore=0;
 function reset(){
   enemies=[];parts=[];pops=[];halves=[];queue=[];stroke=null;slashFx=null;banner=null;
   score=shownScore=0;timeLeft=GAME_TIME;elapsed=0;streak=maxStreak=kills=maxMulti=0;
-  bonusLeft=20;lastCall=false;readyT=1.7;jizoT=13;jizoSeen=false;waveT=1.2;hardT=9;bossAt=[24,44];shake=0;timeScale=1;hitstop=0;flash=0;lastTick=0;hintT=6;
+  GAME_TIME=60+2*lv('time');timeLeft=GAME_TIME;INKMAX=0.5*(W+H)*(1+.07*lv('ink'));skillG=0;skillAim=false;skillFx=null;bonusLeft=20;lastCall=false;readyT=1.7;jizoT=13;jizoSeen=false;waveT=1.2;hardT=9;bossAt=[24,44];shake=0;timeScale=1;hitstop=0;flash=0;lastTick=0;hintT=6;
   sctx.clearRect(0,0,stain.width,stain.height);
 }
-function show(id){['titleOv','overOv','pauseOv'].forEach(k=>$(k).classList.toggle('on',k===id));
-  $('pauseBtn').classList.toggle('on',state==='play');}
+function show(id){['titleOv','overOv','pauseOv','shopOv'].forEach(k=>$(k).classList.toggle('on',k===id));
+  $('pauseBtn').classList.toggle('on',state==='play');$('skillBtn').classList.toggle('on',state==='play');}
 function start(){audioInit();SFX.ui();reset();state='play';bgmOn=true;show(null);spawnWave();spawnWave();voice('v_kamae',.12);}
-function toTitle(){state='title';$('bestT').textContent=best?('自己ベスト　'+best.toLocaleString()):'';show('titleOv');}
+function toTitle(){state='title';$('bestT').textContent=(best?('自己ベスト　'+best.toLocaleString()+'　／　'):'')+'しずく '+SAVE.coin.toLocaleString();show('titleOv');}
 function pause(){if(state!=='play')return;state='pause';stroke=null;$('vBgm').value=volBgm;$('vSfx').value=volSfx;show('pauseOv');}
 function resume(){audioInit();state='play';last=performance.now();show(null);}
 function gameOver(){
   state='over';stroke=null;SFX.end();
   const isNew=score>best;if(isNew){best=score;localStorage.setItem('hg_best',best);}
   window.__lbScore=score;
+  const got=Math.round(score/800);SAVE.coin+=got;saveGame();$('stCoin').textContent='+'+got.toLocaleString()+'（合計 '+SAVE.coin.toLocaleString()+'）';
   $('finalScore').textContent=score.toLocaleString();
   $('rank').textContent=score>=220000?'剣聖':score>=120000?'達人':score>=60000?'剣客':score>=20000?'浪人':'見習い';
   $('newrec').textContent=isNew?'★ 自己ベスト更新 ★':'';
@@ -283,7 +318,7 @@ function gameOver(){
 }
 
 /* ---------- 出現 ---------- */
-const area=()=>({x0:R*1.6,y0:Math.max(R*1.6,78),x1:W-R*1.6,y1:H-R*1.9});
+const area=()=>({x0:R*1.6,y0:Math.max(R*1.6,78),x1:W-R*1.6,y1:H-Math.max(R*1.9,104)});
 function freeSpot(x,y,r){for(const e of enemies){if(Math.hypot(e.x-x,e.y-y)<(e.r+r)*1.05)return false;}return true;}
 function addEnemy(type,x,y,delay){
   const T=TYPES[type],a=area(),r=R*T.size;
@@ -314,7 +349,18 @@ function spawnBoss(){const a=area();for(let k=0;k<12;k++)if(addEnemy('oni',rnd(l
   SFX.boss();banner={t:0,text:'キングスライム、現る',sub:'短い線で何度も斬れ'};shake=10;break;}}
 
 /* ---------- 線 ---------- */
-function sharpOf(len){const k=len/INKMAX;return k<.3?3:k<.62?2:1;}
+function skillPress(){if(state!=='play'||readyT>0||skillG<skillNeed()||queue.length)return;skillAim=!skillAim;SFX.ui();}
+function doSkill(x,y){
+  const rad=skillRad(),hits=enemies.filter(e=>e.age>0&&e.type!=='jizo'&&Math.hypot(e.x-x,e.y-y)<rad+e.r*.4);
+  skillAim=false;skillG=0;skillFx={x,y,r:rad,t:0};if(!play('skill'))SFX.slash(3);voice('v_skill');shake=18;flash=.3;stroke=null;
+  if(!hits.length)return;
+  hits.sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y));for(const e of hits)e.shock=true;
+  timeScale=.06;slashFx={pts:[{x,y},{x:x+1,y}],t:0,sharp:3,busy:true};
+  const gap=clamp(.7/hits.length,.035,.08);
+  hits.forEach((e,i)=>queue.push({e,pos:i,ang:rnd(0,3.14),delay:.28+i*gap,sharp:9,i,n:hits.length,skill:true}));
+  queue.push({final:true,delay:.28+hits.length*gap+.1,sharp:3,res:{k:0,base:0,big:0,x:0,y:0,skill:true}});queue.res=queue[queue.length-1].res;
+}
+function sharpOf(len){const k=len/INKMAX,b=.03*lv('sharp');return k<.3+b?3:k<.62+b?2:1;}
 const SHARPNAME=['','鈍','並','鋭'];
 function distSeg(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy;let t=l2?((px-ax)*dx+(py-ay)*dy)/l2:0;t=clamp(t,0,1);
   return [Math.hypot(px-(ax+dx*t),py-(ay+dy*t)),t];}
@@ -326,6 +372,7 @@ function hitTest(pts,e){ // 線が妖怪に当たるか。当たれば線上の�
 }
 function pDown(x,y){
   if(state!=='play'||readyT>0||queue.length||slashFx&&slashFx.busy)return;
+  if(skillAim){doSkill(x,y);return;}
   stroke={pts:[{x,y}],len:0};
 }
 function pMove(x,y){
@@ -354,14 +401,14 @@ function release(){
   timeScale=.06;
   const gap=clamp(.5/hits.length,.03,.075);
   hits.forEach((h,i)=>queue.push({...h,delay:.07+i*gap,sharp,i,n:hits.length}));
-  queue.push({final:true,delay:.07+hits.length*gap+.08,sharp,res:{k:0,base:0,x:0,y:0}});
+  queue.push({final:true,delay:.07+hits.length*gap+.08,sharp,res:{k:0,base:0,big:0,x:0,y:0}});
   queue.res=queue[queue.length-1].res;
 }
 function applyHit(q){
   const e=q.e;if(e.hp<=0)return;
   e.hp-=q.sharp;e.hurt=1;shake=Math.max(shake,4+q.i);
   if(e.hp<=0){
-    const res=queue.res||q.res;res.k++;res.base+=TYPES[e.type].score;res.x=e.x;res.y=e.y;
+    const res=queue.res||q.res;res.k++;res.base+=TYPES[e.type].score;if(TYPES[e.type].hp>1)res.big+=TYPES[e.type].score;res.x=e.x;res.y=e.y;if(!q.skill)skillG=Math.min(skillNeed(),skillG+1);
     kills++;SFX.cut(res.k-1);if(res.k===1)SFX.splat();hitstop=.035;flash=Math.min(.35,flash+.08);
     halves.push({e,ang:q.ang,t:0,vx:rnd(-20,20),vy:rnd(-30,10),rot:rnd(-1.5,1.5)});
     splat(e.x,e.y,e.r,q.ang,e.type==='oni',e.type);
@@ -376,10 +423,11 @@ function finishSlash(q){
   const r=q.res;timeScale=1;if(slashFx)slashFx.busy=false;
   if(!r.k){streak=0;return;}
   streak++;maxStreak=Math.max(maxStreak,streak);maxMulti=Math.max(maxMulti,r.k);
-  const sm=1+Math.min(streak-1,20)*.1,gain=Math.round(r.base*r.k*sm/10)*10;
+  const bigOn=r.big>0&&r.k>=3&&!r.skill;const sm=1+Math.min(streak-1,20)*.1,gain=Math.round((r.base+(bigOn?r.big:0))*r.k*sm/10)*10;
+  if(bigOn){pops.push({x:W/2,y:Math.max(120,H*.36-R*2.3),t:0,text:'大物まとめ斬り　得点2倍！',c:RED,s:1.05,big:true});SFX.bonus();}
   score+=gain;
   pops.push({x:clamp(r.x,90,W-90),y:clamp(r.y-R*1.4,110,H-40),t:0,text:'+'+gain.toLocaleString(),c:RED,s:1+Math.min(r.k,8)*.09});
-  if(!r.king){if(streak%10===0)voice('v_omigoto');else if(r.k>=2)voice('v_'+Math.min(r.k,10));}
+  if(!r.king&&!r.skill){if(bigOn&&SND.v_big)voice('v_big');else if(streak%10===0)voice('v_omigoto');else if(r.k>=2)voice('v_'+Math.min(r.k,10));}
   if(r.k>=2)pops.push({x:W/2,y:H*.36,t:0,text:kan(r.k)+'体斬り',c:INK,s:1.5+Math.min(r.k,8)*.14,big:true,sub:'×'+r.k+(streak>1?'　'+streak+'連':'')});
   if(r.k>=4){const add=r.k>=7?3:r.k>=5?2:1;const g=addTime(add);if(g>=1)pops.push({x:W/2,y:62,t:0,text:'+'+kan(Math.round(g))+'秒',c:RED,s:1});SFX.bonus();shake=Math.max(shake,12);}
 }
@@ -435,6 +483,9 @@ function update(rdt){
   for(let i=pops.length-1;i>=0;i--){pops[i].t+=rdt;if(pops[i].t>(pops[i].big?1.1:.95))pops.splice(i,1);}
   for(let i=halves.length-1;i>=0;i--){halves[i].t+=rdt;if(halves[i].t>.7)halves.splice(i,1);}
   if(banner){banner.t+=rdt;if(banner.t>2)banner=null;}
+  if(skillFx){skillFx.t+=rdt;if(skillFx.t>.7)skillFx=null;}
+  {const b=$('skillBtn'),g=state==='play'?Math.min(1,skillG/skillNeed()):0,rdy=g>=1;if(b.__g!==g||b.__a!==skillAim){b.__g=g;b.__a=skillAim;b.style.setProperty('--g',(g*100)+'%');b.classList.toggle('ready',rdy&&!skillAim);b.classList.toggle('aim',skillAim);b.textContent=skillAim?'場所を\nタップ':'奥義';b.style.fontSize=skillAim?'13px':'';b.style.whiteSpace='pre';}
+    if(rdy&&!skillWasReady){if(!play('skill_ready'))SFX.bonus();voice('v_ready',.15);pops.push({x:W/2,y:H-130,t:0,text:'奥義、準備よし！',c:RED,s:1});}skillWasReady=rdy;}
   shake=Math.max(0,shake-rdt*45);flash=Math.max(0,flash-rdt*1.6);
   shownScore+=(score-shownScore)*Math.min(1,rdt*10);
   stainFade+=rdt;if(stainFade>.35){stainFade=0;sctx.save();sctx.globalCompositeOperation='destination-out';sctx.fillStyle='rgba(0,0,0,.08)';sctx.fillRect(0,0,stain.width,stain.height);sctx.restore();}
@@ -543,6 +594,13 @@ function draw(now){
   // 斬撃
   if(slashFx){const k=clamp(slashFx.t/.45,0,1),a=slashFx.busy?1:1-k;
     brush(slashFx.pts,slashFx.bad?'#9a948a':RED,R*(.5+.5*(1-k)),true,a*.9);if(!slashFx.bad)brush(slashFx.pts,'#fff8ea',R*.14,true,a);}
+  if(skillFx){const k=skillFx.t/.7,rr=skillFx.r*(.25+.75*Math.min(1,k*3)),a=1-k;ctx.save();ctx.translate(skillFx.x,skillFx.y);
+    ctx.fillStyle=`rgba(213,52,31,${.16*a})`;ctx.beginPath();ctx.arc(0,0,rr,0,6.28);ctx.fill();ctx.strokeStyle=`rgba(213,52,31,${a})`;ctx.lineWidth=R*.28*a+2;ctx.beginPath();ctx.arc(0,0,rr,0,6.28);ctx.stroke();
+    ctx.lineCap='round';for(let i=0;i<8;i++){const an=i*2.39+.4,p=Math.min(1,Math.max(0,k*4-i*.25));if(p<=0)continue;const ox=Math.cos(an*1.7)*rr*.3,oy=Math.sin(an*1.3)*rr*.3,dx=Math.cos(an)*rr,dy=Math.sin(an)*rr;
+      ctx.strokeStyle=`rgba(213,52,31,${a})`;ctx.lineWidth=R*.2;ctx.beginPath();ctx.moveTo(ox-dx,oy-dy);ctx.lineTo(ox-dx+2*dx*p,oy-dy+2*dy*p);ctx.stroke();
+      ctx.strokeStyle=`rgba(255,248,234,${a})`;ctx.lineWidth=R*.06;ctx.stroke();}
+    ctx.restore();}
+  if(skillAim&&state==='play'){ctx.fillStyle='rgba(27,23,20,.28)';ctx.fillRect(0,0,W,H);ctx.globalAlpha=.7+.3*Math.sin(now*8);text('斬りたい場所をタップ',W/2,H*.5,Math.min(W*.075,46),'#ffd24a','center',INK);ctx.globalAlpha=1;}
   // 得点などの文字
   for(const p of pops){const k=p.t/(p.big?1.1:.95),pop=k<.12?k/.12:1,a=k>.7?(1-k)/.3:1,sz=R*.72*p.s*(.6+.4*pop);
     ctx.globalAlpha=clamp(a,0,1);text(p.text,p.x,p.y-k*R*(p.big?.3:1.1),sz,p.c,'center','#fff8ea');
@@ -588,7 +646,8 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('touchmove',e=>{if(e.target===cv)e.preventDefault();},{passive:false});
 window.addEventListener('resize',resize);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(AC)AC.suspend();}else if(AC)AC.resume();});
-window.addEventListener('keydown',e=>{if(e.key==='p'||e.key==='P'){state==='play'?pause():state==='pause'&&resume();}
+window.addEventListener('keydown',e=>{if(e.key===' '&&state==='play'){e.preventDefault();skillPress();return;}
+  if(e.key==='p'||e.key==='P'){state==='play'?pause():state==='pause'&&resume();}
   if((e.key===' '||e.key==='Enter')&&(state==='title'||state==='over'&&$('overOv').classList.contains('on'))){e.preventDefault();start();}});
 $('startBtn').onclick=start;$('retryBtn').onclick=start;
 $('pauseBtn').onclick=()=>{audioInit();pause();};
@@ -600,13 +659,22 @@ $('setBtn').onclick=()=>{audioInit();SFX.ui();state='pause';$('vBgm').value=volB
 $('vBgm').oninput=e=>{volBgm=+e.target.value;localStorage.setItem('hg_bgm',volBgm);audioInit();applyVol();if(!bgmOn){bgmOn=true;setTimeout(()=>{if(state!=='play')bgmOn=false;},2500);}};
 $('vSfx').oninput=e=>{volSfx=+e.target.value;localStorage.setItem('hg_sfx',volSfx);audioInit();applyVol();};
 $('vSfx').onchange=()=>SFX.cut(2);
+function renderShop(){$('shopCoin').textContent='しずく '+SAVE.coin.toLocaleString();const L=$('shopList');L.innerHTML='';
+  for(const u of UPS){const l=lv(u.k),mx=l>=UPMAX,c=cost(u.k),d=document.createElement('div');d.className='up';
+    d.innerHTML='<div>'+u.n+' <span class="lv">'+'●'.repeat(l)+'○'.repeat(UPMAX-l)+'</span></div><small>'+u.d+'</small>';
+    const b=document.createElement('button');b.textContent=mx?'最大':c.toLocaleString();b.disabled=mx||SAVE.coin<c;
+    b.onclick=()=>{if(SAVE.coin<c||lv(u.k)>=UPMAX)return;SAVE.coin-=c;SAVE.up[u.k]=l+1;saveGame();audioInit();if(!play('coin'))SFX.bonus();voice('v_levelup',.15);renderShop();};
+    d.appendChild(b);L.appendChild(d);}}
+$('shopBtn').onclick=()=>{audioInit();SFX.ui();renderShop();show('shopOv');};
+$('shopBack').onclick=()=>{SFX.ui();toTitle();};
+$('skillBtn').onclick=()=>{audioInit();skillPress();};
 const lbNote=()=>alert('ランキングは公式サイト（yamamu-youtube.jp）で遊ぶと使えます');
 $('lbBtn').onclick=()=>{window.LBW?LBW.gameover(window.__lbScore||0):lbNote();};
 $('lbBtnT').onclick=()=>{window.LBW?LBW.open():lbNote();};
 
 resize();toTitle();requestAnimationFrame(frame);
 // 確認用
-window.__hg={SND,get s(){return {state,score,timeLeft,enemies,kills,streak,maxMulti,W,H,INKMAX};},start,pDown,pMove,release,gameOver,
+window.__hg={SND,SAVE,doSkill,skillPress,get skill(){return [skillG,skillNeed(),skillAim];},set skill(v){skillG=v;},get s(){return {state,score,timeLeft,enemies,kills,streak,maxMulti,W,H,INKMAX};},start,pDown,pMove,release,gameOver,
   set time(v){timeLeft=v;}};
 })();
 </script>
