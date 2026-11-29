@@ -6,6 +6,9 @@
    ゲーム側:
      LBW.gameover(score)  … ゲームオーバー時に呼ぶ（名前登録→TOP10表示）
      LBW.open()           … 「🏆ランキング」ボタン等から呼ぶ（TOP10表示のみ）
+   1つのゲームに複数の枠（モード別）を持たせる場合（省略すれば今までどおり LB_GAME の1枠）:
+     LBW.gameover(score, {game:'xxx-endless', label:'無限モード'})
+     LBW.open({boards:[{game:'xxx',label:'60秒'},{game:'xxx-endless',label:'無限'}]})  … 切り替えタブつき
    バックエンドは Cloudflare Worker (chain-burst-versus) の /lb を game 別に共有。
    ============================================================ */
 (function () {
@@ -13,6 +16,8 @@
     (document.currentScript && document.currentScript.getAttribute('data-game')) || 'game')
     .toString().toLowerCase().replace(/[^a-z0-9_-]/g, '') || 'game';
   var API = 'https://chain-burst-versus.yamamu.workers.dev';
+  var cur = GAME;
+  function clean(g) { return (g || GAME).toString().toLowerCase().replace(/[^a-z0-9_-]/g, '') || GAME; }
   var NAMEKEY = 'lb_name';
 
   var css = ''
@@ -39,6 +44,9 @@
     + '.lbw-btn{border:none;border-radius:12px;cursor:pointer;font-weight:800;font-family:inherit}'
     + '.lbw-btn.main{background:linear-gradient(95deg,#ff8a3c,#ffba4c);color:#241000;padding:11px 20px;font-size:16px}'
     + '.lbw-btn.sec{background:#2b3060;color:#eaf0ff;padding:10px 18px;font-size:14px;margin-top:8px}'
+    + '#lbw-tabs{display:none;gap:8px;justify-content:center;margin:0 0 10px}'
+    + '#lbw-tabs button{border:1px solid rgba(120,140,255,.3);background:#10132e;color:#9aa6d8;border-radius:999px;padding:7px 16px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}'
+    + '#lbw-tabs button.on{background:#ff9a3c;border-color:#ff9a3c;color:#241000}'
     + '#lbw-msg{min-height:16px;font-size:13px;color:#5fe39a;margin:2px 0}';
 
   var el = null;
@@ -48,7 +56,7 @@
     el = document.createElement('div'); el.id = 'lbw-ov';
     el.innerHTML =
       '<div id="lbw-card">'
-      + '<h2>🏆 ランキング</h2><div class="lbw-sub">TOP10</div>'
+      + '<h2>🏆 ランキング</h2><div class="lbw-sub" id="lbw-sub">TOP10</div><div id="lbw-tabs"></div>'
       + '<div id="lbw-scorebox" style="display:none" class="lbw-score">スコア<b id="lbw-score">0</b></div>'
       + '<div id="lbw-reg" style="display:none"><input id="lbw-name" maxlength="12" placeholder="なまえ"><button class="lbw-btn main" id="lbw-regbtn">登録</button></div>'
       + '<div id="lbw-msg"></div>'
@@ -66,11 +74,11 @@
   function esc(s) { return ('' + s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function fetchTop() {
-    return fetch(API + '/lb/top?game=' + GAME).then(function (r) { return r.ok ? r.json() : null; })
+    return fetch(API + '/lb/top?game=' + cur).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) { return j ? (j.top || []) : null; }).catch(function () { return null; });
   }
   function postScore(name, score) {
-    return fetch(API + '/lb/submit?game=' + GAME, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, score: score }) })
+    return fetch(API + '/lb/submit?game=' + cur, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, score: score }) })
       .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
   function renderList(top, myRank, myScore) {
@@ -84,6 +92,29 @@
     }
     if (myRank && myRank > 10) html += '<div class="lbw-row you"><span class="rk">#' + myRank + '</span><span class="rn">あなた</span><span class="rs">' + Number(myScore).toLocaleString() + '</span></div>';
     wrap.innerHTML = html;
+  }
+
+  function loadList() {
+    var g = cur;
+    el.querySelector('#lbw-list').innerHTML = '<div class="lbw-empty">読み込み中…</div>';
+    fetchTop().then(function (t) { if (g === cur) renderList(t, null, null); });
+  }
+  function setBoard(opts, withTabs) {
+    opts = opts || {};
+    var boards = withTabs && opts.boards && opts.boards.length ? opts.boards : null;
+    cur = clean(boards ? boards[0].game : opts.game);
+    el.querySelector('#lbw-sub').textContent = 'TOP10' + (!boards && opts.label ? '　' + opts.label : '');
+    var tabs = el.querySelector('#lbw-tabs'); tabs.innerHTML = ''; tabs.style.display = boards ? 'flex' : 'none';
+    if (!boards) return;
+    boards.forEach(function (b, i) {
+      var t = document.createElement('button'); t.textContent = b.label || b.game; if (i === 0) t.className = 'on';
+      t.addEventListener('click', function () {
+        cur = clean(b.game);
+        Array.prototype.forEach.call(tabs.children, function (c) { c.className = c === t ? 'on' : ''; });
+        el.querySelector('#lbw-msg').textContent = ''; loadList();
+      });
+      tabs.appendChild(t);
+    });
   }
 
   var pendingScore = 0;
@@ -104,26 +135,24 @@
   }
 
   window.LBW = {
-    open: function () {
-      build(); show();
+    open: function (opts) {
+      build(); show(); setBoard(opts, true);
       el.querySelector('#lbw-reg').style.display = 'none';
       el.querySelector('#lbw-scorebox').style.display = 'none';
       el.querySelector('#lbw-msg').textContent = '';
-      el.querySelector('#lbw-list').innerHTML = '<div class="lbw-empty">読み込み中…</div>';
-      fetchTop().then(function (t) { renderList(t, null, null); });
+      loadList();
     },
-    gameover: function (score) {
+    gameover: function (score, opts) {
       score = Math.floor(Number(score)) || 0;
       pendingScore = score;
-      build(); show();
+      build(); show(); setBoard(opts, false);
       el.querySelector('#lbw-scorebox').style.display = '';
       el.querySelector('#lbw-score').textContent = score.toLocaleString();
       el.querySelector('#lbw-reg').style.display = 'flex';
       el.querySelector('#lbw-regbtn').disabled = false;
       el.querySelector('#lbw-msg').textContent = '';
       try { el.querySelector('#lbw-name').value = localStorage.getItem(NAMEKEY) || ''; } catch (e) {}
-      el.querySelector('#lbw-list').innerHTML = '<div class="lbw-empty">読み込み中…</div>';
-      fetchTop().then(function (t) { renderList(t, null, null); });
+      loadList();
     }
   };
 })();

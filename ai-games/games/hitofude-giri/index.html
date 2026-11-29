@@ -130,7 +130,7 @@ h1 b{color:#d5341f}
 </div>
 
 <script>window.LB_GAME='hitofude-giri';</script>
-<script src="/ai-games/lb-widget.js" defer></script>
+<script src="/ai-games/lb-widget.js?v=2" defer></script>
 <script>
 (()=>{'use strict';
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
@@ -329,7 +329,7 @@ function resume(){audioInit();state='play';last=performance.now();show(null);}
 function gameOver(){
   state='over';stroke=null;SFX.end();
   const E=endless(),isNew=score>(E?bestE:best);if(isNew){if(E){bestE=score;localStorage.setItem('hg_best_e',bestE);}else{best=score;localStorage.setItem('hg_best',best);}}
-  $('overSub').textContent=E?'── 無限　'+Math.floor(elapsed)+'秒 耐えた ──':'── 終 ──';$('lbBtn').style.display=E?'none':'';
+  $('overSub').textContent=E?'── 無限　'+Math.floor(elapsed)+'秒 耐えた ──':'── 終 ──';
   window.__lbScore=score;
   const qs=quests(),val={kills,multi:maxMulti,streak:maxStreak,score,king:run.king,big:run.big,silver:run.silver,nobomb:run.bomb?0:1};let qGot=0,qNew=0;
   qs.forEach((q,i)=>{if(!SAVE.daily.done[i]&&val[q.k]>=q.v){SAVE.daily.done[i]=true;qGot+=q.rew;qNew++;}});
@@ -710,8 +710,9 @@ $('shopBtn').onclick=()=>{audioInit();SFX.ui();renderShop();show('shopOv');};
 $('shopBack').onclick=()=>{SFX.ui();toTitle();};
 $('skillBtn').onclick=()=>{audioInit();skillPress();};
 const lbNote=()=>alert('ランキングは公式サイト（yamamu-youtube.jp）で遊ぶと使えます');
-$('lbBtn').onclick=()=>{window.LBW?LBW.gameover(window.__lbScore||0):lbNote();};
-$('lbBtnT').onclick=()=>{window.LBW?LBW.open():lbNote();};
+const LBE='hitofude-giri-endless';
+$('lbBtn').onclick=()=>{window.LBW?(endless()?LBW.gameover(window.__lbScore||0,{game:LBE,label:'無限モード'}):LBW.gameover(window.__lbScore||0,{game:'hitofude-giri',label:'60秒'})):lbNote();};
+$('lbBtnT').onclick=()=>{window.LBW?LBW.open({boards:[{game:'hitofude-giri',label:'60秒'},{game:LBE,label:'無限'}]}):lbNote();};
 
 resize();toTitle();requestAnimationFrame(frame);
 // 確認用
