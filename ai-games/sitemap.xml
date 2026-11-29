@@ -171,6 +171,17 @@
     </image:image>
   </url>
 
+  <url>
+    <loc>https://yamamu-youtube.jp/ai-games/play/hitofude-giri.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://yamamu-youtube.jp/ai-games/assets/ogp-hitofude-giri.png</image:loc>
+      <image:title>一筆斬り</image:title>
+    </image:image>
+  </url>
+
 
   <!-- NEON HYAKKI YAGYO 3D -->
   <url>
