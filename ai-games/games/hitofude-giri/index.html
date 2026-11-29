@@ -75,7 +75,7 @@ h1 b{color:#d5341f}
     <div>⑤ 斬るとたまる <i>奥義</i>で、範囲をまとめて斬る</div>
     <div>⑥ <i>爆弾</i>は斬るな。<i>60秒</i>でどこまで稼げるか</div>
   </div>
-  <button class="btn" id="startBtn">はじめる</button>
+  <div class="row"><button class="btn" id="startBtn">はじめる</button><button class="btn" id="endBtn" style="background:#1b1714;letter-spacing:.1em">∞ 無限</button></div>
   <div class="row">
     <button class="btn s" id="shopBtn">⚔ 強化</button>
     <button class="btn s" id="questBtn">📜 お題</button>
@@ -86,7 +86,7 @@ h1 b{color:#d5341f}
 </div>
 
 <div class="ov" id="overOv">
-  <div class="sub">── 終 ──</div>
+  <div class="sub" id="overSub">── 終 ──</div>
   <div class="row"><div class="big" id="finalScore">0</div><div class="rank" id="rank">見習い</div></div>
   <div class="newrec" id="newrec"></div>
   <div class="stats">
@@ -308,25 +308,28 @@ let score=0,shownScore=0,timeLeft=GAME_TIME,elapsed=0,streak=0,maxStreak=0,kills
 let waveT=0,hardT=0,bossAt=[24,44],shake=0,timeScale=1,hitstop=0,flash=0,lastTick=0;
 let skillG=0,skillAim=false,skillFx=null,skillWasReady=false;const skillNeed=()=>22-2*lv('skillG'),skillRad=()=>Math.min(W,H)*(.36+.04*lv('skillR'));
 let lastCall=false;let stroke=null,fxs=[],queue=[],hintT=0,banner=null,bonusLeft=20,readyT=0,jizoT=13,jizoSeen=false;
-function addTime(n){n=Math.min(n,bonusLeft,GAME_TIME-timeLeft);if(n<=0)return 0;bonusLeft-=n;timeLeft+=n;return n;}
-let best=+(localStorage.getItem('hg_best')||0);
+function addTime(n){if(endless())return 0;n=Math.min(n,bonusLeft,GAME_TIME-timeLeft);if(n<=0)return 0;bonusLeft-=n;timeLeft+=n;return n;}
+let best=+(localStorage.getItem('hg_best')||0),bestE=+(localStorage.getItem('hg_best_e')||0);
+let mode='time',lives=5,hurtT=0;const LIFEMAX=5,endless=()=>mode==='endless';
+function loseLife(x,y,t){if(hurtT>0||lives<=0)return;lives--;hurtT=1.5;flash=Math.max(flash,.3);shake=Math.max(shake,14);pops.push({x:clamp(x,110,W-110),y,t:0,text:t+' 体力−1',c:RED,s:1});}
 window.__lbScore=0;
 
 function reset(){
   enemies=[];parts=[];pops=[];halves=[];queue=[];stroke=null;fxs=[];banner=null;
   score=shownScore=0;timeLeft=GAME_TIME;elapsed=0;streak=maxStreak=kills=maxMulti=0;run={king:0,big:0,bomb:0,silver:0};
-  GAME_TIME=60+2*lv('time');timeLeft=GAME_TIME;INKMAX=0.5*(W+H)*(1+.07*lv('ink'));skillG=0;skillAim=false;skillFx=null;bonusLeft=20;lastCall=false;readyT=1.7;jizoT=13;jizoSeen=false;waveT=1.2;hardT=9;bossAt=[24,44];shake=0;timeScale=1;hitstop=0;flash=0;lastTick=0;hintT=6;
+  GAME_TIME=60+2*lv('time');timeLeft=GAME_TIME;INKMAX=0.5*(W+H)*(1+.07*lv('ink'));skillG=0;skillAim=false;skillFx=null;bonusLeft=20;lastCall=false;readyT=1.7;jizoT=13;jizoSeen=false;waveT=1.2;hardT=9;bossAt=endless()?[30]:[24,44];lives=LIFEMAX;hurtT=0;if(endless())timeLeft=1e6;shake=0;timeScale=1;hitstop=0;flash=0;lastTick=0;hintT=6;
   sctx.clearRect(0,0,stain.width,stain.height);
 }
 function show(id){['titleOv','overOv','pauseOv','shopOv','questOv'].forEach(k=>$(k).classList.toggle('on',k===id));
   $('pauseBtn').classList.toggle('on',state==='play');$('skillBtn').classList.toggle('on',state==='play');}
-function start(){audioInit();SFX.ui();reset();state='play';bgmOn=true;show(null);spawnWave();spawnWave();voice('v_kamae',.12);}
-function toTitle(){state='title';$('bestT').textContent=(SAVE.dan?kan(SAVE.dan)+'段　／　':'')+(best?('自己ベスト　'+best.toLocaleString()+'　／　'):'')+'しずく '+SAVE.coin.toLocaleString();show('titleOv');}
+function start(m){if(typeof m==='string')mode=m;audioInit();SFX.ui();reset();state='play';bgmOn=true;show(null);spawnWave();spawnWave();voice('v_kamae',.12);}
+function toTitle(){state='title';$('bestT').textContent=(SAVE.dan?kan(SAVE.dan)+'段　／　':'')+(best?('自己ベスト　'+best.toLocaleString()+'　／　'):'')+(bestE?('無限　'+bestE.toLocaleString()+'　／　'):'')+'しずく '+SAVE.coin.toLocaleString();show('titleOv');}
 function pause(){if(state!=='play')return;state='pause';stroke=null;$('vBgm').value=volBgm;$('vSfx').value=volSfx;show('pauseOv');}
 function resume(){audioInit();state='play';last=performance.now();show(null);}
 function gameOver(){
   state='over';stroke=null;SFX.end();
-  const isNew=score>best;if(isNew){best=score;localStorage.setItem('hg_best',best);}
+  const E=endless(),isNew=score>(E?bestE:best);if(isNew){if(E){bestE=score;localStorage.setItem('hg_best_e',bestE);}else{best=score;localStorage.setItem('hg_best',best);}}
+  $('overSub').textContent=E?'── 無限　'+Math.floor(elapsed)+'秒 耐えた ──':'── 終 ──';$('lbBtn').style.display=E?'none':'';
   window.__lbScore=score;
   const qs=quests(),val={kills,multi:maxMulti,streak:maxStreak,score,king:run.king,big:run.big,silver:run.silver,nobomb:run.bomb?0:1};let qGot=0,qNew=0;
   qs.forEach((q,i)=>{if(!SAVE.daily.done[i]&&val[q.k]>=q.v){SAVE.daily.done[i]=true;qGot+=q.rew;qNew++;}});
@@ -336,7 +339,7 @@ function gameOver(){
   $('finalScore').textContent=score.toLocaleString();
   $('rank').textContent=score>=220000?'剣聖':score>=120000?'達人':score>=60000?'剣客':score>=20000?'浪人':'見習い';
   $('newrec').textContent=isNew?'★ 自己ベスト更新 ★':'';
-  $('stKills').textContent=kills+' 体';$('stMax').textContent=maxMulti+' 体';$('stStreak').textContent=maxStreak+' 連';$('stBest').textContent=best.toLocaleString();
+  $('stKills').textContent=kills+' 体';$('stMax').textContent=maxMulti+' 体';$('stStreak').textContent=maxStreak+' 連';$('stBest').textContent=(E?bestE:best).toLocaleString();
   const rk=score>=220000?5:score>=120000?4:score>=60000?3:score>=20000?2:1;
   setTimeout(()=>{if(state==='over'){show('overOv');play('result',{vol:.8});}},1100);
   setTimeout(()=>{if(state==='over')voice('v_rank_'+rk);},2300);
@@ -350,13 +353,13 @@ function addEnemy(type,x,y,delay){
   const T=TYPES[type],a=area(),r=R*T.size;
   x=clamp(x,a.x0+(r-R),a.x1-(r-R));y=clamp(y,a.y0+(r-R),a.y1-(r-R));
   if(!freeSpot(x,y,r))return false;
-  enemies.push({type,x,y,r,hp:T.hp,max:T.hp,life:T.life,age:-(delay||0),vx:rnd(-9,9),vy:rnd(-7,7),ph:rnd(0,6.28),hurt:0,mark:false,seed:Math.random()});
+  enemies.push({type,x,y,r,hp:T.hp,max:T.hp,life:T.life*(endless()?Math.max(.5,1.3-elapsed/320):1),age:-(delay||0),vx:rnd(-9,9),vy:rnd(-7,7),ph:rnd(0,6.28),hurt:0,mark:false,seed:Math.random()});
   return true;
 }
 function weakType(){const p=Math.random(),k=clamp(elapsed/60,0,1);return p<.12+.22*k?'kasa':p<.56?'chochin':'onibi';}
 function spawnWave(){
   if(enemies.length>=clamp(W*H/(R*R*20),14,30))return;
-  const a=area(),n=clamp(3+Math.floor(rnd(0,2.5+elapsed/9)),3,9);
+  const a=area(),n=clamp(3+Math.floor(rnd(0,2.5+elapsed/(endless()?18:9))),3,9);
   const cx=rnd(a.x0,a.x1),cy=rnd(a.y0,a.y1),kind=Math.floor(rnd(0,4)),ang=rnd(0,6.28),sp=R*rnd(2.5,3.1);
   for(let i=0;i<n;i++){
     let x,y,t=i-(n-1)/2;
@@ -416,10 +419,10 @@ function release(){
   for(const e of enemies){if(e.age<=0)continue;if(e.hp-(e.pend||0)<=0){if(hitTest(s.pts,e))dup=true;continue;}const h=hitTest(s.pts,e);if(h)hits.push({e,pos:h.pos,ang:h.ang});}
   hits.sort((a,b)=>a.pos-b.pos);
   const jz=hits.filter(h=>h.e.type==="jizo");
-  if(jz.length){run.bomb++;fxs.push({pts:s.pts,t:0,sharp:1,busy:false,bad:true});SFX.bomb();shake=22;flash=.45;hitstop=.08;streak=0;timeLeft=Math.max(0,timeLeft-3);
+  if(jz.length){run.bomb++;fxs.push({pts:s.pts,t:0,sharp:1,busy:false,bad:true});SFX.bomb();shake=22;flash=.45;hitstop=.08;streak=0;if(endless())loseLife(jz[0].e.x,jz[0].e.y-jz[0].e.r*2.4,'ドカン！');else timeLeft=Math.max(0,timeLeft-3);
     for(const h of jz){const e=h.e;enemies.splice(enemies.indexOf(e),1);
       for(let i=0;i<26;i++)parts.push({x:e.x,y:e.y,vx:rnd(-420,420),vy:rnd(-420,420),t:0,life:rnd(.3,.75),r:rnd(3,e.r*.38),c:Math.random()<.55?"#ff9a2e":"#3a3532"});
-      pops.push({x:clamp(e.x,110,W-110),y:e.y-e.r*1.5,t:0,text:"ドカン！ −三秒",c:RED,s:1.15});}return;}
+      pops.push({x:clamp(e.x,110,W-110),y:e.y-e.r*1.5,t:0,text:endless()?"":"ドカン！ −三秒",c:RED,s:1.15});}return;}
   for(const h of hits)h.e.shock=true;
   const fx={pts:s.pts,t:0,sharp,busy:hits.length>0};fxs.push(fx);
   SFX.slash(sharp);hintT=0;
@@ -439,7 +442,7 @@ function applyHit(q){
     halves.push({e,ang:q.ang,t:0,vx:rnd(-20,20),vy:rnd(-30,10),rot:rnd(-1.5,1.5)});
     splat(e.x,e.y,e.r,q.ang,e.type==='oni',e.type);
     enemies.splice(enemies.indexOf(e),1);
-    if(e.type==='oni'){shake=22;const g=addTime(5);pops.push({x:e.x,y:e.y-e.r,t:0,text:'キング討伐'+(g>=1?' +'+kan(Math.round(g))+'秒':''),c:RED,s:1.3});SFX.bonus();SFX.bossDown();res.king=true;run.king++;}
+    if(e.type==='oni'){shake=22;const g=addTime(5);pops.push({x:e.x,y:e.y-e.r,t:0,text:'キング討伐'+(g>=1?' +'+kan(Math.round(g))+'秒':''),c:RED,s:1.3});SFX.bonus();SFX.bossDown();res.king=true;run.king++;if(endless()&&lives<LIFEMAX){lives++;pops.push({x:e.x,y:e.y-e.r*1.6,t:0,text:'体力 +1',c:RED,s:1.1});}}
   }else{
     e.shock=false;SFX.clang();for(let i=0;i<7;i++)parts.push({x:e.x,y:e.y,vx:rnd(-200,200),vy:rnd(-220,120),t:0,life:.35,r:rnd(2,e.r*.14),c:Math.random()<.4?'#fff8ea':COL[e.type]});
     pops.push({x:e.x,y:e.y-e.r,t:0,text:q.sharp===1?'硬い！短く斬れ':'あと'+kan(Math.ceil(e.hp))+'',c:INK,s:.75});
@@ -480,16 +483,16 @@ function update(rdt){
   const dt=rdt*timeScale;
   if(state==='play'){
     if(readyT>0){readyT-=rdt;if(readyT<=0){SFX.gong();}}
-    else{timeLeft-=dt;elapsed+=dt;hintT-=dt;}
+    else{if(!endless())timeLeft-=dt;elapsed+=dt;hintT-=dt;hurtT-=rdt;}
     if(readyT>0){}else
     {
     if(timeLeft<=10&&!lastCall){lastCall=true;voice('v_last');pops.push({x:W/2,y:H*.3,t:0,text:'残り十秒',c:RED,s:1.5,big:true});}
     if(timeLeft<=5&&Math.ceil(timeLeft)!==lastTick){lastTick=Math.ceil(timeLeft);if(timeLeft>0)SFX.tick();}
-    waveT-=dt;if(waveT<=0){spawnWave();waveT=lerp(1.5,.8,clamp(elapsed/45,0,1))*(enemies.length<5?.45:1);}
+    waveT-=dt;if(waveT<=0){spawnWave();waveT=(endless()?lerp(1.9,.75,clamp(elapsed/120,0,1)):lerp(1.5,.8,clamp(elapsed/45,0,1)))*(enemies.length<5?.45:1);}
     hardT-=dt;if(hardT<=0){spawnHard();hardT=lerp(8,4.2,clamp(elapsed/55,0,1));}
     jizoT-=dt;if(jizoT<=0){spawnJizo();jizoT=lerp(7,4,clamp(elapsed/55,0,1));}
-    if(bossAt.length&&elapsed>=bossAt[0]){bossAt.shift();spawnBoss();}
-    if(timeLeft<=0&&!queue.length){timeLeft=0;gameOver();}
+    if(bossAt.length&&elapsed>=bossAt[0]){bossAt.shift();spawnBoss();if(endless())bossAt.push(elapsed+35);}
+    if(endless()){if(lives<=0&&!queue.length)gameOver();}else if(timeLeft<=0&&!queue.length){timeLeft=0;gameOver();}
     }
   }
   const a=area();
@@ -499,7 +502,7 @@ function update(rdt){
     if(e.x<a.x0||e.x>a.x1)e.vx*=-1,e.x=clamp(e.x,a.x0,a.x1);
     if(e.y<a.y0||e.y>a.y1)e.vy*=-1,e.y=clamp(e.y,a.y0,a.y1);
     if(state==='play'&&e.age>e.life&&!queue.length){
-      enemies.splice(i,1);if(e.type==='jizo'){for(let k=0;k<6;k++)parts.push({x:e.x,y:e.y,vx:rnd(-60,60),vy:rnd(-90,-10),t:0,life:.5,r:rnd(2,5),c:'rgba(27,23,20,.2)'});continue;}SFX.flee();
+      enemies.splice(i,1);if(e.type==='jizo'){for(let k=0;k<6;k++)parts.push({x:e.x,y:e.y,vx:rnd(-60,60),vy:rnd(-90,-10),t:0,life:.5,r:rnd(2,5),c:'rgba(27,23,20,.2)'});continue;}SFX.flee();if(endless())loseLife(e.x,e.y-e.r,'逃げられた！');
       for(let k=0;k<8;k++)parts.push({x:e.x,y:e.y,vx:rnd(-90,90),vy:rnd(-140,-20),t:0,life:.5,r:rnd(3,e.r*.3),c:'rgba(27,23,20,.35)'});
       if(streak>1){pops.push({x:e.x,y:e.y,t:0,text:'逃げられた…連が半分に',c:INK,s:.75});streak=Math.floor(streak/2);}
     }
@@ -602,7 +605,7 @@ function draw(now){
   ctx.drawImage(stain,0,0,W,H);
   // 残り時間の大きな薄い数字
   if(state==='play'||state==='pause'){
-    const tl=Math.ceil(timeLeft),warn=timeLeft<=10;
+    const tl=endless()?Math.floor(elapsed):Math.ceil(timeLeft),warn=endless()?lives<=1:timeLeft<=10;
     text(String(tl),W/2,H*.52,Math.min(W,H)*.55,warn?`rgba(213,52,31,${.1+.05*Math.sin(now*8)})`:'rgba(27,23,20,.055)');
   }
   for(const e of enemies)drawEnemy(e,now);
@@ -644,10 +647,11 @@ function draw(now){
     if(streak>1)text(streak+'連　×'+(1+Math.min(streak-1,20)*.1).toFixed(1),14,top+fs*1.3,fs*.72,RED,'left','#fff8ea');
     // 時間の帯
     const bw=Math.min(W*.42,360),bx=W/2-bw/2,by=top-fs*.3,k=clamp(timeLeft/GAME_TIME,0,1);
+    if(endless()){const lv2=Math.max(0,lives);text('●'.repeat(lv2)+'○'.repeat(LIFEMAX-lv2),W/2,top,fs*1.05,RED,'center','#fff8ea');text(Math.floor(elapsed)+'秒',W/2,by+fs*1.25,fs*.8,INK,'center','#fff8ea');}else{
     ctx.fillStyle='rgba(27,23,20,.16)';ctx.fillRect(bx,by,bw,fs*.5);
     ctx.fillStyle=timeLeft<=10?RED:INK;ctx.fillRect(bx,by,bw*k,fs*.5);
     ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.strokeRect(bx,by,bw,fs*.5);
-    text(Math.ceil(timeLeft)+'',W/2,by+fs*1.25,fs*.9,timeLeft<=10?RED:INK,'center','#fff8ea');
+    text(Math.ceil(timeLeft)+'',W/2,by+fs*1.25,fs*.9,timeLeft<=10?RED:INK,'center','#fff8ea');}
     if(state==='play'&&hintT>0&&kills===0){ctx.globalAlpha=.55+.3*Math.sin(now*4);text('なぞって、離すと斬る',W/2,H-R*1.1,fs*.95,INK,'center','#fff8ea');ctx.globalAlpha=1;}
   }
 }
@@ -675,7 +679,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if
 window.addEventListener('keydown',e=>{if(e.key===' '&&state==='play'){e.preventDefault();skillPress();return;}
   if(e.key==='p'||e.key==='P'){state==='play'?pause():state==='pause'&&resume();}
   if((e.key===' '||e.key==='Enter')&&(state==='title'||state==='over'&&$('overOv').classList.contains('on'))){e.preventDefault();start();}});
-$('startBtn').onclick=start;$('retryBtn').onclick=start;
+$('startBtn').onclick=()=>start('time');$('endBtn').onclick=()=>start('endless');$('retryBtn').onclick=()=>start();
 $('pauseBtn').onclick=()=>{audioInit();pause();};
 $('resumeBtn').onclick=resume;
 $('quitBtn').onclick=()=>{bgmOn=false;toTitle();};$('homeBtn').onclick=()=>{bgmOn=false;toTitle();};
@@ -711,7 +715,7 @@ $('lbBtnT').onclick=()=>{window.LBW?LBW.open():lbNote();};
 
 resize();toTitle();requestAnimationFrame(frame);
 // 確認用
-window.__hg={SND,SAVE,quests,get run(){return run;},set score(v){score=v;},doSkill,skillPress,get skill(){return [skillG,skillNeed(),skillAim];},set skill(v){skillG=v;},get s(){return {state,score,timeLeft,enemies,kills,streak,maxMulti,W,H,INKMAX};},start,pDown,pMove,release,gameOver,
+window.__hg={SND,SAVE,quests,get run(){return run;},get life(){return [mode,lives,Math.floor(elapsed)];},set lives(v){lives=v;},set elapsed(v){elapsed=v;},set score(v){score=v;},doSkill,skillPress,get skill(){return [skillG,skillNeed(),skillAim];},set skill(v){skillG=v;},get s(){return {state,score,timeLeft,enemies,kills,streak,maxMulti,W,H,INKMAX};},start,pDown,pMove,release,gameOver,
   set time(v){timeLeft=v;}};
 })();
 </script>
