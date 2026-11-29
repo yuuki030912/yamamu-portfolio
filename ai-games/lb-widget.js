@@ -79,7 +79,7 @@
   }
   function postScore(name, score) {
     return fetch(API + '/lb/submit?game=' + cur, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, score: score }) })
-      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      .then(function (r) { return (r.ok || r.status === 400) ? r.json() : null; }).catch(function () { return null; });
   }
   function renderList(top, myRank, myScore) {
     var wrap = el.querySelector('#lbw-list');
@@ -125,6 +125,8 @@
     msg.style.color = '#9aa6d8'; msg.textContent = '送信中…'; btn.disabled = true;
     postScore(name, pendingScore).then(function (res) {
       btn.disabled = false;
+      if (res && res.error === 'bad name') { msg.style.color = '#ff8a8a'; msg.textContent = 'その名前は登録できません。別の名前にしてね'; return; }
+      if (res && res.name) { try { localStorage.setItem(NAMEKEY, res.name); } catch (e) {} }
       if (!res || res.error) { msg.style.color = '#ff8a8a'; msg.textContent = '送信に失敗しました🥲（接続を確認）'; return; }
       el.querySelector('#lbw-reg').style.display = 'none';
       el.querySelector('#lbw-scorebox').style.display = 'none';
