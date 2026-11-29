@@ -55,6 +55,7 @@ h1 b{color:#d5341f}
 .up button{grid-row:1/3;grid-column:2;font:inherit;font-weight:900;padding:.5em .8em;border:2px solid #1b1714;border-radius:4px;background:#d5341f;color:#fff8ea;cursor:pointer;min-width:5.2em}
 .up button:disabled{background:#cfc6b2;color:#7d766b;cursor:default}
 .coin{font-weight:900;font-size:clamp(16px,3.2vmin,24px);color:#2a7fb8}
+.up.done{opacity:.6}.up .ok{grid-row:1/3;grid-column:2;font-weight:900;color:#d5341f;font-size:1.2em;min-width:4.2em;text-align:center}
 .newrec{color:#d5341f;font-weight:900;font-size:clamp(14px,2.8vmin,20px);letter-spacing:.2em}
 </style>
 </head>
@@ -77,6 +78,7 @@ h1 b{color:#d5341f}
   <button class="btn" id="startBtn">はじめる</button>
   <div class="row">
     <button class="btn s" id="shopBtn">⚔ 強化</button>
+    <button class="btn s" id="questBtn">📜 お題</button>
     <button class="btn s" id="setBtn">♪ 音量</button>
     <button class="btn s" id="lbBtnT">🏆 ランキング</button>
   </div>
@@ -92,6 +94,7 @@ h1 b{color:#d5341f}
     <span>一筆の最多</span><span id="stMax">0</span>
     <span>最長の連</span><span id="stStreak">0</span>
     <span>自己ベスト</span><span id="stBest">0</span>
+    <span>今日のお題</span><span id="stQuest" style="color:#d5341f">0</span>
     <span>もらった しずく</span><span id="stCoin" style="color:#2a7fb8">0</span>
   </div>
   <button class="btn" id="retryBtn">もう一度</button>
@@ -105,8 +108,15 @@ h1 b{color:#d5341f}
   <div class="big" style="color:#1b1714;font-size:clamp(34px,8vmin,64px)">強化</div>
   <div class="coin" id="shopCoin">しずく 0</div>
   <div id="shopList" style="display:grid;gap:8px"></div>
-  <div class="best">しずくは遊ぶたびに、得点に応じてもらえます</div>
+  <div class="best">しずくは得点と「お題」でもらえます。修行は上限なし</div>
   <button class="btn s" id="shopBack">もどる</button>
+</div>
+
+<div class="ov" id="questOv">
+  <div class="big" style="color:#1b1714;font-size:clamp(34px,8vmin,64px)">今日のお題</div>
+  <div id="questList" style="display:grid;gap:8px"></div>
+  <div class="best" id="questNote"></div>
+  <button class="btn s" id="questBack">もどる</button>
 </div>
 
 <div class="ov" id="pauseOv">
@@ -135,6 +145,16 @@ const UPS=[{k:'ink',n:'墨の量',d:'線を長く引ける（1段ごとに+7%）
 const UPMAX=5;
 let SAVE={coin:0,up:{}};try{SAVE=Object.assign(SAVE,JSON.parse(localStorage.getItem('hg_save')||'{}'));}catch(e){}
 SAVE.up=SAVE.up||{};const lv=k=>SAVE.up[k]||0,cost=k=>40*Math.pow(2,lv(k));
+SAVE.dan=SAVE.dan||0;const danCost=()=>Math.round(150*Math.pow(1.12,SAVE.dan)/10)*10,danMul=()=>1+.02*SAVE.dan;
+const QP=[{k:'kills',t:v=>'一回の勝負で '+v+'体 斬る',v:[50,70,90]},{k:'multi',t:v=>'一筆で '+v+'体 まとめて斬る',v:[5,6,7]},{k:'streak',t:v=>v+'連 つなぐ',v:[8,12,16]},
+  {k:'score',t:v=>v.toLocaleString()+'点 とる',v:[30000,60000,100000]},{k:'king',t:v=>'キングを '+v+'体 倒す',v:[1,2,2]},{k:'big',t:v=>'大物まとめ斬りを '+v+'回 決める',v:[1,2,3]},
+  {k:'silver',t:v=>'銀のスライムを '+v+'体 斬る',v:[3,5,7]},{k:'nobomb',t:v=>'爆弾を一度も斬らずに終える',v:[1,1,1]}];
+const QREW=[60,100,150],QALL=100;
+function quests(){const d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();let h=7;for(const c of day)h=(h*31+c.charCodeAt(0))>>>0;
+  const r=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};r();
+  const pool=QP.slice(),out=[];for(let i=0;i<3;i++){const q=pool.splice(r()*pool.length|0,1)[0];out.push({k:q.k,v:q.v[i],text:q.t(q.v[i]),rew:QREW[i]});}
+  if(!SAVE.daily||SAVE.daily.d!==day)SAVE.daily={d:day,done:[false,false,false],all:false};return out;}
+let run={king:0,big:0,bomb:0,silver:0};
 const saveGame=()=>{try{localStorage.setItem('hg_save',JSON.stringify(SAVE));}catch(e){}};
 
 /* ---------- 画面 ---------- */
@@ -294,21 +314,25 @@ window.__lbScore=0;
 
 function reset(){
   enemies=[];parts=[];pops=[];halves=[];queue=[];stroke=null;fxs=[];banner=null;
-  score=shownScore=0;timeLeft=GAME_TIME;elapsed=0;streak=maxStreak=kills=maxMulti=0;
+  score=shownScore=0;timeLeft=GAME_TIME;elapsed=0;streak=maxStreak=kills=maxMulti=0;run={king:0,big:0,bomb:0,silver:0};
   GAME_TIME=60+2*lv('time');timeLeft=GAME_TIME;INKMAX=0.5*(W+H)*(1+.07*lv('ink'));skillG=0;skillAim=false;skillFx=null;bonusLeft=20;lastCall=false;readyT=1.7;jizoT=13;jizoSeen=false;waveT=1.2;hardT=9;bossAt=[24,44];shake=0;timeScale=1;hitstop=0;flash=0;lastTick=0;hintT=6;
   sctx.clearRect(0,0,stain.width,stain.height);
 }
-function show(id){['titleOv','overOv','pauseOv','shopOv'].forEach(k=>$(k).classList.toggle('on',k===id));
+function show(id){['titleOv','overOv','pauseOv','shopOv','questOv'].forEach(k=>$(k).classList.toggle('on',k===id));
   $('pauseBtn').classList.toggle('on',state==='play');$('skillBtn').classList.toggle('on',state==='play');}
 function start(){audioInit();SFX.ui();reset();state='play';bgmOn=true;show(null);spawnWave();spawnWave();voice('v_kamae',.12);}
-function toTitle(){state='title';$('bestT').textContent=(best?('自己ベスト　'+best.toLocaleString()+'　／　'):'')+'しずく '+SAVE.coin.toLocaleString();show('titleOv');}
+function toTitle(){state='title';$('bestT').textContent=(SAVE.dan?kan(SAVE.dan)+'段　／　':'')+(best?('自己ベスト　'+best.toLocaleString()+'　／　'):'')+'しずく '+SAVE.coin.toLocaleString();show('titleOv');}
 function pause(){if(state!=='play')return;state='pause';stroke=null;$('vBgm').value=volBgm;$('vSfx').value=volSfx;show('pauseOv');}
 function resume(){audioInit();state='play';last=performance.now();show(null);}
 function gameOver(){
   state='over';stroke=null;SFX.end();
   const isNew=score>best;if(isNew){best=score;localStorage.setItem('hg_best',best);}
   window.__lbScore=score;
-  const got=Math.round(score/800);SAVE.coin+=got;saveGame();$('stCoin').textContent='+'+got.toLocaleString()+'（合計 '+SAVE.coin.toLocaleString()+'）';
+  const qs=quests(),val={kills,multi:maxMulti,streak:maxStreak,score,king:run.king,big:run.big,silver:run.silver,nobomb:run.bomb?0:1};let qGot=0,qNew=0;
+  qs.forEach((q,i)=>{if(!SAVE.daily.done[i]&&val[q.k]>=q.v){SAVE.daily.done[i]=true;qGot+=q.rew;qNew++;}});
+  if(!SAVE.daily.all&&SAVE.daily.done.every(Boolean)){SAVE.daily.all=true;qGot+=QALL;}
+  const qDone=SAVE.daily.done.filter(Boolean).length;$('stQuest').textContent=qNew?'達成 '+qNew+'つ！ +'+qGot:(qDone+' / 3 達成ずみ');
+  const got=Math.round(score/800)+qGot;SAVE.coin+=got;saveGame();$('stCoin').textContent='+'+got.toLocaleString()+'（合計 '+SAVE.coin.toLocaleString()+'）';
   $('finalScore').textContent=score.toLocaleString();
   $('rank').textContent=score>=220000?'剣聖':score>=120000?'達人':score>=60000?'剣客':score>=20000?'浪人':'見習い';
   $('newrec').textContent=isNew?'★ 自己ベスト更新 ★':'';
@@ -392,7 +416,7 @@ function release(){
   for(const e of enemies){if(e.age<=0)continue;if(e.hp-(e.pend||0)<=0){if(hitTest(s.pts,e))dup=true;continue;}const h=hitTest(s.pts,e);if(h)hits.push({e,pos:h.pos,ang:h.ang});}
   hits.sort((a,b)=>a.pos-b.pos);
   const jz=hits.filter(h=>h.e.type==="jizo");
-  if(jz.length){fxs.push({pts:s.pts,t:0,sharp:1,busy:false,bad:true});SFX.bomb();shake=22;flash=.45;hitstop=.08;streak=0;timeLeft=Math.max(0,timeLeft-3);
+  if(jz.length){run.bomb++;fxs.push({pts:s.pts,t:0,sharp:1,busy:false,bad:true});SFX.bomb();shake=22;flash=.45;hitstop=.08;streak=0;timeLeft=Math.max(0,timeLeft-3);
     for(const h of jz){const e=h.e;enemies.splice(enemies.indexOf(e),1);
       for(let i=0;i<26;i++)parts.push({x:e.x,y:e.y,vx:rnd(-420,420),vy:rnd(-420,420),t:0,life:rnd(.3,.75),r:rnd(3,e.r*.38),c:Math.random()<.55?"#ff9a2e":"#3a3532"});
       pops.push({x:clamp(e.x,110,W-110),y:e.y-e.r*1.5,t:0,text:"ドカン！ −三秒",c:RED,s:1.15});}return;}
@@ -411,11 +435,11 @@ function applyHit(q){
   e.hp-=q.sharp;e.hurt=1;shake=Math.max(shake,4+q.i);
   if(e.hp<=0){
     const res=q.res;res.k++;res.base+=TYPES[e.type].score;if(TYPES[e.type].hp>1)res.big+=TYPES[e.type].score;res.x=e.x;res.y=e.y;if(!q.skill)skillG=Math.min(skillNeed(),skillG+1);
-    kills++;SFX.cut(res.k-1);if(res.k===1)SFX.splat();hitstop=.035;flash=Math.min(.35,flash+.08);
+    kills++;if(e.type==='hitotsume')run.silver++;SFX.cut(res.k-1);if(res.k===1)SFX.splat();hitstop=.035;flash=Math.min(.35,flash+.08);
     halves.push({e,ang:q.ang,t:0,vx:rnd(-20,20),vy:rnd(-30,10),rot:rnd(-1.5,1.5)});
     splat(e.x,e.y,e.r,q.ang,e.type==='oni',e.type);
     enemies.splice(enemies.indexOf(e),1);
-    if(e.type==='oni'){shake=22;const g=addTime(5);pops.push({x:e.x,y:e.y-e.r,t:0,text:'キング討伐'+(g>=1?' +'+kan(Math.round(g))+'秒':''),c:RED,s:1.3});SFX.bonus();SFX.bossDown();res.king=true;}
+    if(e.type==='oni'){shake=22;const g=addTime(5);pops.push({x:e.x,y:e.y-e.r,t:0,text:'キング討伐'+(g>=1?' +'+kan(Math.round(g))+'秒':''),c:RED,s:1.3});SFX.bonus();SFX.bossDown();res.king=true;run.king++;}
   }else{
     e.shock=false;SFX.clang();for(let i=0;i<7;i++)parts.push({x:e.x,y:e.y,vx:rnd(-200,200),vy:rnd(-220,120),t:0,life:.35,r:rnd(2,e.r*.14),c:Math.random()<.4?'#fff8ea':COL[e.type]});
     pops.push({x:e.x,y:e.y-e.r,t:0,text:q.sharp===1?'硬い！短く斬れ':'あと'+kan(Math.ceil(e.hp))+'',c:INK,s:.75});
@@ -425,8 +449,8 @@ function finishSlash(q){
   const r=q.res;timeScale=queue.length?.06:1;if(q.fx)q.fx.busy=false;
   if(!r.k){streak=0;return;}
   streak++;maxStreak=Math.max(maxStreak,streak);maxMulti=Math.max(maxMulti,r.k);
-  const bigOn=r.big>0&&r.k>=3&&!r.skill;const sm=1+Math.min(streak-1,20)*.1,gain=Math.round((r.base+(bigOn?r.big:0))*r.k*sm/10)*10;
-  if(bigOn){pops.push({x:W/2,y:Math.max(120,H*.36-R*2.3),t:0,text:'大物まとめ斬り　得点2倍！',c:RED,s:1.05,big:true});SFX.bonus();}
+  const bigOn=r.big>0&&r.k>=3&&!r.skill;const sm=1+Math.min(streak-1,20)*.1,gain=Math.round((r.base+(bigOn?r.big:0))*r.k*sm*danMul()/10)*10;
+  if(bigOn){run.big++;pops.push({x:W/2,y:Math.max(120,H*.36-R*2.3),t:0,text:'大物まとめ斬り　得点2倍！',c:RED,s:1.05,big:true});SFX.bonus();}
   score+=gain;
   pops.push({x:clamp(r.x,90,W-90),y:clamp(r.y-R*1.4,110,H-40),t:0,text:'+'+gain.toLocaleString(),c:RED,s:1+Math.min(r.k,8)*.09});
   if(!r.king&&!r.skill){if(bigOn&&SND.v_big)voice('v_big');else if(streak%10===0)voice('v_omigoto');else if(r.k>=2)voice('v_'+Math.min(r.k,10));}
@@ -666,7 +690,18 @@ function renderShop(){$('shopCoin').textContent='しずく '+SAVE.coin.toLocaleS
     d.innerHTML='<div>'+u.n+' <span class="lv">'+'●'.repeat(l)+'○'.repeat(UPMAX-l)+'</span></div><small>'+u.d+'</small>';
     const b=document.createElement('button');b.textContent=mx?'最大':c.toLocaleString();b.disabled=mx||SAVE.coin<c;
     b.onclick=()=>{if(SAVE.coin<c||lv(u.k)>=UPMAX)return;SAVE.coin-=c;SAVE.up[u.k]=l+1;saveGame();audioInit();if(!play('coin'))SFX.bonus();voice('v_levelup',.15);renderShop();};
-    d.appendChild(b);L.appendChild(d);}}
+    d.appendChild(b);L.appendChild(d);}
+  const c=danCost(),d=document.createElement('div');d.className='up';
+  d.innerHTML='<div>修行 <span class="lv">'+(SAVE.dan?kan(SAVE.dan)+'段':'無段')+'</span></div><small>得点が1段ごとに+2%（いま +'+SAVE.dan*2+'%・上限なし）</small>';
+  const b=document.createElement('button');b.textContent=c.toLocaleString();b.disabled=SAVE.coin<c;
+  b.onclick=()=>{if(SAVE.coin<c)return;SAVE.coin-=c;SAVE.dan++;saveGame();audioInit();if(!play('coin'))SFX.bonus();voice('v_levelup',.15);renderShop();};
+  d.appendChild(b);L.appendChild(d);}
+function renderQuest(){const qs=quests(),L=$('questList');L.innerHTML='';
+  qs.forEach((q,i)=>{const ok=SAVE.daily.done[i],d=document.createElement('div');d.className='up'+(ok?' done':'');
+    d.innerHTML='<div>'+q.text+'</div><small>しずく +'+q.rew+'</small><div class="ok">'+(ok?'達成':'未')+'</div>';L.appendChild(d);});
+  $('questNote').textContent='三つとも達成で さらに +'+QALL+(SAVE.daily.all?'（受取ずみ）':'')+'　／　お題は毎日かわります';}
+$('questBtn').onclick=()=>{audioInit();SFX.ui();renderQuest();show('questOv');};
+$('questBack').onclick=()=>{SFX.ui();toTitle();};
 $('shopBtn').onclick=()=>{audioInit();SFX.ui();renderShop();show('shopOv');};
 $('shopBack').onclick=()=>{SFX.ui();toTitle();};
 $('skillBtn').onclick=()=>{audioInit();skillPress();};
@@ -676,7 +711,7 @@ $('lbBtnT').onclick=()=>{window.LBW?LBW.open():lbNote();};
 
 resize();toTitle();requestAnimationFrame(frame);
 // 確認用
-window.__hg={SND,SAVE,doSkill,skillPress,get skill(){return [skillG,skillNeed(),skillAim];},set skill(v){skillG=v;},get s(){return {state,score,timeLeft,enemies,kills,streak,maxMulti,W,H,INKMAX};},start,pDown,pMove,release,gameOver,
+window.__hg={SND,SAVE,quests,get run(){return run;},set score(v){score=v;},doSkill,skillPress,get skill(){return [skillG,skillNeed(),skillAim];},set skill(v){skillG=v;},get s(){return {state,score,timeLeft,enemies,kills,streak,maxMulti,W,H,INKMAX};},start,pDown,pMove,release,gameOver,
   set time(v){timeLeft=v;}};
 })();
 </script>
