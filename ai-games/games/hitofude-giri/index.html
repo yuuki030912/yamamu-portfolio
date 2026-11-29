@@ -230,7 +230,7 @@ const SND={};let voiceSrc=null,soundsLoaded=false;
 const SNDNAMES=['slash_1','slash_2','slash_3','cut_1','cut_2','cut_3','splat','clang','miss','flee','bomb','boss_in','boss_down','bonus','tick','gong','timeup','ui_click','result','newrecord','bgm','skill','skill_ready','coin','v_skill','v_ready','v_big','v_levelup',
   'v_kamae','v_kire','v_2','v_3','v_4','v_5','v_6','v_7','v_8','v_9','v_10','v_omigoto','v_bomb','v_boss','v_bossdown','v_last','v_owari','v_newrecord','v_rank_1','v_rank_2','v_rank_3','v_rank_4','v_rank_5'];
 function loadSounds(){if(soundsLoaded||!AC)return;soundsLoaded=true;
-  for(const n of SNDNAMES)fetch('assets/sfx/'+n+'.mp3?v=2').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,ng)=>AC.decodeAudioData(b,ok,ng))).then(buf=>{SND[n]=buf;}).catch(()=>{});}
+  for(const n of SNDNAMES)fetch('assets/sfx/'+n+'.mp3?v=3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,ng)=>AC.decodeAudioData(b,ok,ng))).then(buf=>{SND[n]=buf;}).catch(()=>{});}
 const lastPlay={};
 function play(n,o){o=o||{};if(!AC||!SND[n])return null;const tn=AC.currentTime;if(lastPlay[n]&&tn-lastPlay[n]<.025)return voiceSrc||true;lastPlay[n]=tn;const src=AC.createBufferSource();src.buffer=SND[n];src.playbackRate.value=o.rate||1;
   const g=AC.createGain();g.gain.value=o.vol==null?1:o.vol;src.connect(g);g.connect(gSfx);src.start(AC.currentTime+(o.delay||0));return src;}
