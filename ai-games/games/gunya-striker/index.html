@@ -448,7 +448,7 @@ function sub(h){
   if(S.phase==='end'){S.endT-=h;if(S.endT<=0){if(S.demo)stopDemo();else if(S.clearNow)showClear();else nextAttempt();}}
 }
 // ゲーム全体の速さ。コマ数に関係なく、どの端末でも同じ速さで進む
-const SPEED_DEFAULT=65; // ％。設定の「ゲームの速さ」で変えられる
+const SPEED_DEFAULT=100; // ％。設定の「ゲームの速さ」で変えられる
 let GAME_SPEED=(+(localStorage.getItem('gunya_speed')||SPEED_DEFAULT))/100;
 function step(now){
   if(now<=lastT)return; // rAFとタイマーの時刻のずれで時間が巻き戻らないように
