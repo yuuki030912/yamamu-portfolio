@@ -87,7 +87,7 @@ const GOALX=1150,GOALTOP=G-270,KX=1092,WALLX=1046,TEEX=436,STARTX=372,BR=16;
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, wrap=a=>{a=(a+Math.PI)%TAU;if(a<0)a+=TAU;return a-Math.PI}, rnd=(a,b)=>a+Math.random()*(b-a);
-const isTouch=matchMedia('(pointer:coarse)').matches||/[?&]touch=1/.test(location.search);
+const isTouch=matchMedia('(pointer:coarse)').matches||(navigator.maxTouchPoints>0&&!matchMedia('(hover:hover)').matches)||/iPhone|iPad|Android/.test(navigator.userAgent)||/[?&]touch=1/.test(location.search);
 if(isTouch)document.body.classList.add('touch');
 
 /* ---------- 入力 ---------- */
@@ -170,7 +170,9 @@ if(isTouch){
     if(!left){setKey('twist',0);setKey('spinB',0);setKey('tuck',0);}
   };
   // iPhoneはタッチイベントで受ける（ポインターイベントはスクロールに取られて途中で切れることがある）
-  const T=(f,ev)=>e=>{for(const t of e.changedTouches)f({pointerId:'t'+t.identifier,clientX:t.clientX,clientY:t.clientY,target:e.target,preventDefault:()=>{}});
+  const T=(f,ev)=>e=>{GS.n=(GS.n||0)+1;GS.last=e.type+(skip(e)?'/skip':'')+'/'+S.mode;
+    if(e.type==='touchstart')for(const t of e.changedTouches){const c=scr2cv(t.clientX,t.clientY);GS.taps=(GS.taps||[]).concat([{x:c.x,y:c.y,t:performance.now()}]).slice(-4);}
+    for(const t of e.changedTouches)f({pointerId:'t'+t.identifier,clientX:t.clientX,clientY:t.clientY,target:e.target,preventDefault:()=>{}});
     if(S.mode==='play'&&!S.demo&&!skip(e)&&e.cancelable)e.preventDefault();};
   addEventListener('touchstart',T(gDown),{passive:false});addEventListener('touchmove',T(gMove),{passive:false});
   addEventListener('touchend',T(end),{passive:false});addEventListener('touchcancel',T(end),{passive:false});
@@ -639,6 +641,8 @@ function render(){
     drawKeeper();drawPlayer();drawBall();
     ctx.globalCompositeOperation='lighter';for(const p of parts){if(!p.add)continue;const a=p.life/p.max;ctx.globalAlpha=a;ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.size*(0.4+a*0.6),0,TAU);ctx.fill();}
     ctx.globalCompositeOperation='source-over';for(const p of parts){if(p.add)continue;ctx.globalAlpha=Math.min(1,p.life/p.max*2);ctx.fillStyle=p.col;ctx.fillRect(p.x,p.y,p.size,p.size);}
+    if(isTouch&&GS.taps){const nw=performance.now();ctx.lineWidth=4;for(const q of GS.taps){const a=(nw-q.t)/400;if(a>1)continue;ctx.globalAlpha=1-a;ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(q.x,q.y,20+50*a,0,TAU);ctx.stroke();}ctx.globalAlpha=1;}
+    if(isTouch&&GS.n&&S.mode==='play'){ctx.globalAlpha=0.6;ctx.fillStyle='#fff';ctx.font='14px sans-serif';ctx.textAlign='left';ctx.fillText('touch '+GS.n+' '+GS.last+' '+Object.values(GS.ptr).map(p=>p.mode).join(','),10,H-10);ctx.globalAlpha=1;}
     if(isTouch&&GS.trail.length>1){ctx.lineCap="round";for(let i=1;i<GS.trail.length;i++){const a=GS.trail[i-1],b=GS.trail[i],k=i/GS.trail.length;ctx.globalAlpha=k*0.8;ctx.strokeStyle="#ffd36a";ctx.lineWidth=4+10*k;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
     ctx.globalAlpha=1;for(const t of texts){ctx.globalAlpha=Math.min(1,t.life*2);txt(t.t,t.x,t.y,26,t.col,'center','#000');}ctx.globalAlpha=1;
   }
