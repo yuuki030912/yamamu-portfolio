@@ -170,10 +170,12 @@ if(isTouch){
     if(!left){setKey('twist',0);setKey('spinB',0);setKey('tuck',0);}
   };
   // iPhoneはタッチイベントで受ける（ポインターイベントはスクロールに取られて途中で切れることがある）
-  const T=(f,ev)=>e=>{const t0=e.changedTouches[0];let el=t0&&document.elementFromPoint(t0.clientX,t0.clientY);if(el&&el.nodeType!==1)el=el.parentElement;
-    const sk=!!(el&&el.closest&&el.closest('button,input,.panel.on'));
+  const inR=(id,x,y)=>{const n=$(id);if(!n||getComputedStyle(n).display==='none')return false;const r=n.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;};
+  const T=(f,ev)=>e=>{const t0=e.changedTouches[0],x=t0?t0.clientX:0,y=t0?t0.clientY:0;let el='';
+    if(inR('topbtn',x,y))el='topbtn';else for(const id of ['pTitle','pHelp','pSet','pOver'])if($(id).classList.contains('on')&&inR(id,x,y))el=id;
+    const sk=!!el;
     const tg={closest:()=>sk};
-    GS.n=(GS.n||0)+1;GS.last=e.type+(sk?'/skip:'+(el&&(el.id||el.tagName)):'')+'/'+S.mode;
+    GS.n=(GS.n||0)+1;GS.last='v11 '+e.type+(sk?' skip='+el:'')+' '+S.mode;
     if(e.type==='touchstart')for(const t of e.changedTouches){const c=scr2cv(t.clientX,t.clientY);GS.taps=(GS.taps||[]).concat([{x:c.x,y:c.y,t:performance.now()}]).slice(-4);}
     for(const t of e.changedTouches)f({pointerId:'t'+t.identifier,clientX:t.clientX,clientY:t.clientY,target:tg,preventDefault:()=>{}});
     if(S.mode==='play'&&!S.demo&&!sk&&e.cancelable)e.preventDefault();};
