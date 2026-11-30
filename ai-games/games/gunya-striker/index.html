@@ -45,7 +45,7 @@ body.touch #touch{display:block;position:absolute;inset:0;pointer-events:none;z-
       <div class="sub">〜 炎の大車輪 〜　思い通りに動かない体で、必殺シュートを決めろ</div>
       <div class="steps">① <b>トス</b>でボールを上げる　② <b>ジャンプ</b>（長押しで高く）　③ 空中で<b>回転</b>して炎をためる（1回転ごとに威力UP）　④ 足が届く瞬間に<b>キック</b>！<br>キーパーの「守備力」を上回るパワーで打ち破れ。ボールは1ラウンド3球。</div>
       <div class="keys" id="keyList"></div>
-      <div class="sub" style="color:#ffe2b0">理論上の最大パワーは <b>695</b>。どこまで近づけるか挑戦！</div>
+      <div class="sub" style="color:#ffe2b0">全11ラウンド。最終キーパーの守備力は694 ＝ 理論上の最大パワー <b>695</b> でしか破れない！</div>
       <button class="big" id="bStart">キックオフ</button>
       <button class="big" id="bDemo" style="background:linear-gradient(#6fe3ff,#2a7bff);box-shadow:0 4px 0 #123a80;margin-left:10px">お手本を見る</button>
       <div class="sub" id="bestLine" style="margin-top:8px"></div>
@@ -258,7 +258,8 @@ const ball={x:TEEX,y:G-BR,vx:0,vy:0,live:false,fire:0,gf:1,power:0,spd0:1,restT:
 const kp={x:KX,y:G-78,ty:G-78,react:0,track:false,blown:false,vx:0,vy:0,rot:0,arm:0};
 const wall={on:false,a:0,broken:0};
 const S={bestP:+(localStorage.getItem('gunya_bestP')||0),demo:false,clearNow:false,mode:'title',round:1,balls:3,phase:'ready',endT:0,result:'',best:+(localStorage.getItem('gunya_best')||0),maxP:0,ts:1,freeze:0,shake:0,liveT:0,banner:null,lastP:0,goals:0};
-const gp=r=>Math.round([40,60,90,125,165,215,275,350,440][r-1]||440*Math.pow(1.22,r-9));
+// 全11ラウンド。最終ラウンドの守備力694は、理論最大695でしか破れない
+const LAST_ROUND=11,gp=r=>[40,60,90,125,165,215,275,350,440,560,694][Math.min(r,LAST_ROUND)-1];
 function resetAttempt(){
   resetPlayer();Object.assign(ball,{x:TEEX,y:G-BR,vx:0,vy:0,live:false,fire:0,gf:1,power:0,spd0:1,restT:0,contested:false,dead:false,tossed:false});
   Object.assign(kp,{x:KX,y:G-78,ty:G-78,react:0,track:false,blown:false,vx:0,vy:0,rot:0});
@@ -373,13 +374,13 @@ function endAttempt(res,msg){
   else if(res==='miss')sfx('miss');
 }
 function nextAttempt(){
-  if(S.result==='goal'){S.round++;S.balls=3;}
+  if(S.result==='goal'){if(S.round>=LAST_ROUND){showClear();return;}S.round++;S.balls=3;}
   else{S.balls--;if(S.balls<=0){gameOver();return;}}
   resetAttempt();
 }
 function showClear(){
   S.mode='over';S.clearNow=false;localStorage.setItem('gunya_clear','1');for(const k in keys)keys[k]=0;
-  $('overTxt').innerHTML='<b style="color:#ffcf5a;font-size:2em">完全クリア！！</b><br>理論上の最大パワー <b style="color:#ff8a3c;font-size:1.4em">'+PMAX+'</b> に到達<br>キック132 × 炎3.25 × 高さ1.20 × 完成形1.35<br><span style="font-size:.8em;color:#ffb37a">炎の化身の称号を授ける</span>';
+  $('overTxt').innerHTML='<b style="color:#ffcf5a;font-size:2em">完全クリア！！</b><br>全'+LAST_ROUND+'ラウンド制覇！最終キーパー（守備力694）を<br>理論上の最大パワー <b style="color:#ff8a3c;font-size:1.4em">'+PMAX+'</b> で打ち破った<br>キック132 × 炎3.25 × 高さ1.20 × 完成形1.35<br><span style="font-size:.8em;color:#ffb37a">炎の化身の称号を授ける</span>';
   $('pOver').querySelector('h2').textContent='クリア';$('pOver').classList.add('on');
 }
 function gameOver(){
@@ -521,7 +522,7 @@ function drawBall(){
 function txt(s,x,y,size,col,align,stroke){ctx.font='900 '+size+'px "Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif';ctx.textAlign=align||'left';if(stroke){ctx.lineWidth=size*0.16;ctx.strokeStyle=stroke;ctx.lineJoin='round';ctx.strokeText(s,x,y);}ctx.fillStyle=col;ctx.fillText(s,x,y);}
 function drawHud(){
   ctx.fillStyle='#000a';ctx.fillRect(0,0,W,58);
-  txt('ROUND '+S.round,18,39,30,'#ffcf5a');
+  txt('ROUND '+S.round+'/'+LAST_ROUND,18,39,30,S.round>=LAST_ROUND?'#ff5a1c':'#ffcf5a');
   txt('ボール',190,37,18,'#cfd8ff');for(let i=0;i<3;i++){ctx.fillStyle=i<S.balls?'#fff':'#ffffff30';ctx.beginPath();ctx.arc(266+i*28,31,10,0,TAU);ctx.fill();}
   // 炎ゲージ
   txt('炎',372,38,20,'#ffb23c');for(let i=0;i<3;i++){const f=clamp(pl.flame-i,0,1);ctx.fillStyle='#ffffff22';ctx.fillRect(404+i*64,18,58,22);ctx.fillStyle=['#ffc23c','#ff8a1c','#ff3a1c'][i];ctx.fillRect(404+i*64,18,58*f,22);}
@@ -580,7 +581,7 @@ function init(){
   setInterval(()=>{const n=performance.now();if(n-lastRaf>90)step(n);},33);
   window.__g={S,pl,ball,kp,keys,setKey,toss,startGame,gp,demoStart,DEMO_P,
     // 探索用：実時間を待たずにシミュレーションを進める
-    trial(p){demoStart(p);S.round=5;let n=0;while(S.phase!=='end'&&n<1800){sub(HS);n++;}for(const k in keys)keys[k]=0;S.demo=false;const c=S.calc;return c?{b:c.base,mF:+c.mF.toFixed(2),mH:+c.mH.toFixed(2),mT:c.mT,pw:c.pw,res:S.result}:{pw:0,res:S.result};}};
+    trial(p){demoStart(p);S.round=(p&&p.round)||5;let n=0;while(S.phase!=='end'&&n<1800){sub(HS);n++;}for(const k in keys)keys[k]=0;S.demo=false;const c=S.calc;return c?{b:c.base,mF:+c.mF.toFixed(2),mH:+c.mH.toFixed(2),mT:c.mT,pw:c.pw,res:S.result}:{pw:0,res:S.result};}};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
