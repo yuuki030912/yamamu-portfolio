@@ -24,20 +24,35 @@ h2{margin:0 0 8px;font-size:clamp(16px,2.6vw,24px);color:#ffcf5a}
 .big{font-size:clamp(15px,2.4vw,22px);font-weight:800;padding:10px 34px;border-radius:999px;border:0;background:linear-gradient(#ffb23c,#ff5a1c);color:#fff;cursor:pointer;box-shadow:0 4px 0 #8a2500;margin-top:6px}
 .row{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:15px}
 .row span{width:5em;text-align:left}.row input{flex:1}
-#touch{display:none}
-body.touch #touch{display:block;position:absolute;inset:0;pointer-events:none;z-index:4}
-.tb{position:absolute;left:var(--xl);top:var(--tl);pointer-events:auto;width:11%;aspect-ratio:1;max-width:86px;border-radius:50%;border:2px solid #fff9;background:#0007;color:#fff;font-weight:800;font-size:clamp(9px,1.8vw,15px);line-height:1.15;padding:0;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.tb.big{width:14%;max-width:104px;background:#7a1d00cc;border-color:#ffb23c}
-.tb.dn{background:#ff7a1cdd;transform:none}
+/* ---- スマホ：ゲームボーイ型（ゲーム画面は常に16:9のまま、コントローラーは画面の外） ---- */
+.pad{display:none}
+body.touch #wrap{display:grid;background:#141a2e;align-content:center;justify-content:center}
+body.touch .pad{display:grid;gap:calc(var(--bs)*0.14);align-content:center;justify-content:center;justify-items:center;align-items:center}
+#padL{grid-template-areas:"ts ts" "l r"}
+#padR{grid-template-areas:". tw ." "sp . kk" ". jp ."}
 @media (orientation:portrait){
-  #wrap{justify-content:flex-start}
-  body.touch #touch{position:relative;inset:auto;width:100vw;height:62vw;margin-top:6px}
-  body.touch .tb{left:var(--xp);top:var(--tp);width:17%;max-width:none}
-  body.touch .tb.big{width:20%}
+  body.touch{--bs:min(15.5vw,78px)}
+  body.touch #wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-rows:auto 1fr auto;grid-template-areas:"st st" "pl pr" "ft ft";align-content:stretch}
+  body.touch #stage{grid-area:st;width:100vw;max-height:none}
   .ib{width:30px;height:30px;font-size:14px}
-  body.touch #rotateHint{display:block}
 }
-#rotateHint{display:none;position:absolute;left:0;right:0;bottom:0;text-align:center;color:#ffcf5a;font-size:13px;margin-top:4px}
+@media (orientation:landscape){
+  body.touch{--pw:max(150px,21vw);--bs:min(calc(var(--pw)/2.75),22vh,72px)}
+  body.touch #padR{grid-template-areas:"tw sp" "jp kk"}
+  body.touch #wrap{grid-template-columns:var(--pw) auto var(--pw);grid-template-areas:"pl st pr";align-items:center}
+  body.touch #stage{grid-area:st;width:min(calc(100vw - 2*var(--pw)),calc(100vh*16/9));max-height:none}
+  body.touch #padFoot{display:none}
+}
+body.touch .panel{position:fixed}
+body.touch #padL{grid-area:pl}body.touch #padR{grid-area:pr}
+#padFoot{display:none}
+body.touch #padFoot{display:block;grid-area:ft;text-align:center;color:#8f9bc4;font-size:12px;padding:4px 0 8px}
+@media (orientation:landscape){body.touch #padFoot{display:none}}
+.tb{width:var(--bs);height:var(--bs);border-radius:50%;border:2px solid #ffffff55;background:#2b3458;color:#fff;font-weight:800;font-size:calc(var(--bs)*0.18);line-height:1.15;padding:0;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;box-shadow:0 5px 0 #0009;font-family:inherit}
+.tb.big{width:calc(var(--bs)*1.3);height:calc(var(--bs)*1.3);background:#b33000;border-color:#ffb23c;font-size:calc(var(--bs)*0.2)}
+.tb.pill{width:calc(var(--bs)*2.1);height:calc(var(--bs)*0.62);border-radius:999px;background:#2d6b45;border-color:#9dff7a88}
+.tb.dir{border-radius:22%}
+.tb.dn{background:#ff7a1c;box-shadow:0 1px 0 #0009}
 </style>
 </head>
 <body>
@@ -75,8 +90,8 @@ body.touch #touch{display:block;position:absolute;inset:0;pointer-events:none;z-
       <div id="overTxt" style="font-size:clamp(14px,2.2vw,20px);line-height:1.9"></div>
       <button class="big" id="bRetry">もう一度</button>
     </div></div>
-    <div id="touch"></div>
   </div>
+  <div id="padL" class="pad"></div><div id="padR" class="pad"></div><div id="padFoot"></div>
 </div>
 <script>
 (()=>{
@@ -107,21 +122,20 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{if(e.code==='Space'){toss();return;}const k=KEYMAP[e.code];if(k)setKey(k,0);});
 addEventListener('blur',()=>{for(const k in keys)setKey(k,0);});
 // スマホのボタン：[キー, 表示, 左%, 上%(横画面), 上%(縦画面), 大きい]
-// 左手＝移動と丸まる、右手＝トス・ジャンプ・回転・ひねり・キック。どれも「押している間」が長押し
-// [キー, 表示, 横画面の左%, 横画面の上%, 縦画面の左%, 縦画面の上%, 大きい]
-const TB=[['left','◀',2,70,2,60],['right','▶',15,70,21,60],['tuck','丸まる',8.5,47,11,18],
-  ['toss','トス\n(長押し)',56,22,62,0],['spinB','⟲\n縦回転',50,46,43,30],['spinF','縦回転\n⟳',62,46,62,30],
-  ['twist','ひねり\n横回転',44,70,43,62],['jump','ジャンプ\n(長押し)',56,70,62,62],['kick','キック\n(ため→離す)',69,62,79,42,1]];
-if(isTouch){const t=$('touch');for(const [k,label,xl,yl,xp,yp,big] of TB){const b=document.createElement('button');b.className='tb'+(big?' big':'');b.innerText=label;
-  b.style.setProperty('--xl',xl+'%');b.style.setProperty('--tl',yl+'%');b.style.setProperty('--xp',xp+'%');b.style.setProperty('--tp',yp+'%');
-  let held=false;
-  const dn=e=>{e.preventDefault();if(held)return;held=true;try{b.setPointerCapture(e.pointerId);}catch(_){}initAudio();b.classList.add('dn');if(k==='toss')tossDown();else if(S.mode==='play')setKey(k,1);};
-  const up=e=>{e.preventDefault();if(!held)return;held=false;b.classList.remove('dn');if(k==='toss')toss();else setKey(k,0);};
+// スマホはゲームボーイ型：左手＝十字（◀ ▶）とトス、右手＝ひし形に ひねり／縦回転／ジャンプ／キック。
+// 「縦回転」は丸まりも同時に入る（スマホはボタンを減らす）。どれも押している長さが「ため」
+// [キー(複数可), 表示, 置く側, 置く場所, 形]
+const TB=[['toss','トス（長押し）','padL','ts','pill'],['left','◀','padL','l','dir'],['right','▶','padL','r','dir'],
+  ['twist','ひねり\n横回転','padR','tw',''],['spinB+tuck','縦回転','padR','sp',''],['jump','ジャンプ\n長押し','padR','jp',''],['kick','キック\nため→離す','padR','kk','big']];
+if(isTouch){for(const [k,label,side,area,cls] of TB){const b=document.createElement('button');b.className='tb '+cls;b.innerText=label;b.style.gridArea=area;
+  const ks=k.split('+');let held=false;
+  const dn=e=>{e.preventDefault();if(held)return;held=true;try{b.setPointerCapture(e.pointerId);}catch(_){}initAudio();b.classList.add('dn');if(k==='toss')tossDown();else if(S.mode==='play')ks.forEach(x=>setKey(x,1));};
+  const up=e=>{e.preventDefault();if(!held)return;held=false;b.classList.remove('dn');if(k==='toss')toss();else ks.forEach(x=>setKey(x,0));};
   b.addEventListener('pointerdown',dn);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up);
-  b.addEventListener('contextmenu',e=>e.preventDefault());t.appendChild(b);}
-  const rh=document.createElement('div');rh.id='rotateHint';rh.textContent='📱 横向きにすると大きな画面で遊べます';t.appendChild(rh);}
+  b.addEventListener('contextmenu',e=>e.preventDefault());$(side).appendChild(b);}
+  $('padFoot').textContent='上昇中に「ひねり」→ 頂点で「縦回転」→「キック」を離す';}
 const keyHtml=isTouch?
- '<div><b>◀ ▶</b>移動</div><div><b>トス</b>ボールを上げる</div><div><b>ジャンプ</b>長押し→離す</div><div><b>回転</b>空中で押し続ける</div><div><b>キック</b>長押し→離す</div><div><b>丸まる</b>回転が速くなる</div><div><b>ひねり</b>空中で横回転</div>':
+ '<div><b>◀ ▶</b>移動</div><div><b>トス</b>長押しで高く</div><div><b>ジャンプ</b>長押しで高く</div><div><b>縦回転</b>空中で押し続ける</div><div><b>ひねり</b>空中で横回転</div><div><b>キック</b>長押しでため→離す</div>':
  '<div><b>A / D</b>移動</div><div><b>SPACE</b>トス（ボールを上げる）</div><div><b>W</b>ジャンプ（長押し→離す）</div><div><b>J / L</b>後ろ回転 / 前回転</div><div><b>K</b>キック（長押し→離す）</div><div><b>S</b>丸まる（回転が速くなる）</div><div><b>I</b>ひねり（空中で横回転）</div>';
 $('keyList').innerHTML=keyHtml;$('keyList2').innerHTML=keyHtml;
 
@@ -558,13 +572,13 @@ function drawHud(){
   if(S.demo){txt('お手本プレイ中',640,172,30,'#6fe3ff','center','#000');
     const L={left:'A ◀',right:'D ▶',jump:'W ジャンプ',tuck:'S 丸まる',spinB:'J 縦回転',spinF:'L 縦回転',kick:'K キック',twist:'I ひねり'};
     const on=Object.keys(L).filter(k=>keys[k]).map(k=>L[k]);if(S.tossing)on.unshift('SPACE トス');
-    const step=D?{toss:'① SPACE長押しでMAXトス',wait:'② ボールが上がるのを待つ',charge:'③ W長押しで大ジャンプ',twist:'④ 上昇中に I でひねり(0.7回転)',spin:'⑤ J+S で縦回転、K もためておく',aim:'⑥ 炎MAX・ためMAXで K を離す'}[D.ph]:'';
+    const step=D?(isTouch?{toss:'① トスを長押しでMAX',wait:'② ボールが上がるのを待つ',charge:'③ ジャンプを長押しで大ジャンプ',twist:'④ 上昇中に ひねり(0.7回転)',spin:'⑤ 縦回転、キックもためておく',aim:'⑥ 炎MAX・ためMAXで キックを離す'}:{toss:'① SPACE長押しでMAXトス',wait:'② ボールが上がるのを待つ',charge:'③ W長押しで大ジャンプ',twist:'④ 上昇中に I でひねり(0.7回転)',spin:'⑤ J+S で縦回転、K もためておく',aim:'⑥ 炎MAX・ためMAXで K を離す'})[D.ph]:'';
     txt(step,640,212,24,'#fff','center','#000');txt('押しているキー： '+(on.join('　')||'なし'),640,246,20,'#ffe38a','center','#000');}
   // ヒント
   if(S.mode==='play'&&S.phase!=='end'){
     let h='';const air=pl.anyT>0.06;
     if(S.phase==='ready')h=isTouch?'位置を合わせて「トス」でボールを上げよう':'A/Dで位置を合わせて、SPACEでボールを上げよう';
-    else if(!ball.power){if(!air)h=isTouch?'「ジャンプ」長押し → 離して跳ぶ！':'W 長押し → 離して跳ぶ！';else h=isTouch?'「回転」で炎をためて、「キック」を離して蹴れ！':(pl.pts[0].vy<-100?'上昇中は I でひねり（横回転）！':'頂点で J / L 縦回転 → K を離して蹴れ！');}
+    else if(!ball.power){if(!air)h=isTouch?'「ジャンプ」長押し → 離して跳ぶ！':'W 長押し → 離して跳ぶ！';else h=isTouch?(pl.pts[0].vy<-100?'上昇中は「ひねり」！':'頂点で「縦回転」→「キック」を離せ！'):(pl.pts[0].vy<-100?'上昇中は I でひねり（横回転）！':'頂点で J / L 縦回転 → K を離して蹴れ！');}
     if(h&&S.round<=3)txt(h,640,104,24,'#fff','center','#000c');
     if(S.round>=3&&S.phase==='ready')txt('ゴール全体に壁が出る。守備力 '+g+' を超えるパワーが必要！',640,136,19,'#bff0ff','center','#000c');
   }

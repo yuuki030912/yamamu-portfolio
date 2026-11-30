@@ -117,8 +117,9 @@
     .ad-label{font-size:10px;color:var(--text-soft);margin-bottom:4px;letter-spacing:0.1em}
     .ad-box{background:var(--bg-card);border:2px dashed var(--text-soft);border-radius:var(--radius);padding:8px;min-height:90px;display:flex;align-items:center;justify-content:center}
     .game-section{max-width:1100px;margin:0 auto;padding:0 24px}
-    .game-frame-wrap{background:#111;border:4px solid var(--text);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);position:relative;aspect-ratio:16/9;max-height:80vh}
+    .game-frame-wrap{background:#111;border:4px solid var(--text);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);position:relative;aspect-ratio:9/14;max-height:88vh}
     @media(min-width:768px){.game-frame-wrap{aspect-ratio:16/9;max-height:none}}
+    @media(max-width:767px){.game-section .game-frame-wrap:not(.pseudo-fs){aspect-ratio:9/14;max-height:88vh;height:auto;min-height:0}}
     .game-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
     .fs-btn{display:block;width:fit-content;max-width:100%;margin:14px auto 0;padding:11px 28px;font-weight:800;font-size:15px;border:none;border-radius:14px;background:var(--text);color:var(--bg);cursor:pointer;box-shadow:var(--shadow)}
     @media(max-width:767px){.fs-btn{display:block;width:100%;padding:13px 0;font-weight:800;font-size:16px;border:none;border-radius:14px;background:var(--text);color:var(--bg);cursor:pointer;box-shadow:var(--shadow)}}
@@ -221,11 +222,11 @@
 
   <section class="game-section">
     <div class="game-frame-wrap">
-      <iframe src="../games/gunya-striker/index.html?v=5" title="ぐにゃストライカー 〜炎の大車輪〜" sandbox="allow-scripts allow-same-origin" allow="fullscreen; autoplay" loading="lazy"></iframe>
+      <iframe src="../games/gunya-striker/index.html?v=6" title="ぐにゃストライカー 〜炎の大車輪〜" sandbox="allow-scripts allow-same-origin" allow="fullscreen; autoplay" loading="lazy"></iframe>
       <button type="button" class="fs-exit" aria-label="全画面を閉じる" onclick="ydExitFs(this)">✕</button>
     </div>
     <button type="button" class="fs-btn" onclick="ydToggleFs(this)">⛶ 全画面でプレイ</button>
-    <p class="play-hint">💡 PCはキーボード、スマホは画面のボタン（長押し→離す）で操作。スマホは全画面＋横向きがおすすめ/ ゲーム画面を一度クリックしてから操作 / 全画面は Esc か ✕ で閉じます / 音が出ます</p>
+    <p class="play-hint">💡 PCはキーボード、スマホは画面のボタン（長押し→離す）で操作。スマホは縦でも横でも遊べます（全画面がおすすめ）/ ゲーム画面を一度クリックしてから操作 / 全画面は Esc か ✕ で閉じます / 音が出ます</p>
   </section>
 
   <aside class="ad-slot" aria-label="広告">
