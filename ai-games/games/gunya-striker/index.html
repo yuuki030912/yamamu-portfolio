@@ -65,6 +65,9 @@ body.touch #touch{display:block;position:absolute;inset:0;pointer-events:none;z-
       <h2>音量</h2>
       <div class="row"><span>BGM</span><input type="range" id="vB" min="0" max="100"></div>
       <div class="row"><span>効果音</span><input type="range" id="vS" min="0" max="100"></div>
+      <h2 style="margin-top:14px">ゲームの速さ <span id="spV" style="color:#fff"></span></h2>
+      <div class="row"><span>遅い</span><input type="range" id="vSp" min="30" max="120" step="5"><span style="text-align:right">速い</span></div>
+      <button class="big" id="bSpReset" style="font-size:14px;padding:6px 18px;background:#445;box-shadow:none">標準に戻す</button><br>
       <button class="big" id="bSetClose">とじる</button>
     </div></div>
     <div class="panel" id="pOver"><div class="card" style="max-width:480px">
@@ -445,7 +448,8 @@ function sub(h){
   if(S.phase==='end'){S.endT-=h;if(S.endT<=0){if(S.demo)stopDemo();else if(S.clearNow)showClear();else nextAttempt();}}
 }
 // ゲーム全体の速さ。コマ数に関係なく、どの端末でも同じ速さで進む
-const GAME_SPEED=0.45;
+const SPEED_DEFAULT=65; // ％。設定の「ゲームの速さ」で変えられる
+let GAME_SPEED=(+(localStorage.getItem('gunya_speed')||SPEED_DEFAULT))/100;
 function step(now){
   if(now<=lastT)return; // rAFとタイマーの時刻のずれで時間が巻き戻らないように
   let dt=Math.min(0.1,(now-lastT)/1000);lastT=now;animT+=dt;
@@ -592,6 +596,9 @@ function init(){
   $('vB').value=vol.b;$('vS').value=vol.s;
   const sv=()=>{vol.b=+$('vB').value;vol.s=+$('vS').value;localStorage.setItem('gunya_vol',JSON.stringify(vol));applyVol();};
   $('vB').addEventListener('input',sv);$('vS').addEventListener('input',()=>{sv();sfx('kick');});
+  const spShow=()=>{$('vSp').value=Math.round(GAME_SPEED*100);$('spV').textContent=Math.round(GAME_SPEED*100)+'%';};
+  $('vSp').addEventListener('input',()=>{GAME_SPEED=+$('vSp').value/100;localStorage.setItem('gunya_speed',$('vSp').value);spShow();});
+  btn('bSpReset',()=>{GAME_SPEED=SPEED_DEFAULT/100;localStorage.removeItem('gunya_speed');spShow();});spShow();
   $('bestLine').textContent=S.best?'ベスト記録：ラウンド '+S.best+' 突破':'';
   resetAttempt();
   requestAnimationFrame(loop);
