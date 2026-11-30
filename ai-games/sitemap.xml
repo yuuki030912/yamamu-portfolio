@@ -182,6 +182,17 @@
     </image:image>
   </url>
 
+  <url>
+    <loc>https://yamamu-youtube.jp/ai-games/play/gunya-striker.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://yamamu-youtube.jp/ai-games/assets/ogp-gunya-striker.png</image:loc>
+      <image:title>ぐにゃストライカー 〜炎の大車輪〜</image:title>
+    </image:image>
+  </url>
+
 
   <!-- NEON HYAKKI YAGYO 3D -->
   <url>
