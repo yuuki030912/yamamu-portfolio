@@ -129,7 +129,7 @@ if(isTouch){
   gh.innerHTML='<b>左側に指を置く</b>＝スティックで移動<br><b>ボールを上にはらう</b>＝トス（強いほど高い）<br><b>キャラを上にはらう</b>＝ジャンプ（速いほど高い）<br><b>空中で指をぐるぐる</b>＝回転して炎をためる<br>　上昇中はひねり、頂点からは縦回転になる<br><b>指を離す</b>＝キック！';
   $('wrap').appendChild(gh);
   const skip=e=>e.target.closest&&e.target.closest('button,input,.panel.on');
-  addEventListener('pointerdown',e=>{
+  const gDown=e=>{
     if(skip(e)||S.mode!=='play'||S.demo)return;e.preventDefault();initAudio();
     const now=performance.now(),c=scr2cv(e.clientX,e.clientY);
     const dPl=Math.hypot(c.x-pl.cx,c.y-pl.cy),dBall=Math.hypot(c.x-ball.x,c.y-ball.y);
@@ -143,13 +143,15 @@ if(isTouch){
     if(mode==='stick'){GS.stickId=e.pointerId;GS.sx=e.clientX;stick.style.left=e.clientX+'px';stick.style.top=e.clientY+'px';stick.style.display='block';stick.firstChild.style.transform='';}
     GS.ptr[e.pointerId]={mode,x0:e.clientX,y0:e.clientY,lx:e.clientX,ly:e.clientY,hist:[{x:e.clientX,y:e.clientY,t:now}],ang:null,turns:[]};
     if(mode==='air')setKey('kick',1);
-  },{passive:false});
-  addEventListener('pointermove',e=>{
+  };
+  const gMove=e=>{
     const p=GS.ptr[e.pointerId];if(!p)return;e.preventDefault();const now=performance.now();
     if(p.mode==='stick'){const dx=e.clientX-GS.sx;stick.firstChild.style.transform='translateX('+clamp(dx,-42,42)+'px)';setKey('left',dx<-14?1:0);setKey('right',dx>14?1:0);return;}
     p.hist.push({x:e.clientX,y:e.clientY,t:now});while(p.hist.length>2&&now-p.hist[0].t>110)p.hist.shift();
     const c=scr2cv(e.clientX,e.clientY);GS.trail.push({x:c.x,y:c.y,t:now});
     if(p.mode==='swipe'){
+      const hx=e.clientX-p.x0;
+      if(Math.abs(hx)>30&&Math.abs(hx)>(p.y0-e.clientY)*1.2&&GS.stickId===null){p.mode='stick';GS.stickId=e.pointerId;GS.sx=p.x0;stick.style.left=p.x0+'px';stick.style.top=p.y0+'px';stick.style.display='block';setKey('left',hx<0?1:0);setKey('right',hx>0?1:0);return;}
       if(p.y0-e.clientY>34){const h0=p.hist[0],v=(h0.y-e.clientY)/Math.max(0.016,(now-h0.t)/1000);
         if(pl.footT<0.09)pl.jumpReq=clamp((v-250)/1500,0,1);
         p.mode='air';p.lx=e.clientX;p.ly=e.clientY;p.ang=null;setKey('kick',1);}
@@ -157,7 +159,7 @@ if(isTouch){
       const mx=e.clientX-p.lx,my=e.clientY-p.ly;
       if(Math.hypot(mx,my)>6){const a=Math.atan2(my,mx);if(p.ang!==null)p.turns.push({t:now,d:Math.abs(wrap(a-p.ang))});p.ang=a;p.lx=e.clientX;p.ly=e.clientY;}
     }
-  },{passive:false});
+  };
   const end=e=>{
     const p=GS.ptr[e.pointerId];if(!p)return;delete GS.ptr[e.pointerId];
     if(p.mode==='stick'){GS.stickId=null;stick.style.display='none';setKey('left',0);setKey('right',0);return;}
@@ -167,7 +169,15 @@ if(isTouch){
     let left=false;for(const id in GS.ptr)if(GS.ptr[id].mode==='air')left=true;
     if(!left){setKey('twist',0);setKey('spinB',0);setKey('tuck',0);}
   };
-  addEventListener('pointerup',end);addEventListener('pointercancel',end);
+  // iPhoneはタッチイベントで受ける（ポインターイベントはスクロールに取られて途中で切れることがある）
+  const T=(f,ev)=>e=>{for(const t of e.changedTouches)f({pointerId:'t'+t.identifier,clientX:t.clientX,clientY:t.clientY,target:e.target,preventDefault:()=>{}});
+    if(S.mode==='play'&&!S.demo&&!skip(e)&&e.cancelable)e.preventDefault();};
+  addEventListener('touchstart',T(gDown),{passive:false});addEventListener('touchmove',T(gMove),{passive:false});
+  addEventListener('touchend',T(end),{passive:false});addEventListener('touchcancel',T(end),{passive:false});
+  // マウス（?touch=1 での確認用）
+  const M=f=>e=>{if(e.pointerType==='touch')return;f(e);};
+  addEventListener('pointerdown',M(gDown),{passive:false});addEventListener('pointermove',M(gMove),{passive:false});
+  addEventListener('pointerup',M(end));addEventListener('pointercancel',M(end));
 }
 const keyHtml=isTouch?
  '<div><b>左側</b>指を置いてスティック移動</div><div><b>ボール↑</b>上にはらってトス</div><div><b>キャラ↑</b>上にはらってジャンプ</div><div><b>ぐるぐる</b>空中で円を描いて回転</div><div><b>指を離す</b>キック！</div>':
