@@ -227,7 +227,7 @@
       <iframe src="../games/gunya-striker/index.html?v=11" title="ぐにゃストライカー 〜炎の大車輪〜" sandbox="allow-scripts allow-same-origin" allow="fullscreen; autoplay" loading="lazy"></iframe>
       <button type="button" class="fs-exit" aria-label="全画面を閉じる" onclick="ydExitFs(this)">✕</button>
     </div>
-    <button type="button" class="fs-btn" onclick="ydToggleFs(this)">⛶ 全画面でプレイ</button>
+    <button type="button" class="fs-btn" onclick="if(matchMedia('(pointer:coarse)').matches){location.href='../games/gunya-striker/index.html?v=11';}else ydToggleFs(this)">⛶ 全画面でプレイ</button>
     <p class="play-hint">💡 PCはキーボード、スマホは指で操作（左でスティック移動・上にはらってトス／ジャンプ・空中でぐるぐる回転・離してキック）。全画面がおすすめ/ ゲーム画面を一度クリックしてから操作 / 全画面は Esc か ✕ で閉じます / 音が出ます</p>
   </section>
 
