@@ -170,10 +170,13 @@ if(isTouch){
     if(!left){setKey('twist',0);setKey('spinB',0);setKey('tuck',0);}
   };
   // iPhoneはタッチイベントで受ける（ポインターイベントはスクロールに取られて途中で切れることがある）
-  const T=(f,ev)=>e=>{GS.n=(GS.n||0)+1;GS.last=e.type+(skip(e)?'/skip':'')+'/'+S.mode;
+  const T=(f,ev)=>e=>{const t0=e.changedTouches[0];let el=t0&&document.elementFromPoint(t0.clientX,t0.clientY);if(el&&el.nodeType!==1)el=el.parentElement;
+    const sk=!!(el&&el.closest&&el.closest('button,input,.panel.on'));
+    const tg={closest:()=>sk};
+    GS.n=(GS.n||0)+1;GS.last=e.type+(sk?'/skip:'+(el&&(el.id||el.tagName)):'')+'/'+S.mode;
     if(e.type==='touchstart')for(const t of e.changedTouches){const c=scr2cv(t.clientX,t.clientY);GS.taps=(GS.taps||[]).concat([{x:c.x,y:c.y,t:performance.now()}]).slice(-4);}
-    for(const t of e.changedTouches)f({pointerId:'t'+t.identifier,clientX:t.clientX,clientY:t.clientY,target:e.target,preventDefault:()=>{}});
-    if(S.mode==='play'&&!S.demo&&!skip(e)&&e.cancelable)e.preventDefault();};
+    for(const t of e.changedTouches)f({pointerId:'t'+t.identifier,clientX:t.clientX,clientY:t.clientY,target:tg,preventDefault:()=>{}});
+    if(S.mode==='play'&&!S.demo&&!sk&&e.cancelable)e.preventDefault();};
   addEventListener('touchstart',T(gDown),{passive:false});addEventListener('touchmove',T(gMove),{passive:false});
   addEventListener('touchend',T(end),{passive:false});addEventListener('touchcancel',T(end),{passive:false});
   // マウス（?touch=1 での確認用）
