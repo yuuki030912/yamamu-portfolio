@@ -24,35 +24,22 @@ h2{margin:0 0 8px;font-size:clamp(16px,2.6vw,24px);color:#ffcf5a}
 .big{font-size:clamp(15px,2.4vw,22px);font-weight:800;padding:10px 34px;border-radius:999px;border:0;background:linear-gradient(#ffb23c,#ff5a1c);color:#fff;cursor:pointer;box-shadow:0 4px 0 #8a2500;margin-top:6px}
 .row{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:15px}
 .row span{width:5em;text-align:left}.row input{flex:1}
-/* ---- スマホ：ゲームボーイ型（ゲーム画面は常に16:9のまま、コントローラーは画面の外） ---- */
-.pad{display:none}
-body.touch #wrap{display:grid;background:#141a2e;align-content:center;justify-content:center}
-body.touch .pad{display:grid;gap:calc(var(--bs)*0.14);align-content:center;justify-content:center;justify-items:center;align-items:center}
-#padL{grid-template-areas:"ts ts" "l r"}
-#padR{grid-template-areas:". tw ." "sp . kk" ". jp ."}
+/* ---- スマホ：ボタンなし・ジェスチャー操作（ゲーム画面は最大・16:9のまま） ---- */
+body.touch,body.touch #wrap{touch-action:none}
+body.touch .card{touch-action:pan-y}
+body.touch #wrap{background:#0b1020}
 @media (orientation:portrait){
-  body.touch{--bs:min(15.5vw,78px)}
-  body.touch #wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-rows:auto 1fr auto;grid-template-areas:"st st" "pl pr" "ft ft";align-content:stretch}
-  body.touch #stage{grid-area:st;width:100vw;max-height:none}
+  body.touch #wrap{justify-content:flex-start}
+  body.touch #stage{width:100vw;max-height:none}
   .ib{width:30px;height:30px;font-size:14px}
 }
-@media (orientation:landscape){
-  body.touch{--pw:max(150px,21vw);--bs:min(calc(var(--pw)/2.75),22vh,72px)}
-  body.touch #padR{grid-template-areas:"tw sp" "jp kk"}
-  body.touch #wrap{grid-template-columns:var(--pw) auto var(--pw);grid-template-areas:"pl st pr";align-items:center}
-  body.touch #stage{grid-area:st;width:min(calc(100vw - 2*var(--pw)),calc(100vh*16/9));max-height:none}
-  body.touch #padFoot{display:none}
-}
+@media (orientation:landscape){body.touch #stage{width:min(100vw,calc(100vh*16/9));max-height:none}}
 body.touch .panel{position:fixed}
-body.touch #padL{grid-area:pl}body.touch #padR{grid-area:pr}
-#padFoot{display:none}
-body.touch #padFoot{display:block;grid-area:ft;text-align:center;color:#8f9bc4;font-size:12px;padding:4px 0 8px}
-@media (orientation:landscape){body.touch #padFoot{display:none}}
-.tb{width:var(--bs);height:var(--bs);border-radius:50%;border:2px solid #ffffff55;background:#2b3458;color:#fff;font-weight:800;font-size:calc(var(--bs)*0.18);line-height:1.15;padding:0;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;box-shadow:0 5px 0 #0009;font-family:inherit}
-.tb.big{width:calc(var(--bs)*1.3);height:calc(var(--bs)*1.3);background:#b33000;border-color:#ffb23c;font-size:calc(var(--bs)*0.2)}
-.tb.pill{width:calc(var(--bs)*2.1);height:calc(var(--bs)*0.62);border-radius:999px;background:#2d6b45;border-color:#9dff7a88}
-.tb.dir{border-radius:22%}
-.tb.dn{background:#ff7a1c;box-shadow:0 1px 0 #0009}
+#stick{position:fixed;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid #ffffff66;background:#ffffff14;display:none;pointer-events:none;z-index:6}
+#stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#ffffffaa}
+#gHint{display:none}
+@media (orientation:portrait){body.touch #gHint{display:block;flex:1;width:100%;padding:18px 16px;color:#b9c3ea;font-size:15px;line-height:1.9;text-align:left}}
+#gHint b{color:#ffcf5a}
 </style>
 </head>
 <body>
@@ -91,7 +78,6 @@ body.touch #padFoot{display:block;grid-area:ft;text-align:center;color:#8f9bc4;f
       <button class="big" id="bRetry">もう一度</button>
     </div></div>
   </div>
-  <div id="padL" class="pad"></div><div id="padR" class="pad"></div><div id="padFoot"></div>
 </div>
 <script>
 (()=>{
@@ -121,21 +107,70 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{if(e.code==='Space'){toss();return;}const k=KEYMAP[e.code];if(k)setKey(k,0);});
 addEventListener('blur',()=>{for(const k in keys)setKey(k,0);});
-// スマホのボタン：[キー, 表示, 左%, 上%(横画面), 上%(縦画面), 大きい]
-// スマホはゲームボーイ型：左手＝十字（◀ ▶）とトス、右手＝ひし形に ひねり／縦回転／ジャンプ／キック。
-// 「縦回転」は丸まりも同時に入る（スマホはボタンを減らす）。どれも押している長さが「ため」
-// [キー(複数可), 表示, 置く側, 置く場所, 形]
-const TB=[['toss','トス（長押し）','padL','ts','pill'],['left','◀','padL','l','dir'],['right','▶','padL','r','dir'],
-  ['twist','ひねり\n横回転','padR','tw',''],['spinB+tuck','縦回転','padR','sp',''],['jump','ジャンプ\n長押し','padR','jp',''],['kick','キック\nため→離す','padR','kk','big']];
-if(isTouch){for(const [k,label,side,area,cls] of TB){const b=document.createElement('button');b.className='tb '+cls;b.innerText=label;b.style.gridArea=area;
-  const ks=k.split('+');let held=false;
-  const dn=e=>{e.preventDefault();if(held)return;held=true;try{b.setPointerCapture(e.pointerId);}catch(_){}initAudio();b.classList.add('dn');if(k==='toss')tossDown();else if(S.mode==='play')ks.forEach(x=>setKey(x,1));};
-  const up=e=>{e.preventDefault();if(!held)return;held=false;b.classList.remove('dn');if(k==='toss')toss();else ks.forEach(x=>setKey(x,0));};
-  b.addEventListener('pointerdown',dn);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up);
-  b.addEventListener('contextmenu',e=>e.preventDefault());$(side).appendChild(b);}
-  $('padFoot').textContent='上昇中に「ひねり」→ 頂点で「縦回転」→「キック」を離す';}
+// ---------- スマホ：ジェスチャー操作（ボタンなし） ----------
+// 左側に指を置く＝スティック（移動）／ボールを上にスワイプ＝トス（強さで高さ・常に真上）
+// キャラを上にスワイプ＝ジャンプ（速いほど高い）／空中で指をぐるぐる＝回転（上昇中はひねり、頂点からは縦回転）
+// 指を離す＝キック（跳んだ瞬間からキックのためが始まる）
+const GS={ptr:{},stickId:null,sx:0,trail:[]};
+function scr2cv(x,y){const r=$('stage').getBoundingClientRect();return{x:(x-r.left)/r.width*W,y:(y-r.top)/r.height*H};}
+function gestureTick(){
+  const now=performance.now();let circ=false;
+  for(const id in GS.ptr){const p=GS.ptr[id];if(p.mode!=='air')continue;
+    while(p.turns.length&&now-p.turns[0].t>280)p.turns.shift();let s=0;for(const q of p.turns)s+=q.d;if(s>0.9)circ=true;}
+  const air=pl.anyT>0.06,rising=pl.pts[0].vy<-80;
+  const tw=circ&&air&&rising,sp=circ&&air&&!rising;
+  if(keys.twist!==(tw?1:0))setKey('twist',tw?1:0);
+  if(keys.spinB!==(sp?1:0)){setKey('spinB',sp?1:0);setKey('tuck',sp?1:0);}
+  while(GS.trail.length&&now-GS.trail[0].t>320)GS.trail.shift();
+}
+if(isTouch){
+  const stick=document.createElement('div');stick.id='stick';stick.innerHTML='<i></i>';document.body.appendChild(stick);
+  const gh=document.createElement('div');gh.id='gHint';
+  gh.innerHTML='<b>左側に指を置く</b>＝スティックで移動<br><b>ボールを上にはらう</b>＝トス（強いほど高い）<br><b>キャラを上にはらう</b>＝ジャンプ（速いほど高い）<br><b>空中で指をぐるぐる</b>＝回転して炎をためる<br>　上昇中はひねり、頂点からは縦回転になる<br><b>指を離す</b>＝キック！';
+  $('wrap').appendChild(gh);
+  const skip=e=>e.target.closest&&e.target.closest('button,input,.panel.on');
+  addEventListener('pointerdown',e=>{
+    if(skip(e)||S.mode!=='play'||S.demo)return;e.preventDefault();initAudio();
+    const now=performance.now(),c=scr2cv(e.clientX,e.clientY);
+    const dPl=Math.hypot(c.x-pl.cx,c.y-pl.cy),dBall=Math.hypot(c.x-ball.x,c.y-ball.y);
+    const ballReady=S.phase==='ready'&&!ball.live;
+    let mode;
+    if(ballReady&&dBall<140&&dBall<dPl+30)mode='toss';
+    else if(pl.anyT>0.06)mode='air';
+    else if(dPl<170||e.clientX>innerWidth*0.32)mode='swipe';
+    else mode='stick';
+    if(mode==='stick'&&GS.stickId!==null)mode='swipe';
+    if(mode==='stick'){GS.stickId=e.pointerId;GS.sx=e.clientX;stick.style.left=e.clientX+'px';stick.style.top=e.clientY+'px';stick.style.display='block';stick.firstChild.style.transform='';}
+    GS.ptr[e.pointerId]={mode,x0:e.clientX,y0:e.clientY,lx:e.clientX,ly:e.clientY,hist:[{x:e.clientX,y:e.clientY,t:now}],ang:null,turns:[]};
+    if(mode==='air')setKey('kick',1);
+  },{passive:false});
+  addEventListener('pointermove',e=>{
+    const p=GS.ptr[e.pointerId];if(!p)return;e.preventDefault();const now=performance.now();
+    if(p.mode==='stick'){const dx=e.clientX-GS.sx;stick.firstChild.style.transform='translateX('+clamp(dx,-42,42)+'px)';setKey('left',dx<-14?1:0);setKey('right',dx>14?1:0);return;}
+    p.hist.push({x:e.clientX,y:e.clientY,t:now});while(p.hist.length>2&&now-p.hist[0].t>110)p.hist.shift();
+    const c=scr2cv(e.clientX,e.clientY);GS.trail.push({x:c.x,y:c.y,t:now});
+    if(p.mode==='swipe'){
+      if(p.y0-e.clientY>34){const h0=p.hist[0],v=(h0.y-e.clientY)/Math.max(0.016,(now-h0.t)/1000);
+        if(pl.footT<0.09)pl.jumpReq=clamp((v-250)/1500,0,1);
+        p.mode='air';p.lx=e.clientX;p.ly=e.clientY;p.ang=null;setKey('kick',1);}
+    }else if(p.mode==='air'){
+      const mx=e.clientX-p.lx,my=e.clientY-p.ly;
+      if(Math.hypot(mx,my)>6){const a=Math.atan2(my,mx);if(p.ang!==null)p.turns.push({t:now,d:Math.abs(wrap(a-p.ang))});p.ang=a;p.lx=e.clientX;p.ly=e.clientY;}
+    }
+  },{passive:false});
+  const end=e=>{
+    const p=GS.ptr[e.pointerId];if(!p)return;delete GS.ptr[e.pointerId];
+    if(p.mode==='stick'){GS.stickId=null;stick.style.display='none';setKey('left',0);setKey('right',0);return;}
+    if(p.mode==='toss'){const up=p.y0-e.clientY,r=$('stage').getBoundingClientRect();
+      if(up>15&&S.phase==='ready'&&!ball.live){S.tossing=true;S.tossC=clamp(up/(r.height*0.5),0,1);toss();}return;}
+    if(p.mode==='air')setKey('kick',0);
+    let left=false;for(const id in GS.ptr)if(GS.ptr[id].mode==='air')left=true;
+    if(!left){setKey('twist',0);setKey('spinB',0);setKey('tuck',0);}
+  };
+  addEventListener('pointerup',end);addEventListener('pointercancel',end);
+}
 const keyHtml=isTouch?
- '<div><b>◀ ▶</b>移動</div><div><b>トス</b>長押しで高く</div><div><b>ジャンプ</b>長押しで高く</div><div><b>縦回転</b>空中で押し続ける</div><div><b>ひねり</b>空中で横回転</div><div><b>キック</b>長押しでため→離す</div>':
+ '<div><b>左側</b>指を置いてスティック移動</div><div><b>ボール↑</b>上にはらってトス</div><div><b>キャラ↑</b>上にはらってジャンプ</div><div><b>ぐるぐる</b>空中で円を描いて回転</div><div><b>指を離す</b>キック！</div>':
  '<div><b>A / D</b>移動</div><div><b>SPACE</b>トス（ボールを上げる）</div><div><b>W</b>ジャンプ（長押し→離す）</div><div><b>J / L</b>後ろ回転 / 前回転</div><div><b>K</b>キック（長押し→離す）</div><div><b>S</b>丸まる（回転が速くなる）</div><div><b>I</b>ひねり（空中で横回転）</div>';
 $('keyList').innerHTML=keyHtml;$('keyList2').innerHTML=keyHtml;
 
@@ -475,7 +510,7 @@ function step(now){
       let target=1;
       if(S.phase==='live'&&!ball.power&&pl.anyT>0.06&&Math.hypot(ball.x-pl.cx,ball.y-pl.cy)<240)target=0.4;
       S.ts+=(target-S.ts)*Math.min(1,dt*(S.ts<target?2.2:10));
-      acc+=dt*S.ts*GAME_SPEED;let n=0;while(acc>=HS&&n<24){sub(HS);acc-=HS;n++;}
+      if(isTouch)gestureTick();acc+=dt*S.ts*GAME_SPEED;let n=0;while(acc>=HS&&n<24){sub(HS);acc-=HS;n++;}
       const pd=dt*Math.max(S.ts,0.4)*GAME_SPEED;
       // 炎
       if(pl.flame>0.15&&pl.anyT>0.06){const n2=Math.ceil(pl.flame*3);for(let i=0;i<n2;i++){const p=pl.pts[(Math.random()*11)|0];part(p.x+rnd(-8,8),p.y+rnd(-8,8),p.vx*0.15+rnd(-40,40),p.vy*0.15-rnd(40,160),rnd(0.25,0.6),rnd(6,13)*(0.7+pl.flame*0.25),Math.random()<0.5?'#ff6a1c':'#ffc23c');}}
@@ -552,7 +587,7 @@ function drawBall(){
   ctx.save();ctx.translate(ball.x,ball.y);ctx.rotate(ball.rot);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,BR,0,TAU);ctx.fill();ctx.fillStyle='#22263a';for(let i=0;i<5;i++){const a=i*TAU/5;ctx.beginPath();ctx.arc(Math.cos(a)*9,Math.sin(a)*9,3.6,0,TAU);ctx.fill();}ctx.beginPath();ctx.arc(0,0,3.6,0,TAU);ctx.fill();ctx.restore();
   if(!ball.live&&S.phase==='ready'){
     if(S.tossing){const c=S.tossC,h=30+150*c;ctx.fillStyle='#0008';ctx.fillRect(ball.x+26,ball.y-180,12,150);ctx.fillStyle=c>=1?'#ff5a1c':'#6fe3ff';ctx.fillRect(ball.x+26,ball.y-30-150*c,12,150*c);ctx.fillStyle='#fff';ctx.font='bold 16px sans-serif';ctx.textAlign='left';ctx.fillText(c>=1?'MAX':'トスの高さ',ball.x+44,ball.y-30-150*c);}
-    else{ctx.fillStyle='#ffffffcc';ctx.font='bold 18px sans-serif';ctx.textAlign='center';ctx.fillText(isTouch?'▲ トス長押し':'▲ SPACE長押しでトス',ball.x,ball.y-30-Math.sin(animT*5)*4);}}
+    else{ctx.fillStyle='#ffffffcc';ctx.font='bold 18px sans-serif';ctx.textAlign='center';ctx.fillText(isTouch?'↑ 上にはらってトス':'▲ SPACE長押しでトス',ball.x,ball.y-30-Math.sin(animT*5)*4);}}
 }
 function txt(s,x,y,size,col,align,stroke){ctx.font='900 '+size+'px "Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif';ctx.textAlign=align||'left';if(stroke){ctx.lineWidth=size*0.16;ctx.strokeStyle=stroke;ctx.lineJoin='round';ctx.strokeText(s,x,y);}ctx.fillStyle=col;ctx.fillText(s,x,y);}
 function drawHud(){
@@ -572,13 +607,13 @@ function drawHud(){
   if(S.demo){txt('お手本プレイ中',640,172,30,'#6fe3ff','center','#000');
     const L={left:'A ◀',right:'D ▶',jump:'W ジャンプ',tuck:'S 丸まる',spinB:'J 縦回転',spinF:'L 縦回転',kick:'K キック',twist:'I ひねり'};
     const on=Object.keys(L).filter(k=>keys[k]).map(k=>L[k]);if(S.tossing)on.unshift('SPACE トス');
-    const step=D?(isTouch?{toss:'① トスを長押しでMAX',wait:'② ボールが上がるのを待つ',charge:'③ ジャンプを長押しで大ジャンプ',twist:'④ 上昇中に ひねり(0.7回転)',spin:'⑤ 縦回転、キックもためておく',aim:'⑥ 炎MAX・ためMAXで キックを離す'}:{toss:'① SPACE長押しでMAXトス',wait:'② ボールが上がるのを待つ',charge:'③ W長押しで大ジャンプ',twist:'④ 上昇中に I でひねり(0.7回転)',spin:'⑤ J+S で縦回転、K もためておく',aim:'⑥ 炎MAX・ためMAXで K を離す'})[D.ph]:'';
+    const step=D?(isTouch?{toss:'① ボールを強く上にはらってMAXトス',wait:'② ボールが上がるのを待つ',charge:'③ キャラを速く上にはらって大ジャンプ',twist:'④ そのまま指をぐるぐる（上昇中はひねり）',spin:'⑤ ぐるぐるを続ける（頂点から縦回転）',aim:'⑥ 炎MAXで 指を離してキック'}:{toss:'① SPACE長押しでMAXトス',wait:'② ボールが上がるのを待つ',charge:'③ W長押しで大ジャンプ',twist:'④ 上昇中に I でひねり(0.7回転)',spin:'⑤ J+S で縦回転、K もためておく',aim:'⑥ 炎MAX・ためMAXで K を離す'})[D.ph]:'';
     txt(step,640,212,24,'#fff','center','#000');txt('押しているキー： '+(on.join('　')||'なし'),640,246,20,'#ffe38a','center','#000');}
   // ヒント
   if(S.mode==='play'&&S.phase!=='end'){
     let h='';const air=pl.anyT>0.06;
-    if(S.phase==='ready')h=isTouch?'位置を合わせて「トス」でボールを上げよう':'A/Dで位置を合わせて、SPACEでボールを上げよう';
-    else if(!ball.power){if(!air)h=isTouch?'「ジャンプ」長押し → 離して跳ぶ！':'W 長押し → 離して跳ぶ！';else h=isTouch?(pl.pts[0].vy<-100?'上昇中は「ひねり」！':'頂点で「縦回転」→「キック」を離せ！'):(pl.pts[0].vy<-100?'上昇中は I でひねり（横回転）！':'頂点で J / L 縦回転 → K を離して蹴れ！');}
+    if(S.phase==='ready')h=isTouch?'左側に指を置いてスティックで移動 → ボールを上にはらってトス':'A/Dで位置を合わせて、SPACEでボールを上げよう';
+    else if(!ball.power){if(!air)h=isTouch?'キャラを上にはらってジャンプ！（速いほど高い）':'W 長押し → 離して跳ぶ！';else h=isTouch?(pl.pts[0].vy<-100?'指でぐるぐる円を描け！（いまは ひねり）':'ぐるぐるで縦回転 → 指を離してキック！'):(pl.pts[0].vy<-100?'上昇中は I でひねり（横回転）！':'頂点で J / L 縦回転 → K を離して蹴れ！');}
     if(h&&S.round<=3)txt(h,640,104,24,'#fff','center','#000c');
     if(S.round>=3&&S.phase==='ready')txt('ゴール全体に壁が出る。守備力 '+g+' を超えるパワーが必要！',640,136,19,'#bff0ff','center','#000c');
   }
@@ -594,6 +629,7 @@ function render(){
     drawKeeper();drawPlayer();drawBall();
     ctx.globalCompositeOperation='lighter';for(const p of parts){if(!p.add)continue;const a=p.life/p.max;ctx.globalAlpha=a;ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.size*(0.4+a*0.6),0,TAU);ctx.fill();}
     ctx.globalCompositeOperation='source-over';for(const p of parts){if(p.add)continue;ctx.globalAlpha=Math.min(1,p.life/p.max*2);ctx.fillStyle=p.col;ctx.fillRect(p.x,p.y,p.size,p.size);}
+    if(isTouch&&GS.trail.length>1){ctx.lineCap="round";for(let i=1;i<GS.trail.length;i++){const a=GS.trail[i-1],b=GS.trail[i],k=i/GS.trail.length;ctx.globalAlpha=k*0.8;ctx.strokeStyle="#ffd36a";ctx.lineWidth=4+10*k;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
     ctx.globalAlpha=1;for(const t of texts){ctx.globalAlpha=Math.min(1,t.life*2);txt(t.t,t.x,t.y,26,t.col,'center','#000');}ctx.globalAlpha=1;
   }
   ctx.restore();
