@@ -27,3 +27,14 @@
 - [ ] **ポケポケ** [【ポケポケ】ランクマ生配信！一桁目指して頑張る！！](https://www.youtube.com/watch?v=qDxWOp7Glk4) (qDxWOp7Glk4) — 2026-08-15 — 生配信のため記事化しない（2026-08-26 方針）
 - [ ] **ポケポケ** [【ポケポケ】ランクマ生配信！一桁目指して頑張る！！](https://www.youtube.com/watch?v=gmb8JQAkwSA) (gmb8JQAkwSA) — 2026-08-14 — 生配信のため記事化しない（2026-08-26 方針）
 - [ ] **ポケポケ** [【ポケポケ】ランクマ生配信！一桁目指して頑張る！！](https://www.youtube.com/watch?v=qM_nTgnk354) (qM_nTgnk354) — 2026-08-14 — 生配信のため記事化しない（2026-08-26 方針）
+- [ ] **イナイレV** [【イナイレ夢幻大】コンセプトチーム対戦会初日！熱いバトルを見逃すな！！](https://www.youtube.com/watch?v=bJnQwTxzXU8) (bJnQwTxzXU8) — 2026-12-03 — 要手動
+- [ ] **その他** [【ポケモン】存在してることすら知らんポケモンが出てきた…モザイク早当て16戦目](https://www.youtube.com/watch?v=x20Bscu0al4) (x20Bscu0al4) — 2026-12-02 — 要手動
+- [ ] **その他** [【ポケモン】どう考えてもピカチュウだったじゃん、今。モザイク早当て15戦目](https://www.youtube.com/watch?v=cxIeTLOvpZw) (cxIeTLOvpZw) — 2026-12-01 — 要手動
+- [ ] **その他** [【ポケモン】合ってるのに勝てない…AIの回答が速すぎるモザイク早当て14戦目](https://www.youtube.com/watch?v=T36kL1JchJE) (T36kL1JchJE) — 2026-12-01 — 要手動
+- [ ] **その他** [【ポケモン】親の顔より見たカードが出た…2-2で迎えた最後の1問、モザイク早当て13戦目](https://www.youtube.com/watch?v=ZBqJtfoJ3Ao) (ZBqJtfoJ3Ao) — 2026-12-01 — 要手動
+- [ ] **その他** [【ポケモン】だからアートレアやめない？イラスト違いが難しすぎるモザイク早当て12戦目](https://www.youtube.com/watch?v=D7fN8hKmq3U) (D7fN8hKmq3U) — 2026-12-01 — 要手動
+- [ ] **その他** [【ポケモン】今日冴えてるぞ、どうした？1段階目で即答が続くモザイク早当て11戦目](https://www.youtube.com/watch?v=lNSooTKEpi4) (lNSooTKEpi4) — 2026-11-30 — 要手動
+- [ ] **その他** [【ポケモン】進化前と進化後を言ったら答えは真ん中…AIとモザイク早当て10戦目](https://www.youtube.com/watch?v=uBz838r5Lbw) (uBz838r5Lbw) — 2026-11-30 — 要手動
+- [ ] **その他** [【自作ゲーム】空中で回って炎の必殺シュート！理論値695を出せたら神【ぐにゃストライカー】](https://www.youtube.com/watch?v=2w2TTrGIsSw) (2w2TTrGIsSw) — 2026-11-30 — 要手動
+- [ ] **その他** [【ポケモン】1段階目で当てるAI、どういう神経？名前が出ないまま挑むモザイク早当て9戦目](https://www.youtube.com/watch?v=NTdzjSPf90s) (NTdzjSPf90s) — 2026-11-30 — 要手動
+- [ ] **その他** [【ポケモン】1段階目で当ててくるAIが強すぎる…モザイク早当て8戦目](https://www.youtube.com/watch?v=PjY2Uq596Bo) (PjY2Uq596Bo) — 2026-11-29 — 要手動
