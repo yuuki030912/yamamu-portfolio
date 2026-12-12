@@ -27,3 +27,9 @@
 - [ ] **ポケポケ** [【ポケポケ】ランクマ生配信！一桁目指して頑張る！！](https://www.youtube.com/watch?v=qDxWOp7Glk4) (qDxWOp7Glk4) — 2026-08-15 — 生配信のため記事化しない（2026-08-26 方針）
 - [ ] **ポケポケ** [【ポケポケ】ランクマ生配信！一桁目指して頑張る！！](https://www.youtube.com/watch?v=gmb8JQAkwSA) (gmb8JQAkwSA) — 2026-08-14 — 生配信のため記事化しない（2026-08-26 方針）
 - [ ] **ポケポケ** [【ポケポケ】ランクマ生配信！一桁目指して頑張る！！](https://www.youtube.com/watch?v=qM_nTgnk354) (qM_nTgnk354) — 2026-08-14 — 生配信のため記事化しない（2026-08-26 方針）
+- [ ] **ポケポケ** [【疑似ポケポケ】AIでボットは作れる！？画面を見て勝手に対戦するAIを自作ゲームで試してみた【ポケモンカードゲームポケット】](https://www.youtube.com/watch?v=SJReKIzjFyM) (SJReKIzjFyM) — 2026-12-08 — 下書き自動生成済み
+- [ ] **イナイレV** [【イナイレ夢幻大】コンセプトチーム対戦会初日！熱いバトルを見逃すな！！](https://www.youtube.com/watch?v=bJnQwTxzXU8) (bJnQwTxzXU8) — 2026-12-03 — 要手動
+- [ ] **その他** [【ポケモン】存在してることすら知らんポケモンが出てきた…モザイク早当て16戦目](https://www.youtube.com/watch?v=x20Bscu0al4) (x20Bscu0al4) — 2026-12-02 — 要手動
+- [ ] **その他** [【ポケモン】どう考えてもピカチュウだったじゃん、今。モザイク早当て15戦目](https://www.youtube.com/watch?v=cxIeTLOvpZw) (cxIeTLOvpZw) — 2026-12-01 — 要手動
+- [ ] **その他** [【ポケモン】合ってるのに勝てない…AIの回答が速すぎるモザイク早当て14戦目](https://www.youtube.com/watch?v=T36kL1JchJE) (T36kL1JchJE) — 2026-12-01 — 要手動
+- [ ] **その他** [【ポケモン】親の顔より見たカードが出た…2-2で迎えた最後の1問、モザイク早当て13戦目](https://www.youtube.com/watch?v=ZBqJtfoJ3Ao) (ZBqJtfoJ3Ao) — 2026-12-01 — 要手動
