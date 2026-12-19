@@ -3185,18 +3185,17 @@ function dismiss(){
  else if(screen==='builder'){if($('#deckPanel').classList.contains('show'))dispatch('hideDeck');else dispatch('home')}
 }
 let embeddedWide=false
-const isWide=()=>embeddedWide||document.fullscreenElement||document.body.classList.contains('wide')
+const isWide=()=>embeddedWide||document.body.classList.contains('wide')
 window.addEventListener('message',e=>{
  if(parent!==window&&e.origin===location.origin&&e.source===parent&&e.data?.type==='rewrite-view'){
   embeddedWide=!!e.data.expanded;topbar()
  }
 })
-async function fullscreen(){
- if(window!==parent){try{if(typeof parent.rewriteView==='function'){parent.rewriteView();return}}catch{}}
- let root=document.documentElement
- if(document.fullscreenElement){await document.exitFullscreen();return}
- if(document.body.classList.contains('wide'))document.body.classList.remove('wide')
- else try{await root.requestFullscreen()}catch{document.body.classList.add('wide');toast('画面に合わせて最大化しました')}
+function fullscreen(){
+ if(window!==parent){
+  try{if(typeof parent.rewriteView==='function'){parent.rewriteView();return}}catch{}
+ }
+ document.body.classList.toggle('wide')
  topbar()
 }
 function init(){
@@ -3209,12 +3208,11 @@ function init(){
  $('#sky').style.backgroundImage='url("'+ART.bg+'")'
  $('#stars').innerHTML=arr(42,k=>'<i style="left:'+((k*53)%101)+'%;top:'+((k*k*3)%101)+'%;animation-delay:-'+(k*.73)+'s"></i>').join('')
  document.body.classList.toggle('still',!pref.motion)
- document.addEventListener('fullscreenchange',topbar)
- if(parent!==window)parent.postMessage({type:'rewrite-ready'},location.origin)
+ if(parent!==window&&location.origin!=='null')parent.postMessage({type:'rewrite-ready'},location.origin)
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&screen==='battle')queueStep()})
  window.addEventListener('pageshow',()=>{if(screen==='battle')queueStep()})
  modal.addEventListener('cancel',e=>{e.preventDefault();dismiss()})
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open){if(embeddedWide){e.preventDefault();fullscreen()}else dismiss()}})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open){if(isWide()){e.preventDefault();fullscreen()}else dismiss()}})
  let down,lastPointer
  document.addEventListener('pointerdown',e=>{
  if(!e.isPrimary)return
