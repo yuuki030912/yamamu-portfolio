@@ -27,3 +27,9 @@
 - [ ] **ポケポケ** [【ポケポケ】ランクマ生配信！一桁目指して頑張る！！](https://www.youtube.com/watch?v=qDxWOp7Glk4) (qDxWOp7Glk4) — 2026-08-15 — 生配信のため記事化しない（2026-08-26 方針）
 - [ ] **ポケポケ** [【ポケポケ】ランクマ生配信！一桁目指して頑張る！！](https://www.youtube.com/watch?v=gmb8JQAkwSA) (gmb8JQAkwSA) — 2026-08-14 — 生配信のため記事化しない（2026-08-26 方針）
 - [ ] **ポケポケ** [【ポケポケ】ランクマ生配信！一桁目指して頑張る！！](https://www.youtube.com/watch?v=qM_nTgnk354) (qM_nTgnk354) — 2026-08-14 — 生配信のため記事化しない（2026-08-26 方針）
+- [ ] **その他** [最新AIにオリジナルカードゲームを作らせたら、クソ面白いゲームが爆誕したｗｗｗ【GPT-6.3 Astra × NovelAI】](https://www.youtube.com/watch?v=ZKufmPojGkM) (ZKufmPojGkM) — 2026-12-19 — 要手動
+- [ ] **その他** [【Claude×GPT】イラスト1枚をAIだけでLive2D VTuberにしたら37分で動いたｗｗｗ](https://www.youtube.com/watch?v=Q9v08YoLmdY) (Q9v08YoLmdY) — 2026-12-18 — 要手動
+- [ ] **その他** [【GPT-6.3 Astra×Tripo】素人がAIだけで3D VTuberになったら安すぎたｗｗｗ](https://www.youtube.com/watch?v=OPKoMjB0eBo) (OPKoMjB0eBo) — 2026-12-17 — 要手動
+- [ ] **その他** [【AI彼女】半年かけて作った"AI彼女"と話したら、会話が自然すぎたｗｗｗ【AITuberミカ】](https://www.youtube.com/watch?v=M-AQi6lPCqQ) (M-AQi6lPCqQ) — 2026-12-16 — 要手動
+- [ ] **ポケポケ** [【疑似ポケポケ】AIでボットは作れる！？画面を見て勝手に対戦するAIを自作ゲームで試してみた【ポケモンカードゲームポケット】](https://www.youtube.com/watch?v=SJReKIzjFyM) (SJReKIzjFyM) — 2026-12-08 — 下書き自動生成済み
+- [ ] **イナイレV** [【イナイレ夢幻大】コンセプトチーム対戦会初日！熱いバトルを見逃すな！！](https://www.youtube.com/watch?v=bJnQwTxzXU8) (bJnQwTxzXU8) — 2026-12-03 — 要手動
