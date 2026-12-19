@@ -11,13 +11,18 @@
   <meta property="og:title" content="REWRITE 時の余白 | 未来を予約する対戦カードゲーム">
   <meta property="og:description" content="今すぐ出すか、3ターン先に予約するか。全145種からデッキを組み、相手の未来を読みながら戦う無料の対戦カードゲーム。9種類のテーマデッキで、スマホからすぐにCPUと対戦できます。">
   <meta property="og:url" content="https://yamamu-youtube.jp/ai-games/play/rewrite.html">
-  <meta property="og:image" content="https://yamamu-youtube.jp/ai-games/assets/ogp-rewrite.png">
+  <meta property="og:image" content="https://yamamu-youtube.jp/ai-games/assets/ogp-rewrite.png?v=2">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="REWRITE 時の余白。大時計の前に立つ秒針の剣士と夜明けの王、その間で波を上げる不滅の鯨。">
   <meta property="og:site_name" content="AIが作ったゲーム【やまむー】">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="REWRITE 時の余白 | やまむー">
   <meta name="twitter:description" content="今すぐ出すか、3ターン先に予約するか。全145種からデッキを組み、相手の未来を読みながら戦う無料の対戦カードゲーム。9種類のテーマデッキで、スマホからすぐにCPUと対戦できます。">
-  <meta name="twitter:image" content="https://yamamu-youtube.jp/ai-games/assets/ogp-rewrite.png">
+  <meta name="twitter:image" content="https://yamamu-youtube.jp/ai-games/assets/ogp-rewrite.png?v=2">
+  <meta name="twitter:image:alt" content="REWRITE 時の余白。大時計の前に立つ秒針の剣士と夜明けの王、その間で波を上げる不滅の鯨。">
 
   <script type="application/ld+json">
   {
@@ -25,7 +30,7 @@
     "@type": "VideoGame",
     "name": "REWRITE 時の余白",
     "url": "https://yamamu-youtube.jp/ai-games/play/rewrite.html",
-    "image": "https://yamamu-youtube.jp/ai-games/assets/ogp-rewrite.png",
+    "image": "https://yamamu-youtube.jp/ai-games/assets/ogp-rewrite.png?v=2",
     "description": "今すぐ出すか、3ターン先に予約するか。全145種からデッキを組み、相手の未来を読みながら戦う無料の対戦カードゲーム。9種類のテーマデッキで、スマホからすぐにCPUと対戦できます。",
     "genre": [
       "Card Game",
@@ -221,6 +226,18 @@
     #how{scroll-margin-top:76px}
     .info-item p{font-size:14px;margin-top:10px}
     .game-btn{display:inline-block}
+    .hero-card .catch{display:none}
+    @media(min-width:761px) and (min-height:511px){
+      .hero-card{padding:0 clamp(18px,2.6vw,35px);min-height:0;aspect-ratio:1800/472;background-image:url("../assets/shot/rewrite.webp");background-size:50% auto;background-position:right center}
+      .hero-card::before{background:linear-gradient(90deg,#0b1828 44%,#0b1828d9 50%,transparent 55%)}
+      .hero-card h1{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+      .hero-card .catch{display:block;font-family:'Yu Mincho','Hiragino Mincho ProN',serif;font-size:clamp(20px,2.55vw,33px);font-weight:700;color:#ffe4ad;line-height:1.4;letter-spacing:.01em}
+      .hero-card .sub{max-width:48%;font-size:clamp(11px,1.25vw,14px);margin-top:8px}
+    }
+    @media(min-width:761px) and (max-width:900px){
+      .hero-card .game-meta-tags{display:none}
+      .hero-card .fs-btn{margin-top:12px}
+    }
     @media(max-width:760px),(orientation:landscape) and (max-height:510px){
       .breadcrumb{display:none}
       .game-hero{padding:0;margin:0}
@@ -274,13 +291,14 @@
         <span class="meta-tag">スマホ対応</span>
       </div>
       <h1>REWRITE <span>時の余白</span></h1>
-      <p class="sub">今すぐ剣士を出すか、3ターン先に大技を仕込むか。<br>お互いの予約が見える盤面で、先の一手を読み合おう。</p>
+      <p class="catch">今使うか、未来に予約するか。</p>
+      <p class="sub">3ターン待てば、コスト4の大技も1で使える。<br>相手の予約を見て、発動のタイミングを読もう。</p>
       <button type="button" class="fs-btn" aria-controls="stage" aria-expanded="false" onclick="rewriteView(true)">⛶　全画面で遊ぶ</button>
     </div>
   </section>
   <section class="game-section" aria-label="プレイ画面">
     <div class="game-frame-wrap" id="stage">
-      <iframe src="../games/rewrite/index.html?v=1" title="REWRITE 時の余白" sandbox="allow-scripts allow-same-origin" allow="fullscreen; autoplay" loading="eager"></iframe>
+      <iframe src="../games/rewrite/index.html?v=2" title="REWRITE 時の余白" sandbox="allow-scripts allow-same-origin" allow="fullscreen; autoplay" loading="eager"></iframe>
       <button type="button" class="fs-exit" aria-label="全画面を閉じる" onclick="rewriteView(false)">✕</button>
     </div>
     <p class="play-hint">「CPU対戦」からデッキを選んでスタート。音量はゲーム内の歯車から調整できます。<br><a href="../games/rewrite/">ゲームだけを開く</a>　／　<a href="#how">遊び方を読む</a></p>

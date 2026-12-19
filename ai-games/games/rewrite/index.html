@@ -1,4 +1,20 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070e1f"><link rel="canonical" href="https://yamamu-youtube.jp/ai-games/play/rewrite.html"><link rel="preload" href="art/night.webp" as="image"><title>REWRITE ｜ 時の余白</title><link rel="icon" href="data:,"><style>*{box-sizing:border-box}
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070e1f"><meta name="description" content="今すぐ出すか、3ターン先に予約するか。全145種からデッキを組み、相手の未来を読みながら戦う無料の対戦カードゲーム。9種類のテーマデッキで、スマホからすぐにCPUと対戦できます。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="REWRITE 時の余白 | 未来を予約する対戦カードゲーム">
+<meta property="og:description" content="今すぐ出すか、3ターン先に予約するか。全145種からデッキを組み、相手の未来を読みながら戦う無料の対戦カードゲーム。9種類のテーマデッキで、スマホからすぐにCPUと対戦できます。">
+<meta property="og:url" content="https://yamamu-youtube.jp/ai-games/play/rewrite.html">
+<meta property="og:image" content="https://yamamu-youtube.jp/ai-games/assets/ogp-rewrite.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="REWRITE 時の余白。大時計の前に立つ秒針の剣士と夜明けの王、その間で波を上げる不滅の鯨。">
+<meta property="og:site_name" content="AIが作ったゲーム【やまむー】">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="REWRITE 時の余白 | やまむー">
+<meta name="twitter:description" content="今すぐ出すか、3ターン先に予約するか。全145種からデッキを組み、相手の未来を読みながら戦う無料の対戦カードゲーム。9種類のテーマデッキで、スマホからすぐにCPUと対戦できます。">
+<meta name="twitter:image" content="https://yamamu-youtube.jp/ai-games/assets/ogp-rewrite.png?v=2">
+<meta name="twitter:image:alt" content="REWRITE 時の余白。大時計の前に立つ秒針の剣士と夜明けの王、その間で波を上げる不滅の鯨。"><link rel="canonical" href="https://yamamu-youtube.jp/ai-games/play/rewrite.html"><link rel="preload" href="art/night.webp" as="image"><title>REWRITE ｜ 時の余白</title><link rel="icon" href="data:,"><style>*{box-sizing:border-box}
 :root{color-scheme:dark;--navy:#071022;--line:#34455e;--paper:#e9f0f8;--soft:#b3c2d6;--gold:#edce8a;--cyan:#7feafa;--min:"Yu Mincho","Hiragino Mincho ProN","YuMincho","MS PMincho",serif;--bar:74px;--area:calc(100dvh - var(--bar) - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 body{margin:0;color:var(--paper);background:#050d1b;font:15px/1.6 "Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif;touch-action:manipulation;min-height:100dvh;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 body.wide{position:fixed;inset:0;overflow:auto;z-index:900;width:100%;height:100dvh}
@@ -1365,8 +1381,13 @@ const sound=(()=>{
  const task=(async()=>{
   const ctl=new AbortController(), limit=setTimeout(()=>ctl.abort(),16000)
   try{
-   const r=await fetch(BANK.fx[k]||VOICES[k][2],{signal:ctl.signal})
-   if(!r.ok)throw Error(r.status)
+   const src=BANK.fx[k]||VOICES[k][2]
+   let r=await fetch(src,{signal:ctl.signal}).catch(()=>null)
+   if(!ctl.signal.aborted&&(!r||r.status>=500||r.status===408)){
+    await new Promise(resolve=>setTimeout(resolve,240))
+    r=await fetch(src,{signal:ctl.signal,cache:'reload'})
+   }
+   if(!r?.ok)throw Error(r?.status)
    return await ctx.decodeAudioData(await r.arrayBuffer())
   }catch{
    setTimeout(()=>{cache.delete(k);if(theme===k)theme=null},12000)
