@@ -158,10 +158,11 @@
   const playBtn = document.createElement('a');
   playBtn.className = 'cart-play';
   playBtn.href = items[0].url;
-  playBtn.innerHTML = '<span>▶ いますぐ遊ぶ</span>';
+  const english = document.documentElement.lang === 'en';
+  playBtn.innerHTML = english ? '<span>▶ Play now</span>' : '<span>▶ いますぐ遊ぶ</span>';
   const spec = document.createElement('p');
   spec.className = 'cart-spec';
-  spec.innerHTML = '<span>無料</span><span>インストール不要</span><span>スマホ・PC対応</span><span>1回5〜15分</span>';
+  spec.innerHTML = english ? '<span>Free</span><span>No install</span><span>Mobile &amp; desktop</span>' : '<span>無料</span><span>インストール不要</span><span>スマホ・PC対応</span><span>1回5〜15分</span>';
   detail.append(panelTitle, bodies, playBtn, spec);
   info.append(shot, detail);
 
