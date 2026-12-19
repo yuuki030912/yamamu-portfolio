@@ -48,6 +48,12 @@ h2{margin:0;font-size:clamp(19px,min(5.6vw,8vh),36px)}
 #skillBtn.rdy{background:#d5341f;color:#fff;animation:pl .5s infinite alternate}
 @keyframes pl{to{transform:scale(1.08)}}
 #pauseBtn.on,#skillBtn.on{display:block}
+#pvCond{display:grid;grid-template-columns:auto auto;gap:4px 12px;align-items:center;text-align:left;font-size:clamp(13px,min(3.7vw,4.4vh),18px);
+  border:3px solid #1b1714;border-radius:10px;background:#fbf6e9;padding:8px 14px}
+#pvCond .s{color:#d5341f;letter-spacing:.1em;white-space:nowrap}
+#pvCond .h{grid-column:1/3;text-align:center;font-size:.85em;opacity:.8}
+#pvCond .got::after{content:' \2713';color:#d5341f;font-weight:900}
+#pvPlay{font-size:clamp(17px,min(5.2vw,6vh),26px);padding:clamp(7px,1.8vh,14px) 30px}
 ul.help{text-align:left;margin:0;padding-left:1.2em;font-size:clamp(12px,min(3.5vw,4vh),17px);line-height:1.6}
 </style>
 </head>
@@ -66,6 +72,14 @@ ul.help{text-align:left;margin:0;padding-left:1.2em;font-size:clamp(12px,min(3.5
     <button class="btn" id="danBtn" data-t="exam"></button><button class="btn" id="shopBtn" data-t="shop"></button>
     <button class="btn" id="helpBtn" data-t="how"></button><button class="btn" id="optBtn" data-t="sound"></button>
   </div>
+</div></div>
+
+<div class="ov" id="songOv"><div class="box">
+  <div class="sub" id="pvLv"></div>
+  <h2 id="pvName"></h2>
+  <div class="sub" id="pvBest"></div>
+  <div id="pvCond"></div>
+  <div class="row"><button class="btn red" id="pvPlay" data-t="play"></button><button class="btn" id="pvBack" data-t="back"></button></div>
 </div></div>
 
 <div class="ov" id="helpOv"><div class="box">
@@ -111,8 +125,8 @@ ul.help{text-align:left;margin:0;padding-left:1.2em;font-size:clamp(12px,min(3.5
   <button class="btn red" id="danOk" data-t="ok"></button>
 </div></div>
 
-<script src="charts.js?v=1"></script>
-<script src="lang.js?v=1"></script>
+<script src="charts.js?v=2"></script>
+<script src="lang.js?v=2"></script>
 <script>
 'use strict';
 /* ================= 一筆リズム斬り（YouTube ゲームルーム向け） =================
@@ -166,6 +180,7 @@ ja:{title:'一筆<b>リズム</b>斬り',how:'遊び方',sound:'音量',ok:'と�
   daily:'今日のお題',dailydone:'達成済み',dailybonus:'今日のお題を達成！',
   mods:{ink:'墨が半分',fast:'輪が速い',mirror:'左右あべこべ',hard:'体力が減りやすい',bomb:'爆弾だらけ'},
   cat:{b:'筆の色',p:'紙',f:'斬った時の光'},using:'使用中',owned:'持っている',short:'しずくが足りない',
+  play:'プレイする',back:'戻る',cond:'星の条件',c1:'最後まで斬りきる',c1b:'主を倒す',acc:'正確さ',accmin:n=>'正確さ '+n+'%以上',
   col:'：',dot:'・',gap:'　',comma:'、',slash:'／',bossTag:n=>'【主】'+n,par:x=>'（'+x+'）'},
 en:{title:'One-Stroke <b>Beat</b> Slash',how:'How to play',sound:'Volume',ok:'Close',pause:'Pause',paused:'Paused',skill:'Burst',
   resume:'Resume',retry:'Retry',songsel:'Songs',again:'Play again',next:'Next song',vbgm:'Music',vsfx:'Sounds',shop:'Shop',exam:'Rank trial',
@@ -188,6 +203,7 @@ en:{title:'One-Stroke <b>Beat</b> Slash',how:'How to play',sound:'Volume',ok:'Cl
   daily:"Today's challenge",dailydone:'Done',dailybonus:"Today's challenge cleared!",
   mods:{ink:'Half ink',fast:'Fast rings',mirror:'Mirrored',hard:'Fragile health',bomb:'Bombs everywhere'},
   cat:{b:'Brush color',p:'Paper',f:'Slash flash'},using:'In use',owned:'Owned',short:'Not enough drops',
+  play:'Play',back:'Back',cond:'Star goals',c1:'Finish the song',c1b:'Defeat the boss',acc:'Accuracy',accmin:n=>'Accuracy '+n+'% or more',
   col:': ',dot:' \u00b7 ',gap:'\u2003',comma:', ',slash:' / ',bossTag:n=>'\u265b '+n,par:x=>' ('+x+')'}
 };
 for(const k in LX)L[k]=Object.assign({},L.en,LX[k]);   // ほかの言語は英語に重ねる（無い項目は英語）
@@ -337,10 +353,30 @@ const songNow=()=>AC?AC.currentTime-t0-LAT():0;
 const AP=()=>clamp(chart.beat*2,.75,1.25)*(run.mod==='fast'?.6:1);
 const missDmg=()=>[7,8,9][SONGS[songI].lv]*(run.mod==='hard'?2:1)*(run.mode==='exam'?1.2:1);
 
-const OVS=['titleOv','helpOv','optOv','overOv','shopOv','danOv'];
+const OVS=['titleOv','songOv','helpOv','optOv','overOv','shopOv','danOv'];
 function show(id){OVS.forEach(k=>$(k).classList.toggle('on',k===id));const pl=!id&&state==='play';$('pauseBtn').classList.toggle('on',pl);$('skillBtn').classList.toggle('on',pl);}
+// 曲の確認画面：タップしたらまず曲を流し、星の条件を見せてから始める
+const STAR_ACC=[0,.75,.9];let pv=null,pvTok=0;
+function openSong(i,r){
+  audioInit();if(AC)AC.resume();snd('ui_click',.8);pv={i,r};
+  const s=SONGS[i],b=SAVE.best[s.id],daily=r.mode==='daily',got=daily?0:starsOf(s.id);
+  $('pvLv').textContent=(daily?T.daily+T.col+T.mods[r.mod]+T.gap:'')+T.lv[s.lv]+T.dot+'BPM '+Math.round(CHARTS[s.id].bpm);
+  $('pvName').textContent=isBoss(s)?T.bossTag(sname(s)):sname(s);
+  $('pvBest').textContent=daily?(SAVE.daily.d===dailyInfo().key&&SAVE.daily.done?'\u2713'+T.dailydone:''):(b?T.best+' '+b.s.toLocaleString()+T.gap+starStr(got):T.none);
+  const rows=[isBoss(s)?T.c1b:T.c1,T.accmin(STAR_ACC[1]*100),T.accmin(STAR_ACC[2]*100)];
+  $('pvCond').innerHTML=daily?`<span>${rows[0]}</span><span class="s">${T.gain(100)}</span>`:
+    `<span class="h">${T.cond}</span>`+rows.map((t,k)=>`<span class="s">${starStr(k+1)}</span><span${got>k?' class="got"':''}>${t}</span>`).join('');
+  show('songOv');
+  stopMusic();const tok=++pvTok;if(!AC)return;
+  loadMusic(s.id).then(buf=>{
+    if(tok!==pvTok||!$('songOv').classList.contains('on'))return;
+    const g=AC.createGain(),src=AC.createBufferSource(),t=AC.currentTime;src.buffer=buf;src.loop=true;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.8,t+.5);src.connect(g);g.connect(gB);src.start(0,buf.duration*.3);musSrc=src;
+  }).catch(()=>{});
+}
+function closeSong(){pvTok++;pv=null;toTitle();}
 function start(i,r){
-  audioInit();if(!AC)return;AC.resume();stopMusic();songI=i;if(r)run=r;state='loading';show(null);snd('ui_click',.8);const tok=++startTok;
+  pvTok++;audioInit();if(!AC)return;AC.resume();stopMusic();songI=i;if(r)run=r;state='loading';show(null);snd('ui_click',.8);const tok=++startTok;
   loadMusic(SONGS[i].id).then(buf=>{
     if(tok!==startTok||state!=='loading')return;
     chart=build(SONGS[i],run.mod,run.mode==='exam');ti=0;score=shown=combo=maxCombo=0;cnt=[0,0,0,0];
@@ -363,7 +399,7 @@ function finish(){
   state='result';stroke=null;stopMusic();if(AC)AC.resume();
   const s=SONGS[songI],tot=chart.tg.length,acc=(cnt[0]+cnt[1]*.7+cnt[2]*.4)/tot;
   if(!failWhy&&chart.boss&&chart.boss.hp>0)failWhy='boss';
-  const clear=!failWhy,ri=acc>=.95?0:acc>=.85?1:acc>=.7?2:acc>=.5?3:4,st=!clear?0:acc>=.9?3:acc>=.75?2:1;
+  const clear=!failWhy,ri=acc>=.95?0:acc>=.85?1:acc>=.7?2:acc>=.5?3:4,st=!clear?0:acc>=STAR_ACC[2]?3:acc>=STAR_ACC[1]?2:1;
   let gain=clear?Math.floor(score/300)+st*10:Math.floor(score/800),msg=[],showNext=false,headline=clear?T.ranks[ri]:T.fail,best='';
   const before=new Set(SONGS.filter(unlocked).map(x=>x.id));
   if(run.mode==='song'){
@@ -385,7 +421,7 @@ function finish(){
   const fresh=SONGS.filter(x=>unlocked(x)&&!before.has(x.id));if(fresh.length)msg.push(T.unlock+fresh.map(sname).join(T.comma));
   P.save(SAVE);P.score(totalScore());
   $('resSong').textContent=sname(s)+T.gap+T.lv[s.lv];$('rank').textContent=headline;$('resStars').textContent=run.mode==='song'&&clear?starStr(st):'';
-  $('resScore').textContent=score.toLocaleString();$('resBest').textContent=best;
+  $('resScore').textContent=score.toLocaleString();$('resBest').textContent=T.acc+' '+Math.floor(acc*100)+'%'+T.gap+best;
   $('resTbl').innerHTML=[0,1,2,3].map(k=>`<span>${T.j[k]}<b>${cnt[k]}</b></span>`).join('')+`<span>${T.maxc}<b>${maxCombo}</b></span>`;
   $('resMsg').innerHTML=msg.join('<br>');
   $('nextBtn').style.display=showNext?'':'none';$('againBtn').style.display=showNext?'none':'';
@@ -405,7 +441,7 @@ function renderTitle(){
   TIER[tabLv].forEach(i=>{const s=SONGS[i],b=SAVE.best[s.id],ok=unlocked(s);
     box.appendChild(mk('song'+(ok?'':' lock')+(ok&&!SAVE.seen&&s.pos===0&&tabLv===0?' red':''),
       `<span class="nm${T!==L.ja&&sname(s).length>15?' lg':''}">${isBoss(s)?T.bossTag(sname(s)):sname(s)}</span>`+(ok?`<span class="st">${starStr(starsOf(s.id))}</span><small>${b?b.s.toLocaleString():T.none}</small>`:`<small>${T.need(needOf(s))}</small><small>BPM ${Math.round(CHARTS[s.id].bpm)}</small>`),
-      ()=>{if(ok)start(i,{mode:'song',mod:null});else snd('miss',.4);}));});
+      ()=>{if(ok)openSong(i,{mode:'song',mod:null});else snd('miss',.4);}));});
 }
 function renderShop(){
   $('shopCoin').textContent=T.coin+' '+SAVE.coin.toLocaleString();const Lb=$('shopList');Lb.innerHTML='';
@@ -618,7 +654,8 @@ async function init(){
   tap($('helpBtn'),()=>show('helpOv'));tap($('helpOk'),toTitle);tap($('optBtn'),()=>{audioInit();openOpt(false);});tap($('optOk'),()=>{P.save(SAVE);toTitle();});
   tap($('shopBtn'),()=>{audioInit();renderShop();show('shopOv');});tap($('shopOk'),toTitle);
   tap($('danBtn'),()=>{renderDan();show('danOv');});tap($('danOk'),toTitle);
-  tap($('dailyBtn'),()=>{const di=dailyInfo();start(di.song,{mode:'daily',mod:di.mod});});
+  tap($('dailyBtn'),()=>{const di=dailyInfo();openSong(di.song,{mode:'daily',mod:di.mod});});
+  tap($('pvPlay'),()=>{if(pv)start(pv.i,pv.r);});tap($('pvBack'),closeSong);
   tap($('pauseBtn'),pauseGame);tap($('resumeBtn'),()=>{P.save(SAVE);resumeGame();});
   $('skillBtn').addEventListener('pointerdown',skillPress);
   tap($('retryBtn'),()=>{P.save(SAVE);restart();});tap($('quitBtn'),()=>{P.save(SAVE);toTitle();});
