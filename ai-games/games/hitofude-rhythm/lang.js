@@ -400,3 +400,23 @@ ar:["ضوء بين الأوراق","مأوى من المطر","يوم الدان
   "المبارزة الأخيرة","عاصفة","ساموراي سيبراني","قاهر الأوني","لوتس قرمزي","موكب الليل","إله الرعد","العدّاء السريع","بلا منازع","أسورا"]
 };
 for(const k in SN)LX[k].sn=Object.fromEntries(SONGLIST.map((s,i)=>[s.id,SN[k][i]]));
+
+/* 曲の確認画面（曲をタップした後に出る）のことば */
+const PV={
+"zh-CN":{play:"开始",back:"返回",cond:"星星条件",c1:"坚持到最后",c1b:"打倒头目",acc:"准确率",accmin:n=>"准确率"+n+"%以上"},
+"zh-TW":{play:"開始",back:"返回",cond:"星星條件",c1:"堅持到最後",c1b:"打倒頭目",acc:"準確率",accmin:n=>"準確率"+n+"%以上"},
+ko:{play:"플레이",back:"뒤로",cond:"별 조건",c1:"끝까지 버티기",c1b:"보스 쓰러뜨리기",acc:"정확도",accmin:n=>"정확도 "+n+"% 이상"},
+es:{play:"Jugar",back:"Volver",cond:"Objetivos de estrellas",c1:"Termina la canción",c1b:"Derrota al jefe",acc:"Precisión",accmin:n=>"Precisión del "+n+" % o más"},
+pt:{play:"Jogar",back:"Voltar",cond:"Metas de estrelas",c1:"Termine a música",c1b:"Derrote o chefe",acc:"Precisão",accmin:n=>"Precisão de "+n+"% ou mais"},
+fr:{play:"Jouer",back:"Retour",cond:"Objectifs d’étoiles",c1:"Terminez le morceau",c1b:"Battez le boss",acc:"Précision",accmin:n=>"Précision de "+n+" % ou plus"},
+de:{play:"Spielen",back:"Zurück",cond:"Sternziele",c1:"Song durchhalten",c1b:"Boss besiegen",acc:"Genauigkeit",accmin:n=>"Genauigkeit "+n+" % oder mehr"},
+it:{play:"Gioca",back:"Indietro",cond:"Obiettivi stelle",c1:"Completa il brano",c1b:"Sconfiggi il boss",acc:"Precisione",accmin:n=>"Precisione "+n+"% o più"},
+ru:{play:"Играть",back:"Назад",cond:"Условия звёзд",c1:"Дойти до конца",c1b:"Победить босса",acc:"Точность",accmin:n=>"Точность "+n+"% и выше"},
+id:{play:"Main",back:"Kembali",cond:"Syarat bintang",c1:"Selesaikan lagu",c1b:"Kalahkan bos",acc:"Akurasi",accmin:n=>"Akurasi "+n+"% atau lebih"},
+hi:{play:"खेलें",back:"वापस",cond:"सितारों की शर्तें",c1:"गाना पूरा करें",c1b:"बॉस को हराएँ",acc:"सटीकता",accmin:n=>"सटीकता "+n+"% या अधिक"},
+th:{play:"เล่น",back:"กลับ",cond:"เงื่อนไขดาว",c1:"เล่นให้จบเพลง",c1b:"ล้มบอส",acc:"ความแม่นยำ",accmin:n=>"ความแม่นยำ "+n+"% ขึ้นไป"},
+vi:{play:"Chơi",back:"Quay lại",cond:"Điều kiện sao",c1:"Hoàn thành bài",c1b:"Hạ trùm",acc:"Độ chính xác",accmin:n=>"Độ chính xác từ "+n+"%"},
+tr:{play:"Oyna",back:"Geri",cond:"Yıldız hedefleri",c1:"Şarkıyı bitir",c1b:"Patronu yen",acc:"İsabet",accmin:n=>"İsabet %"+n+" ve üzeri"},
+ar:{play:"العب",back:"رجوع",cond:"شروط النجوم",c1:"أكمل الأغنية",c1b:"اهزم الزعيم",acc:"الدقة",accmin:n=>"الدقة "+n+"% أو أكثر"}
+};
+for(const k in PV)Object.assign(LX[k],PV[k]);
