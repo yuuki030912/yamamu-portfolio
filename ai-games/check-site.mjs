@@ -73,8 +73,11 @@ for (const f of premiumGames) {
   const slug = f.replace(/\.html$/, '');
   if (!cardLinks.includes(`premium/${f}`)) problems.push(`ai-games/index.html に有料ゲーム ${slug} のカードが無い`);
   if (!sitemap.includes(`<loc>https://yamamu-youtube.jp/ai-games/premium/${f}</loc>`)) problems.push(`ai-games/sitemap.xml に有料ゲーム ${slug} が無い`);
-  const ogp = path.join(premiumDir, 'assets', `ogp-${slug}.png`);
-  if (!fs.existsSync(ogp)) problems.push(`premium/assets/ogp-${slug}.png が無い（GPTで作って配置）`);
+  // ページの og:image が指している画像（png でも jpg でも可）が実在するかを見る
+  const html = fs.readFileSync(path.join(premiumDir, f), 'utf8');
+  const og = html.match(/<meta\s+property=["']og:image["']\s+content=["']https:\/\/yamamu-youtube\.jp\/ai-games\/premium\/(assets\/ogp-[^"']+\.(?:png|jpe?g))["']/i)?.[1];
+  if (!og) problems.push(`premium/${f} の og:image が premium/assets/ogp-${slug}.(png|jpg) を指していない`);
+  else if (!fs.existsSync(path.join(premiumDir, og))) problems.push(`premium/${og} が無い（GPTで作って配置）`);
 }
 
 console.log(JSON.stringify({ games: N, problems: problems.length }, null, 2));
