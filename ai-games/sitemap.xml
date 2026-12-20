@@ -206,6 +206,17 @@
   </url>
 
   <url>
+    <loc>https://yamamu-youtube.jp/ai-games/play/ten-seconds.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://yamamu-youtube.jp/ai-games/assets/ogp-ten-seconds.png</image:loc>
+      <image:title>いそげ！10秒</image:title>
+    </image:image>
+  </url>
+
+  <url>
     <loc>https://yamamu-youtube.jp/ai-games/play/hitofude-rhythm.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
