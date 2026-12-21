@@ -369,12 +369,9 @@ body{--area:calc(100dvh - var(--bar) - env(safe-area-inset-top) - env(safe-area-
 
 
 .field{position:relative}
-.revealPlay{position:absolute;display:flex;align-items:center;gap:10px;width:min(435px,95%);padding:6px 10px;left:50%;top:50%;transform:translate(-50%,-50%);background:linear-gradient(120deg,#152a46fa,#081125f7);border:1px solid #d3b576;box-shadow:0 5px 28px #01030cbf;border-radius:8px;animation:castPreview 1.2s both;pointer-events:none;z-index:3}
-.revealPlay :is(img,video){width:62px;height:62px;border-radius:5px}.revealPlay b{color:#ffdf99;font-size:15px}.revealPlay span{display:block;font-size:13px;line-height:1.5}
-@keyframes castPreview{0%{opacity:0;transform:translate(-50%,-55%) scale(.94)}12%,83%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}
 .leaderTarget{font-size:14px;color:#ffdc81;white-space:nowrap}
-@media(max-width:680px){.revealPlay :is(img,video){width:47px;height:47px}.revealPlay b,.revealPlay span{font-size:12px}.leaderTarget{font-size:10px;position:absolute;bottom:-13px;left:5px;background:#261404;border-radius:3px;padding:2px 5px;z-index:2}.portrait.target{position:relative}}
-@media(max-height:510px) and (orientation:landscape){.revealPlay :is(img,video){width:36px;height:36px}.revealPlay span,.revealPlay b{font-size:10px}.revealPlay{padding:3px 5px}}
+@media(max-width:680px){.leaderTarget{font-size:10px;position:absolute;bottom:-13px;left:5px;background:#261404;border-radius:3px;padding:2px 5px;z-index:2}.portrait.target{position:relative}}
+
 
 
 
@@ -853,7 +850,7 @@ dialog.pairView{width:min(940px,96vw);padding:12px 24px;max-height:97dvh;backgro
 #duet{position:fixed;z-index:800;left:50%;transform:translateX(-50%);top:13%;width:max-content;max-width:90vw;color:#fff7e8;background:#091728f2;border:1px solid #c7a368;border-radius:8px;box-shadow:0 5px 22px #0006;padding:9px 16px;font-size:clamp(12px,1.3vw,17px);pointer-events:none}
 #duet b,.duets b{color:#f6d18b}.duets{padding:8px 14px 20px;overflow:auto;max-height:68dvh}.duets button.plain{display:block;width:100%;text-align:left;white-space:normal;height:auto;line-height:1.7;margin:8px auto;padding:10px;font-size:13px}.duets p{font-size:13px}
 
-/* Interaction only locks scrolling on an attacker, never on the hand. */
+/* Attack gestures start on a ready ally. Placement and scrolling are in flow.css. */
 .ally .unit.ready{touch-action:none;-webkit-touch-callout:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .ally .unit.ready:active{transform:none}
 .field .unit .linkSeal,.linkSeal{display:inline-flex;align-items:center;gap:3px;color:#ffe3a2;font:bold 11px/1 "Yu Gothic UI",sans-serif;background:linear-gradient(115deg,#3b2752,#17122e 80%);border:1px solid #f7ce7b;box-shadow:0 1px 5px #1008179c;border-radius:4px 12px 12px 4px;padding:1px 5px 1px 3px}
@@ -907,10 +904,6 @@ dialog.pairView{width:min(940px,96vw);padding:12px 24px;max-height:97dvh;backgro
 .duelNumber.buffAmount{font:800 clamp(12px,1.3vw,19px)/1.3 "Yu Gothic UI",sans-serif;letter-spacing:.03em;background:#23142bde;padding:2px 5px;border-radius:5px;-webkit-text-stroke:0}
 .fallenCard{box-shadow:inset 0 0 0 2px #deb271;overflow:hidden;z-index:4;border-radius:8px}
 .fallenCard :is(img,video){position:absolute;inset:0}
-.divider:has(.linkNotice){z-index:24}
-.arena:has(.linkNotice){isolation:auto}
-.message:has(.linkNotice){position:relative}
-.linkNotice{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1.2;white-space:normal;background:linear-gradient(90deg,#12213b,#472953,#12213b);color:#ffe19e;letter-spacing:.05em}
 .aimOpen.aimFocus:before{content:"";position:absolute;inset:5px;background:linear-gradient(currentColor,currentColor) top left,linear-gradient(currentColor,currentColor) top right,linear-gradient(currentColor,currentColor) bottom left,linear-gradient(currentColor,currentColor) bottom right;background-size:14px 3px;background-repeat:no-repeat;border-inline:2px solid currentColor;color:#fff7c0;z-index:6;pointer-events:none;filter:drop-shadow(0 1px 2px #191420)}
 .pilot.aimOpen{position:relative}
 @media(orientation:landscape) and (max-height:510px){.arena .turnControls button.primary{font-size:12px;line-height:1.12;padding:4px}}
@@ -971,6 +964,182 @@ body.still .rankLIVE .gleam{animation:none}
  .lineHead{gap:3px}.lineHead .plain,.lineHead b{font-size:clamp(10px,3vw,13px);white-space:nowrap}
  .shelfBar button{font-size:11px}
 }
+
+/* The middle band follows one action at a time. Keep the illustration,
+   verb, target and controls in stable locations as the board changes. */
+.arena{grid-template-rows:8% 9.5% minmax(0,1fr) clamp(58px,9%,78px) minmax(0,1fr) 9.5% 8% 21% max(28px,4.3%)}
+.arena .divider{padding:2px clamp(5px,1.35vw,22px);gap:12px;border:1px solid #d4b47870;border-left:3px solid var(--story);border-radius:7px;background:linear-gradient(108deg,#162e49f7,#081323fa 50%,#11243bfa);box-shadow:inset 0 1px 0 #f2dcac14,0 3px 14px #03102466}
+.arena .divider .message{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;min-height:0;min-width:0;height:100%;white-space:normal;border:0;padding:0;color:#ffefd3;background:none;overflow:visible;line-height:1.3}
+.storyArt{display:grid;place-items:center;flex:none;aspect-ratio:1;height:min(95%,62px);background:#091428;color:var(--story,#c8e9eb);border:1px solid var(--story,#c7a874);border-radius:6px;box-shadow:0 1px 8px #080915a8;overflow:hidden}
+.storyArt :is(img,video){object-position:center 32%}
+.storyText,.reportCopy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.storyHead{display:flex;align-items:center;gap:7px;color:#fff3d8;font-size:16px;line-height:1.26}
+.storyHead b{font-family:var(--min);font-weight:700}
+.storyHead small,.storySource{display:inline-flex;align-items:center;white-space:nowrap;padding:2px 7px;border-radius:4px;font:bold 12px/1.3 "Yu Gothic UI",sans-serif}
+.storyHead small{color:var(--story,#f7da90);background:#ffffff0a;border:1px solid color-mix(in srgb,currentColor 38%,transparent)}
+.storySource{background:#153749;color:#8df0f4}.storySource.opposing{background:#4c2439;color:#ffafc4}
+.storyText strong{display:block;font-size:15px;color:#f8fafc;letter-spacing:.015em;line-height:1.25}
+.storyText{min-width:min(43%,340px)}
+.secondLine{display:block;font-size:12px;color:#d0e1ff;line-height:1.22;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.storyText:has(.secondLine){gap:1px}
+.nowSlot{display:flex;align-items:center;gap:4px;color:#a4dceb;font-size:clamp(11px,1.1vw,16px);font-weight:600}
+.field .slot .nowSlot svg{border:0;color:inherit;transform:none;width:16px;height:16px;padding:0}
+.field .slot .nowSlot svg path{transform:none}
+.placing .nowSlot{visibility:hidden}
+.arena .phase{font-size:12px;white-space:nowrap}
+.arena .logBtn,.last .rateBtn,.last .hintBtn{gap:4px;border-color:#8fa9c75e;padding:5px 10px;min-height:0;height:35px;font-size:13px;color:#daeff5;background:linear-gradient(120deg,#1b3551df,#122339df);flex-shrink:0}
+.guideLine{display:inline-flex;gap:8px;align-items:center;justify-content:center;text-align:center;color:#f8e8bf;font-size:clamp(13px,1.25vw,16px)}
+.arena .last{display:flex;gap:7px;align-items:center;justify-content:center;background:linear-gradient(90deg,transparent,#061327a3,transparent);overflow:visible}
+.last .footLine{display:block;min-width:0;flex:1;height:100%;color:#dbe7f9;min-height:0;padding:1px 3px;white-space:nowrap;text-align:center;overflow:hidden;text-overflow:ellipsis;background:none;border:0;font-size:13px}
+.last .rateBtn,.last .hintBtn,.last .law{height:100%;min-height:0;white-space:nowrap;font-size:12px;padding:0 10px}
+.last .rateBtn{color:#e9d49f}
+.last .hintBtn{color:#89ecef}
+.arena .turnControls .playback{display:flex;align-items:center;justify-content:center;white-space:nowrap;gap:6px;min-height:38px;font-size:14px}
+.arena .turnControls .playback:not(.primary){border-color:#66879d;background:linear-gradient(165deg,#254161,#142641)}
+.arena .turnControls .playback[aria-pressed=false]{color:#ffdf9c}
+.arena .turnControls [aria-pressed=false] svg{stroke-width:4}
+.announcing .storyArt{box-shadow:0 0 13px color-mix(in srgb,var(--story) 52%,transparent)}
+.arena .originFlash,.arena .targetFlash{outline:2px solid #ffe1a2!important;outline-offset:1px;box-shadow:0 0 16px #edb25799,inset 0 0 16px #dda9512a!important}
+.arena .targetFlash{outline-color:#ff9989!important;box-shadow:0 0 14px #ff6146af!important}
+.arena .hurtFlash,.arena .gainFlash{--pulse:#ff705b}
+.arena .gainFlash{--pulse:#65ffd2}
+body:not(.still) .arena :is(.hurtFlash,.gainFlash){animation:highlightChange 1.2s ease-out both}
+@keyframes highlightChange{10%,45%{box-shadow:0 0 18px var(--pulse);outline:2px solid var(--pulse);outline-offset:1px}}
+body.still .arena :is(.hurtFlash,.gainFlash){box-shadow:0 0 8px var(--pulse)}
+.fallReason{position:absolute;inset:26% 0 auto;text-align:center;background:linear-gradient(90deg,#390e1ebd,#511229fa,#390e1ebd);color:#ffded7;font-size:clamp(10px,1vw,16px);padding:3px 0;line-height:1.25;border-block:1px solid #ff807f;white-space:nowrap;text-shadow:0 1px 3px #100512}
+.fallenCard{outline:2px solid #ff9278;z-index:13}
+.fallenCard .unitTitle{text-align:center}
+.fallenCard .life{position:absolute;display:grid;place-items:center;border-radius:50%}
+/* Hand placement */
+.canPlace{touch-action:none;cursor:grab;-webkit-touch-callout:none}
+.canPlace:active{transform:none!important}
+.arena.placing{user-select:none;-webkit-user-select:none;cursor:grabbing;isolation:auto}
+.arena.placing *{cursor:grabbing}
+.placing .placingSource{opacity:.36;outline:1px dashed #bce6eb}
+.placing .divider{z-index:44;pointer-events:none}
+.placeLabel{gap:1em;background:linear-gradient(114deg,#061629,#10404d,#061629);font-size:clamp(12px,1.4vw,17px)}
+.placeLabel b{color:white}
+.placeLabel span{color:#ffe4a2}
+.placeLabel.blocked span{color:#ffd5d7}
+.placing .openDrop,.placing .closedDrop{position:relative;border-radius:8px}
+.placing .openDrop{outline:2px solid #74f6dc;box-shadow:0 0 12px #46f4d45a,inset 0 0 16px #46f4d43d}
+.placing .closedDrop{outline:1px solid #b57d8a}
+.placing .openDrop.dropFocus{outline:3px solid #fff2a7;outline-offset:1px;box-shadow:0 0 18px #ffcc65b8,inset 0 0 22px #ffe1955e}
+.placing .closedDrop.dropFocus{outline:2px solid #ff6579}
+.placing .ally :is(.unit,.slot),.placing .timeline button:has(.dropFlag) .queued{opacity:.5}
+.placing .queued i.openDrop{border:2px solid #90fff4;z-index:5;outline-offset:0;filter:brightness(1.24)}
+.placing .queued i.dropFocus{border-color:#fff4bc}
+.dropFlag{display:flex;align-items:center;justify-content:center;gap:6px;color:#befff6;background:linear-gradient(#154357f7,#0a273efc);border:1px solid #5be0cd;border-radius:6px;font-size:clamp(12px,1.1vw,16px);line-height:1.2;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 3px 12px #05102385;white-space:nowrap;padding:6px 10px;z-index:3;pointer-events:none}
+.dropFlag strong{display:inline-flex;align-items:center;font:700 20px/1 Georgia;gap:1px;color:#9bf7ff}
+.ally .dropFlag{padding:9px 24px;font-size:18px;letter-spacing:.06em}
+.ally .dropFlag strong{font-size:26px}
+.closedDrop .dropFlag{background:#181b2bf5;color:#c3cce1;border-color:#677085}
+.closedDrop .dropFlag small{color:#ffafbc;font-weight:600}
+.dropFocus.openDrop .dropFlag{background:linear-gradient(#fff4c2,#efc577);color:#342113;border-color:white}
+.dropFocus.openDrop .dropFlag strong{color:#063357}
+.cardInFlight{position:fixed;pointer-events:none;z-index:41;width:clamp(51px,6vw,85px);aspect-ratio:.82;transform:translate(28px,calc(-100% - 17px)) rotate(5deg);filter:drop-shadow(0 4px 10px #0009);border-radius:6px;border:2px solid var(--ink);background:#11172b;opacity:.96;--cursor:#e1f2fc}
+.cardInFlight.flip{transform:translate(calc(-100% - 28px),calc(-100% - 17px)) rotate(-5deg)}
+.cardInFlight.low{transform:translate(28px,17px) rotate(5deg)}
+.cardInFlight.low.flip{transform:translate(calc(-100% - 28px),17px) rotate(-5deg)}
+.cardInFlight.valid{--cursor:#ffdb82}.cardInFlight.invalid{--cursor:#ff7178}
+.cardInFlight :is(img,video){border-radius:4px}
+.cardInFlight b{position:absolute;inset:auto 0 0;line-height:1.3;font-size:10px;text-align:center;padding:3px 0;background:#04101dee;color:#ffe4ac}
+.cardInFlight span{position:absolute;left:-6px;top:-7px;display:grid;place-items:center;border-radius:50%;width:24px;height:24px;font:bold 17px Georgia;border:1px solid var(--cursor);background:#102139}
+.cardInFlight i{position:absolute;width:10px;height:10px;outline:2px solid var(--cursor);box-shadow:0 0 0 3px #000b;left:-30px;bottom:-29px;border-radius:50%}
+.cardInFlight.flip i{left:auto;right:-30px}
+.cardInFlight.low i{top:-21px;bottom:auto}
+/* Event history */
+.battleLog .historyTabs{position:sticky;top:0;display:flex;gap:7px;background:#0b1629;padding:6px 0;z-index:1}
+.historyTabs button{min-height:34px;flex:1;padding:4px;font-size:13px}
+.historyTabs .selected{border-color:#f9d88d;color:#ffe7a7;background:#493923}
+.battleLog .reportGuide{margin:6px 0;color:#a6bfd5;font-size:12px}
+.history.reports .reportRow{display:grid;grid-template-columns:30px 51px minmax(0,1fr);gap:9px;border-radius:0;border-left:2px solid transparent;background:linear-gradient(90deg,#152c46aa,transparent);padding:11px 5px;cursor:pointer}
+.history.reports .reportRow.lossRow{border-left-color:#ed8777;background:linear-gradient(90deg,#44213677,transparent)}
+.history.reports .reportRow span{text-decoration:none}
+.reports .storyArt{height:auto;width:100%;align-self:start}
+.reports .reportTurn{color:#abc1da;font:700 13px Georgia;align-self:start;text-align:center;padding-top:5px}
+.reportCopy{color:#bccde1;line-height:1.4;font-size:12px}
+.reportCopy strong{font-size:14px;color:#f5f7fa}
+.reportCopy .storyHead{font-size:15px}
+.history.reports .reportRow small{min-width:0}
+@media(min-width:960px) and (min-height:660px){
+ .arena{grid-template-rows:minmax(0,1fr) clamp(68px,9.6%,84px) minmax(0,1fr) 25.5% max(30px,4.5%);row-gap:6px}
+ .arena .message.reciting{gap:14px}
+ .arena .storyArt{height:94%;max-height:68px}
+}
+@media(max-width:760px){
+ .arena .divider{padding:2px 4px;gap:5px}
+ .storyHead{font-size:13px;gap:4px}
+ .storyHead small,.storySource{font-size:10px;padding:2px 4px}
+ .storyText,.reportCopy{gap:3px}
+ .storyText strong{font-size:12px;letter-spacing:0}
+ .arena .logBtn{font-size:11px;min-width:36px;flex-direction:column;gap:0;height:90%;padding:1px 3px}
+ .arena .phase{font-size:11px}
+ .arena .divider .message{gap:7px}
+ .arena .storyArt{height:auto;width:42px}
+ .last .rateBtn,.last .hintBtn,.last .law{padding-inline:6px;font-size:11px;gap:2px}
+ .last .footLine{font-size:11px}
+ .last svg{margin:0}
+ .arena .turnControls .playback{font-size:13px;min-height:34px;flex:1;padding-inline:4px}
+ .dropFlag{gap:4px;padding:5px 4px;font-size:12px}
+ .dropFlag strong{font-size:17px;gap:0}
+ .dropFlag strong svg{width:13px}
+ .dropFlag small{font-size:10px}
+ .placeLabel{flex-direction:column;gap:3px}
+ .history.reports .reportRow{grid-template-columns:23px 40px minmax(0,1fr);gap:6px}
+ .reportCopy strong{font-size:13px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .arena{grid-template-rows:7.3% 9.2% minmax(0,1fr) clamp(60px,9.2%,73px) minmax(0,1fr) 9.2% 7.3% 22% max(27px,4%);row-gap:3px}
+ .arena .message.reciting{justify-content:flex-start}
+ .arena .divider:has(.reciting) .phase{display:none}
+ .arena .storySource{font-size:11px}
+ .arena .secondLine{font-size:11px;text-overflow:ellipsis}
+ .arena .nowSlot{gap:2px}
+ .storyHead b{font-size:14px}
+ .arena .guideLine{font-size:12px;line-height:1.3;text-wrap:balance}
+ .placing .timeline .timeHeader{visibility:hidden}
+ .arena .storyArt{width:clamp(34px,11.4vw,51px)}
+ .storyText{flex:1}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:635px){
+ .arena .handCard{width:clamp(51px,calc(var(--area)*.165 - 37px),66px)}
+ .arena .hand{padding-block:2px}
+ .arena .storyText{gap:1px}
+ .arena .storyText strong{font-size:11px}
+ .arena .storyHead,.arena .storySource,.arena .storyHead small{line-height:1.1;padding-block:1px}
+ .arena .storyHead b{font-size:12px}
+ .arena .storyText:has(.secondLine) strong{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+}
+@media(max-width:370px){
+ .storyHead{gap:3px}.storyHead b{font-size:12px}.guideLine svg{display:none}
+ .storyText strong{font-size:11px}
+ .arena .divider .message{gap:4px}
+ .dropFlag{font-size:11px;gap:1px}
+ .last .footLine{font-size:10px}
+}
+@media(orientation:landscape) and (max-height:510px){
+ .arena{grid-template-rows:9.8% 10% minmax(0,1fr) 13.5% minmax(0,1fr) 10% 9.8% 10.5% 0;row-gap:1px}
+ .arena .divider{padding:0 4px;gap:5px}
+ .arena .message .storyArt{height:86%;width:auto}
+ .arena .storyHead,.arena .storyText strong,.arena .guideLine{font-size:11px;line-height:1.15}
+ .arena .divider .message{gap:6px}
+ .arena .logBtn{flex-direction:row;gap:2px;font-size:11px;padding:3px;height:85%}
+ .arena .phase{font-size:10px}
+ .arena .storyText{gap:1px}
+ .arena .secondLine{display:none}
+ .arena .storySource,.arena .storyHead small{font-size:10px;padding:0 4px}
+ .placeLabel{flex-direction:row;font-size:11px;gap:6px}
+ .arena .turnControls .playback{gap:2px;min-height:32px!important;font-size:12px;padding:2px 4px}
+ .dropFlag{padding:3px 6px;font-size:11px}
+ .ally .dropFlag{font-size:13px;padding:4px 12px}
+ .ally .dropFlag strong,.dropFlag strong{font-size:16px}
+ .last .footLine{font-size:10px}
+ .last .rateBtn,.last .hintBtn,.last .law{font-size:11px;padding:0 6px}
+}
+@media(prefers-reduced-motion:reduce){
+ body .arena :is(.hurtFlash,.gainFlash){animation:none!important}
+}
 .pull:not(.shown) .frontDesign{visibility:hidden}.pull.shown .frontDesign{visibility:visible;transition:visibility 0s calc(var(--wait,0s) + .13s)}.pull.shown .backDesign{visibility:hidden;transition:visibility 0s calc(var(--wait,0s) + .14s)}body.still .pull .flipper>span{transition:none}</style></head>
 <body><div id="sky"></div><div id="stars"></div><div id="app"><header id="top"></header><main id="main"></main></div><dialog id="modal"></dialog><div role="status" id="toast"></div><div id="fx" aria-hidden="true"></div>
 <script>'use strict';(()=>{const BANK={"v":{"0":["窯の火なら、ここにあるよ！","Laura","audio/v-0.mp3"],"1":["隊長、赤旗を上げてください！","Voice Design V4・A","audio/v-1.mp3"],"2":["今日は火鼠より先に着く！","Voice Design V4・B","audio/v-2.mp3"],"3":["二本目は、一拍遅れて来るぞ。","Voice Design V4・C","audio/v-3.mp3"],"4":["消灯命令か。ひとつだけ、見逃せ。","Voice Design V4・B","audio/v-4.mp3"],"5":["灰の中に、また切符じゃ。","Voice Design V4・B","audio/v-5.mp3"],"9":["煙の先に、仲間がいる。","Harry","audio/v-9.mp3"],"10":["蹄の跡をたどって！","Will","audio/v-10.mp3"],"11":["パンの耳は、あの子のぶんよ。","Voice Design V4・A","audio/v-11.mp3"],"18":["港の火を絶やすな。王命だ！","Voice Design V4・A","audio/v-18.mp3"],"19":["雲の切れ目、いまよ！","Laura","audio/v-19.mp3"],"20":["殻の向こうで、歌がする。","Jessica","audio/v-20.mp3"],"21":["泉に映った顔、覚えているぞ。","Voice Design V4・A","audio/v-21.mp3"],"22":["返却期限、過ぎてますよ！","Voice Design V4・A","audio/v-22.mp3"],"23":["霧の中でも、鈴は聞こえる。","Voice Design V4・B","audio/v-23.mp3"],"24":["雲を裂く！　今だ、撃て！","Harry","audio/v-24.mp3"],"25":["宛名より、窓の匂いを覚えろ。","Voice Design V4・A","audio/v-25.mp3"],"27":["こぼれた星を、拾っておいて。","Lily","audio/v-27.mp3"],"28":["凍らせるのは、落ちる一瞬だけ。","Voice Design V4・A","audio/v-28.mp3"],"30":["あの窓、まだ待ってる人がいる。","Voice Design V4・A","audio/v-30.mp3"],"32":["飛び方は、小鳥に習ったんだ！","Voice Design V4・B","audio/v-32.mp3"],"38":["桜の根に、まだ熱がある。","Voice Design V4・A","audio/v-38.mp3"],"39":["この手紙、百年待たせたね。","Voice Design V4・A","audio/v-39.mp3"],"40":["飯は一人分、多く頼む。","Voice Design V4・B","audio/v-40.mp3"],"41":["橋を閉じろ！　列車が来るぞ！","Voice Design V4・C","audio/v-41.mp3"],"42":["点呼だ。消えた者の名も呼べ。","Voice Design V4・A","audio/v-42.mp3"],"43":["この筆跡、私のものだわ。","Voice Design V4・B","audio/v-43.mp3"],"49":["名を覚えるのが、せめてもの弔いだ。","Voice Design V4・A","audio/v-49.mp3"],"51":["対岸の灯、今夜もゼロ。","Daniel","audio/v-51.mp3"],"52":["その羽は、見なかったことにする。","Voice Design V4・C","audio/v-52.mp3"],"57":["あの尻尾が揺れたら、門を開けて。","Voice Design V4・B","audio/v-57.mp3"],"58":["鍵を持つ者も、囚人だ。","Voice Design V4・A","audio/v-58.mp3"],"59":["待って！　まだ声が聞こえる！","Sarah","audio/v-59.mp3"],"60":["星の穴、ぼくが縫うよ。","Voice Design V4・B","audio/v-60.mp3"],"61":["空白を、ゼロと書かないで。","Voice Design V4・B","audio/v-61.mp3"],"62":["朝が来るまで、私の陰に。","Lily","audio/v-62.mp3"],"67":["休符まで、私の合図を。","Voice Design V4・C","audio/v-67.mp3"],"68":["湖のほうが、星が多い！","Voice Design V4・B","audio/v-68.mp3"],"69":["ボタンの代わりに、この石は？","River","audio/v-69.mp3"],"73":["お茶をどうぞ。朝はもうすぐ。","Voice Design V4・B","audio/v-73.mp3"],"74":["日の出は見える。朝食が見えない。","Voice Design V4・B","audio/v-74.mp3"],"78":["消えた星から、手紙が届いた。","Matilda","audio/v-78.mp3"],"79":["今夜は、仮面を外そう。","Voice Design V4・B","audio/v-79.mp3"],"80":["傷の匂いだ。こっちだ！","Harry","audio/v-80.mp3"],"81":["公の命令でも、従えぬ。","Voice Design V4・C","audio/v-81.mp3"],"82":["三つ目の鐘で、お支払いを。","Voice Design V4・A","audio/v-82.mp3"],"83":["悪夢は俺に食わせろ。","Callum","audio/v-83.mp3"],"87":["雪がやむまで、翼の下に。","Voice Design V4・B","audio/v-87.mp3"],"88":["七つの傷。誰をかばったの？","Voice Design V4・A","audio/v-88.mp3"],"89":["船を押せ！　傷はあとだ！","Voice Design V4・B","audio/v-89.mp3"],"90":["この幕の内へ、負傷者を！","Brian","audio/v-90.mp3"],"96":["思い出ひとつ、買いましょうか。","Voice Design V4・A","audio/v-96.mp3"],"98":["妹には告げるな。船を出せ。","Voice Design V4・B","audio/v-98.mp3"],"99":["港へ帰ろう。僕の足で。","Voice Design V4・A","audio/v-99.mp3"],"100":["一秒あれば、間に合う！","Voice Design V4・A","audio/v-100.mp3"],"101":["石炭ひとつ、三秒短縮！","Voice Design V4・A","audio/v-101.mp3"],"102":["手紙より、先に着いてみせる！","Liam","audio/v-102.mp3"],"105":["狙うのは、砂時計だけ。","Voice Design V4・A","audio/v-105.mp3"],"106":["門を閉じろ。夜が来る。","Voice Design V4・B","audio/v-106.mp3"],"107":["あの子の明日、凍らせてでも守る。","Voice Design V4・A","audio/v-107.mp3"],"110":["名前の灰だけ、軽すぎる。","Voice Design V4・B","audio/v-110.mp3"],"111":["その暦は、まだ食えぬ。","Brian","audio/v-111.mp3"],"112":["この予約は、私の名で取り消す。","Voice Design V4・B","audio/v-112.mp3"],"115":["三つ目の音は、あなたの声で。","Voice Design V4・C","audio/v-115.mp3"],"116":["歌を、対岸まで通せ！","Adam","audio/v-116.mp3"],"117":["三つの星を、起こす時ね。","Voice Design V4・A","audio/v-117.mp3"],"118":["上着の裏で、芽が出たよ！","Jessica","audio/v-118.mp3"],"120":["残り十九ページ。道が見えた！","Voice Design V4・B","audio/v-120.mp3"],"121":["まだ、本を閉じるな！","Voice Design V4・A","audio/v-121.mp3"],"122":["明日の欄は、空けておけ。","Voice Design V4・B","audio/v-122.mp3"],"125":["書庫で火を使うな！","Voice Design V4・C","audio/v-125.mp3"],"126":["綴じ穴が、一つずれとる。","Voice Design V4・A","audio/v-126.mp3"],"127":["この一行は、焼かせんぞ。","Voice Design V4・C","audio/v-127.mp3"],"130":["灰で、海に道を描け！","Voice Design V4・B","audio/v-130.mp3"],"131":["あの背中が見えるまで、眠れない。","Voice Design V4・B","audio/v-131.mp3"],"132":["疲れは、波に変えて返そう。","Voice Design V4・B","audio/v-132.mp3"],"135":["明日の俺に、借りとくよ。","Voice Design V4・A","audio/v-135.mp3"],"136":["あいつの借りなら、俺が受ける。","Adam","audio/v-136.mp3"],"137":["お時間をお求めですか？","Voice Design V4・A","audio/v-137.mp3"],"138":["代金は、三つ先の鐘で！","Voice Design V4・B","audio/v-138.mp3"],"140":["待って、列車が揺れた時に入れ替わったかも！","Voice Design V4・B","audio/v-140.mp3"],"141":["裏門の鍵を、二つに分けて。","Voice Design V4・B","audio/v-141.mp3"],"142":["わたくしの街に、明日を返しなさい。","Voice Design V4・B","audio/v-142.mp3"],"s0":["剣士さんのポケット、パンの匂いだ。","Laura","audio/v-s0.mp3"],"s18":["なんだ、この冠が気に入ったのか。","Voice Design V4・A","audio/v-s18.mp3"],"s19":["見える？　あれが、本物の朝よ。","Laura","audio/v-s19.mp3"],"s20":["お母さんの歌が、ふたつ聞こえる。","Jessica","audio/v-s20.mp3"],"s38":["百年ぶりに、あの駅に列車が帰ってきたのだ。","Voice Design V4・A","audio/v-s38.mp3"],"s39":["赤い封筒、覚えてる？ 開けてごらん。","Voice Design V4・A","audio/v-s39.mp3"],"s58":["飛んでゆけ。わしの判決が届かぬところまで。","Voice Design V4・A","audio/v-s58.mp3"],"s59":["異議、一件。確かに記録しました。","Sarah","audio/v-s59.mp3"],"s60":["ボタンなら、まだひとつ余ってるよ。","Voice Design V4・B","audio/v-s60.mp3"],"s73":["どんなに偉い人でも、このお茶だけは私と半分こです。","Voice Design V4・B","audio/v-s73.mp3"],"s78":["百年前の光が、まだ旅をしてたのね。","Matilda","audio/v-s78.mp3"],"s79":["百年も隠してた顔なのにね。","Voice Design V4・B","audio/v-s79.mp3"],"s87":["春になったら、どこへでも飛んでけ。","Voice Design V4・B","audio/v-s87.mp3"],"s98":["敵を招くのが、それほどおかしいかな？","Voice Design V4・B","audio/v-s98.mp3"],"s99":["そうだよ、ただいま。やっと帰れたよ。","Voice Design V4・A","audio/v-s99.mp3"],"s100":["遅刻の理由？ この子、震えてたから。","Voice Design V4・A","audio/v-s100.mp3"],"s107":["あの日も、こんなふうに雪が降ってた。","Voice Design V4・A","audio/v-s107.mp3"],"s112":["ユノ。そうだ、それが私の名前だった。","Voice Design V4・B","audio/v-s112.mp3"],"s117":["あら、三つ目の星はどこへ？","Voice Design V4・A","audio/v-s117.mp3"],"s122":["答えは急がなくていい。春はまだ長いぞ。","Voice Design V4・B","audio/v-s122.mp3"],"s127":["おいおい、下巻から読んだら泣けんじゃないか！","Voice Design V4・C","audio/v-s127.mp3"],"s132":["おかえり。海の言葉でそう言っているのだよ。","Voice Design V4・B","audio/v-s132.mp3"],"s137":["たった一分だけ、買い戻したいんです。","Voice Design V4・A","audio/v-s137.mp3"],"s142":["どうか、隣で朝が来るのを見ていてください。","Voice Design V4・B","audio/v-s142.mp3"],"p0_0":["ねえ、覚えてる？","Voice Design V4・A","audio/v-p0_0.mp3"],"p0_1":["三年前のあの日も、君を置いていくつもりなんてなかった。","Voice Design V4・A","audio/v-p0_1.mp3"],"p1_0":["遅刻の理由？ この子、震えてたから。","Voice Design V4・A","audio/v-p1_0.mp3"],"p1_1":["今日は切符を届けに来たよ！","Laura","audio/v-p1_1.mp3"],"p2_0":["パンの耳、残ってる？","Laura","audio/v-p2_0.mp3"],"p2_1":["ほら、冷ましておいたよ。","Voice Design V4・A","audio/v-p2_1.mp3"],"p3_0":["朝になれば、俺もただの男に戻る。","Voice Design V4・A","audio/v-p3_0.mp3"],"p3_1":["港へ帰ろう。僕の足で。","Voice Design V4・A","audio/v-p3_1.mp3"],"p4_0":["妹には告げるな。","Voice Design V4・B","audio/v-p4_0.mp3"],"p4_1":["お兄様、どうしていつも、あなたが傷つくことを先に決めてしまうのですか？","Voice Design V4・B","audio/v-p4_1.mp3"],"p5_0":["針を止められるのは、一度だけよ。","Voice Design V4・A","audio/v-p5_0.mp3"],"p5_1":["わたくしにも、選ばせてください。","Voice Design V4・B","audio/v-p5_1.mp3"],"p6_0":["お願いですから、ちょっとだけ頭を上げてください。","Voice Design V4・A","audio/v-p6_0.mp3"],"p6_1":["もう返す時間かね。仕方がない。","Voice Design V4・C","audio/v-p6_1.mp3"],"p7_0":["お前は何を残したい？","Voice Design V4・B","audio/v-p7_0.mp3"],"p7_1":["そこの本は持っていかないでくれ。枕にちょうどいいんだ。","Voice Design V4・C","audio/v-p7_1.mp3"],"p8_0":["たった一分だけ、買い戻したいんです。","Voice Design V4・A","audio/v-p8_0.mp3"],"p8_1":["紙とインクを頼む。","Voice Design V4・B","audio/v-p8_1.mp3"],"p9_0":["ユノ。お前の名だ。","Voice Design V4・A","audio/v-p9_0.mp3"],"p9_1":["もう一度、その名をお聞かせくれないか。","Voice Design V4・B","audio/v-p9_1.mp3"],"p10_0":["今日だけは手が震えて、穴に入らん。","Voice Design V4・A","audio/v-p10_0.mp3"],"p10_1":["待ってくれ！","Voice Design V4・B","audio/v-p10_1.mp3"],"p11_0":["ほら、ぴったり！ あれ、どうして泣いてるの？","Voice Design V4・B","audio/v-p11_0.mp3"],"p11_1":["しっ、もう少し小さな声で。","Voice Design V4・B","audio/v-p11_1.mp3"],"p12_0":["星の穴、ぼくが縫うよ。","Voice Design V4・B","audio/v-p12_0.mp3"],"p12_1":["ならば今夜は、私の背中に乗るといい。","Voice Design V4・B","audio/v-p12_1.mp3"],"p13_0":["ボタンなら、まだひとつ余ってるよ。","Voice Design V4・B","audio/v-p13_0.mp3"],"p13_1":["ボタンのふりをしても、私の目はごまかせないわよ。","Voice Design V4・A","audio/v-p13_1.mp3"],"p14_0":["昨日、あなたが王様だって聞きました。","Voice Design V4・B","audio/v-p14_0.mp3"],"p14_1":["王の印も、帰国の証も、もう手元にはない。","Voice Design V4・A","audio/v-p14_1.mp3"],"p15_0":["白い糸が、あと少ししか残ってないんだ。","Voice Design V4・B","audio/v-p15_0.mp3"],"p15_1":["痛みを分ける方法なら知ってるわ。","Voice Design V4・A","audio/v-p15_1.mp3"],"p16_0":["七つの傷。誰をかばったの？","Voice Design V4・A","audio/v-p16_0.mp3"],"p16_1":["妹には告げるな。","Voice Design V4・B","audio/v-p16_1.mp3"],"p17_0":["すまない、途中で宛名が消えちゃってさ。","Voice Design V4・A","audio/v-p17_0.mp3"],"p17_1":["宛名より、窓の匂いを覚えろ。","Voice Design V4・A","audio/v-p17_1.mp3"],"p18_0":["なあ、もう明かりを消していいか？","Voice Design V4・B","audio/v-p18_0.mp3"],"p18_1":["眠れないのか、小さな星よ。","Voice Design V4・B","audio/v-p18_1.mp3"],"p19_0":["明日の俺に、借りとくよ。","Voice Design V4・A","audio/v-p19_0.mp3"],"p19_1":["お代は明日のあなたからいただきましょう。","Voice Design V4・A","audio/v-p19_1.mp3"],"p20_0":["右の瓶は薬。左の瓶は……","Voice Design V4・B","audio/v-p20_0.mp3"],"p20_1":["右の車両に瓶を、左の車両に手紙を。","Voice Design V4・B","audio/v-p20_1.mp3"],"p21_0":["あ、いた！","Voice Design V4・B","audio/v-p21_0.mp3"],"p21_1":["いいとも。今夜だけはそこがお前の城だ。","Voice Design V4・A","audio/v-p21_1.mp3"],"p22_0":["ひとつ、ふたつ。","Voice Design V4・C","audio/v-p22_0.mp3"],"p22_1":["三つ目の音は、あなたの声で。","Voice Design V4・C","audio/v-p22_1.mp3"],"p23_0":["今度こそ、ふたりで一緒に帰ろう。","Voice Design V4・A","audio/v-p23_0.mp3"],"p23_1":["行って、リト。今度は私が背中を押す。","Voice Design V4・A","audio/v-p23_1.mp3"],"p24_0":["今夜は、わたくしが船の舵を取ります。","Voice Design V4・B","audio/v-p24_0.mp3"],"p24_1":["船を出せ。","Voice Design V4・B","audio/v-p24_1.mp3"],"p25_0":["出てきていいぞ。","Voice Design V4・A","audio/v-p25_0.mp3"],"p25_1":["誰も僕を覚えていなかったら、どうしようかな。","Voice Design V4・A","audio/v-p25_1.mp3"]},"pairs":[[107,100,"any","p0_0","p0_1"],[100,0,"any","p1_0","p1_1"],[0,11,"any","p2_0","p2_1"],[18,99,"any","p3_0","p3_1"],[98,142,"any","p4_0","p4_1"],[107,142,"any","p5_0","p5_1"],[22,127,"any","p6_0","p6_1"],[122,127,"any","p7_0","p7_1"],[137,112,"any","p8_0","p8_1"],[49,112,"any","p9_0","p9_1"],[58,112,"any","p10_0","p10_1"],[60,79,"any","p11_0","p11_1"],[60,132,"any","p12_0","p12_1"],[60,117,"any","p13_0","p13_1"],[73,99,"any","p14_0","p14_1"],[87,88,"any","p15_0","p15_1"],[88,98,"any","p16_0","p16_1"],[39,25,"any","p17_0","p17_1"],[131,132,"any","p18_0","p18_1"],[135,137,"any","p19_0","p19_1"],[140,141,"any","p20_0","p20_1"],[32,18,"any","p21_0","p21_1"],[67,115,"any","p22_0","p22_1"],[100,107,"ally","p23_0","p23_1"],[142,98,"ally","p24_0","p24_1"],[18,99,"enemy","p25_0","p25_1"]],"fx":{"tap":"audio/fx-tap.mp3","choice":"audio/fx-choice.mp3","unseal":"audio/fx-unseal.mp3","reserve":"audio/fx-reserve.mp3","summon":"audio/fx-summon.mp3","hit":"audio/fx-hit.mp3","foil":"audio/fx-foil.mp3","turn":"audio/fx-turn.mp3","lose":"audio/fx-lose.mp3","win":"audio/fx-win.mp3","home":"audio/fx-home.mp3","battle":"audio/fx-battle.mp3","abyss":"audio/fx-abyss.mp3","armor":"audio/fx-armor.mp3","arrow":"audio/fx-arrow.mp3","block":"audio/fx-block.mp3","break":"audio/fx-break.mp3","chime":"audio/fx-chime.mp3","clock":"audio/fx-clock.mp3","dragon":"audio/fx-dragon.mp3","draw":"audio/fx-draw.mp3","fall":"audio/fx-fall.mp3","fire":"audio/fx-fire.mp3","frost":"audio/fx-frost.mp3","guard":"audio/fx-guard.mp3","heal":"audio/fx-heal.mp3","ice":"audio/fx-ice.mp3","inferno":"audio/fx-inferno.mp3","law":"audio/fx-law.mp3","paper":"audio/fx-paper.mp3","pulse":"audio/fx-pulse.mp3","royal":"audio/fx-royal.mp3","rush":"audio/fx-rush.mp3","smash":"audio/fx-smash.mp3","spell":"audio/fx-spell.mp3","star":"audio/fx-star.mp3","steel":"audio/fx-steel.mp3","surf":"audio/fx-surf.mp3","swirl":"audio/fx-swirl.mp3","trap":"audio/fx-trap.mp3","watch":"audio/fx-watch.mp3","wave":"audio/fx-wave.mp3"}},VOICES=BANK.v;
@@ -981,7 +1150,22 @@ const CARDS=[{"i":0,"name":"火鼠","c":1,"a":2,"h":2,"ops":[],"g":false,"r":fal
 const R=(()=>{
 // Observe only the live duel. Simulation branches and saves carry no visual state.
 const observers=new WeakMap()
-function observe(g){if(!observers.has(g))observers.set(g,[])}
+function observe(g,record=false){
+ if(!observers.has(g))observers.set(g,[])
+ if(record)observers.get(g).scenes??=[]
+}
+// A scene ends at an observable rules boundary. Do not put presentation state in
+// the saved game or in any of the AI's speculative branches.
+function takeScenes(g){return observers.get(g)?.scenes?.splice(0)||[]}
+function snapshot(g){
+ const ps=g.ps.map(p=>({...p,b:p.b.map(x=>({...x})),q:p.q.map(x=>({...x})),hand:p.hand.slice(),pile:p.pile.slice(),trap:p.trap.slice(),dead:p.dead.slice(),debt:p.debt.slice(),bomb:p.bomb.slice(),bombFrom:p.bombFrom?.slice()}))
+ return {...g,ps,log:[]}
+}
+function cue(g,kind,p,v,detail){
+ const out=observers.get(g)
+ if(!out?.scenes)return
+ out.scenes.push({kind,s:p.s,i:v?.i,id:v?.id,...detail,signals:out.splice(0),view:snapshot(g)})
+}
 function drain(g){return observers.get(g)?.splice(0)||[]}
 function signal(g,kind,p,v,n=0,targets=[]){
  let out=observers.get(g)
@@ -1045,23 +1229,23 @@ function finish(g){
  }
  return false
 }
-function trigger(g,p,k){
+function trigger(g,p,k,cause){
  for(let v of p.b){let c=CARDS[v.i]
- if(c.key===k){g.ps[1-p.s].hp-=c.power;signal(g,"link",p,v,c.power);add(g,who(p.s)+'の「'+c.name+'」が連動！ 敵本体に'+c.power+'ダメージ',v.i)}
+ if(c.key===k){g.ps[1-p.s].hp-=c.power;signal(g,"link",p,v,c.power);add(g,who(p.s)+'の「'+c.name+'」が連動！ 敵本体に'+c.power+'ダメージ',v.i);cue(g,'link',p,v,{cause:cause?.i})}
  }
 }
-function fatigue(g,p,n){
+function fatigue(g,p,n,cause){
  while(n--&&g.ps.every(a=>a.hp>0)){
  p.fat++
- if(p.b.some(v=>CARDS[v.i].key===6)){add(g,who(p.s)+'は疲労を攻撃に変換');trigger(g,p,6)}
- else {p.hp-=p.fat;add(g,who(p.s)+'に疲労で'+p.fat+'ダメージ')}
+ if(p.b.some(v=>CARDS[v.i].key===6)){add(g,who(p.s)+'は疲労を攻撃に変換');trigger(g,p,6,cause)}
+ else {p.hp-=p.fat;add(g,who(p.s)+'に疲労で'+p.fat+'ダメージ');cue(g,'fatigue',p,cause,{n:p.fat})}
  }}
-function draw(g,p,n){
+function draw(g,p,n,cause,flush){
  while(n--&&p.hp>0){
  let v=p.pile.pop()
- if(!v){fatigue(g,p,1);continue};if(g.sim){if(p.hand.length<9)p.hand.push(v);continue}
- if(p.hand.length>=9){dead(p,v);add(g,who(p.s)+'の手札が満杯で「'+CARDS[v.i].name+'」を破棄',v.i)}
- else{p.hand.push(v);if(!p.s)add(g,'「'+CARDS[v.i].name+'」を引いた',v.i);else add(g,'CPUが1枚引いた')}
+ if(!v){flush?.();fatigue(g,p,1,cause);continue};if(g.sim){if(p.hand.length<9)p.hand.push(v);continue}
+ if(p.hand.length>=9){dead(p,v);signal(g,'overflow',p,v,1);add(g,who(p.s)+'の手札が満杯で「'+CARDS[v.i].name+'」を破棄',v.i)}
+ else{p.hand.push(v);signal(g,'draw',p,p.s?null:v,1);if(!p.s)add(g,'「'+CARDS[v.i].name+'」を引いた',v.i);else add(g,'CPUが1枚引いた')}
  }}
 function free(p,d){return d<=0||p.q.filter(v=>v.d===d).length<3}
 function targets(g,c){
@@ -1097,12 +1281,23 @@ function moves(g){
  return result
 }
 function weakest(p){return top(p.b,v=>-v.a-v.h)}
-function resolve(g,p,v,target){
- let c=CARDS[v.i],e=g.ps[1-p.s]
- signal(g,'resolve',p,v)
+const noStep=()=>{}
+function resolve(g,p,v,target,reason='play'){
+ let c=CARDS[v.i],e=g.ps[1-p.s],hidden=c.type==='罠'&&!!p.s
+ let kind=reason,step=noStep
+ if(observers.get(g)?.scenes){
+  // Emit once per card, splitting nested resolutions and passive abilities.
+  step=()=>{
+   if(!observers.get(g).length)return
+   cue(g,kind,p,hidden?null:v,{hidden})
+   kind='effect'
+  }
+ }
+ signal(g,'resolve',p,hidden?null:v)
  if(c.a){
  if(p.b.length===5){
  let w=weakest(p);remove(p.b,w);dead(p,w);add(g,'満員のため「'+CARDS[w.i].name+'」を交代',w.i)
+ signal(g,'replace',p,w)
  }
  p.b.push({i:v.i,id:v.id,a:c.a,h:c.h,ready:c.r})
  }else if(c.type==='罠')p.trap.push(v)
@@ -1110,35 +1305,40 @@ function resolve(g,p,v,target){
  for(let op of c.ops){
  let n=+op[1],u=top(e.b,x=>x.a*100+x.h)
  if(observers.has(g)){
- let k=op[0],amount=k==='q'?p.count*n:k==='h'?Math.min(30-p.hp,n):n
+ let k=op[0],amount=k==='q'?p.count*n:k==='h'?Math.min(30-p.hp,n):k==='u'&&e.bomb.length>=2?0:n
  let ids=k==='a'?e.b.map(x=>x.id):k==='b'?p.b.map(x=>x.id):k==='k'&&u?[u.id]:target&&'xyjz'.includes(k)?[target.id]:[]
- if(!'grt'.includes(k)&&!(k==='u'&&e.bomb.length>=2)&&amount>0)signal(g,k,p,v,amount,ids)
+ if(!'grt'.includes(k))signal(g,k,p,hidden?null:v,amount,ids)
  }
  switch(op[0]){
  case 'f':e.hp-=n;break
  case 'a':e.b.forEach(x=>x.h-=n);break
  case 'k':if(u){u.h-=n;add(g,'「'+CARDS[u.i].name+'」に'+n+'ダメージ',u.i)}break
  case 'b':p.b.forEach(x=>x.a+=n);break
- case 'd':draw(g,p,n);break
+ case 'd':draw(g,p,n,v,step);break
  case 'h':p.hp=Math.min(30,p.hp+n);break
  case 'p':p.hp-=n;break
- case 'n':trigger(g,p,7);p.debt.push({due:p.turn+3,n});break
+ case 'n':p.debt.push({due:p.turn+3,n,i:v.i});step();trigger(g,p,7,v);break
  case 'q':e.hp-=p.count*n;add(g,'予約'+p.count+'枚で敵本体に'+p.count*n+'ダメージ');break
  case 'l':g.law=n;g.lawId=v.i;g.expiry=g.t+4;break
- case 'j':remove(p.q,target);dead(p,target);trigger(g,p,2);break
- case 'u':if(e.bomb.length<2){e.bomb.push(n);trigger(g,p,8)}else add(g,'時限弾は満杯で不発');break
- case 'w':fatigue(g,p,n);break
+ case 'j':remove(p.q,target);dead(p,target);step();trigger(g,p,2,v);break
+ case 'u':if(e.bomb.length<2){
+  if(!g.sim){e.bombFrom??=[];e.bombFrom[e.bomb.length]=v.i}
+  e.bomb.push(n);step();trigger(g,p,8,v)
+ }else add(g,'時限弾は満杯で不発');break
+ case 'w':step();fatigue(g,p,n,v);break
  case 'v':for(let z=0;z<n;z++){
  let x=p.dead.find(x=>!CARDS[x.i].a&&!CARDS[x.i].ops.some(o=>o[0]==='v'))
  if(!x)break;remove(p.dead,x);p.pile.unshift(x)
  }break
  case 'z':remove(e.q,target);dead(e,target);break
- case 'y':trigger(g,p,1);target.d++;target.slow=true;break
- case 'x':trigger(g,p,0);target.d-=n
- if(target.d<=0){remove(p.q,target);add(g,'「'+CARDS[target.i].name+'」が即時発動',target.i);resolve(g,p,target);p.count++}
+ case 'y':target.d++;target.slow=true;step();trigger(g,p,1,v);break
+ case 'x':target.d-=n;step();trigger(g,p,0,v)
+ if(target.d<=0){remove(p.q,target);add(g,'「'+CARDS[target.i].name+'」が即時発動',target.i);resolve(g,p,target,null,'accelerated');p.count++}
  break
  }clean(g,e)
- }}
+ }
+ step()
+}
 function play(g,id,d,targetId){
  let p=g.ps[g.active],v=p.hand.find(v=>v.id===id)
  if(!v||can(g,v,d))return false
@@ -1147,7 +1347,7 @@ function play(g,id,d,targetId){
  remove(p.hand,v);p.m-=c.c-d
  let label=c.type==='罠'&&p.s?'罠を設置':'「'+c.name+'」'+(d?'を'+d+'ターン後に予約':'を使用')+(target?' → '+CARDS[target.i].name:'')
  add(g,who(p.s)+'が'+label,c.type==='罠'&&p.s?-1:v.i)
- if(d)p.q.push({...v,d});else resolve(g,p,v,target)
+ if(d){p.q.push({...v,d});cue(g,'reserve',p,v,{d})}else resolve(g,p,v,target)
  finish(g);return true
 }
 function start(g){
@@ -1158,20 +1358,31 @@ function start(g){
  if(g.t>=g.expiry){g.law=0;g.lawId=-1}
  add(g,who(p.s)+'のターン '+p.turn)
  p.b.forEach(v=>v.ready=true)
- for(let n of p.bomb){p.hp-=n;signal(g,"bomb",p,null,n);add(g,who(p.s)+'に時限弾で'+n+'ダメージ')}p.bomb=[]
- for(let x of p.debt)if(x.due===p.turn){p.hp-=x.n;signal(g,"debt",p,null,x.n);add(g,who(p.s)+'に負債で'+x.n+'ダメージ')}
+ while(p.bomb.length){
+ let n=p.bomb.shift(),i=g.sim?undefined:p.bombFrom?.shift()
+ p.hp-=n;signal(g,'bomb',p,null,n);add(g,who(p.s)+'に時限弾で'+n+'ダメージ')
+ cue(g,'bomb',p,null,{i,n})
+ }
+ for(let x of p.debt.slice())if(x.due===p.turn){
+ remove(p.debt,x);p.hp-=x.n;signal(g,'debt',p,null,x.n);add(g,who(p.s)+'に負債で'+x.n+'ダメージ')
+ cue(g,'debt',p,null,{i:x.i,n:x.n})
+ }
  p.debt=p.debt.filter(x=>x.due>p.turn)
  if(finish(g))return true
- p.q.forEach(v=>v.d--)
- for(let v of p.q.slice())if(!v.d){
- remove(p.q,v);add(g,who(p.s)+'の予約「'+CARDS[v.i].name+'」が発動',v.i);resolve(g,p,v);p.count++
- if(finish(g))return true
+ // Resolve in reservation order. Keep the remaining cards visible in their
+ // original slots until the last due card leaves the timeline.
+ for(let v of p.q.slice())if(v.d===1){
+ remove(p.q,v);add(g,who(p.s)+'の予約「'+CARDS[v.i].name+'」が発動',v.i);resolve(g,p,v,null,'scheduled');p.count++
+ if(finish(g)){p.q.forEach(x=>x.d--);return true}
  }
+ p.q.forEach(v=>v.d--)
  if(p.count>=3)trigger(g,p,3)
  trigger(g,p,p.pile.length<=19?4:5)
  if(finish(g))return true
- if(g.t===2)draw(g,p,1)
- if(g.t>1)draw(g,p,1+Number(p.count>0&&p.pile.length>5))
+ let showDraw=()=>{if(observers.get(g)?.length)cue(g,'draw',p,null)}
+ if(g.t===2)draw(g,p,1,null,showDraw)
+ if(g.t>1)draw(g,p,1+Number(p.count>0&&p.pile.length>5),null,showDraw)
+ showDraw()
  finish(g);return true
 }
 function legalHits(g){
@@ -1186,19 +1397,21 @@ function attack(g,id,target){
  if(e.trap.length){
  let trap=e.trap.shift(),c=CARDS[trap.i],n=Number(c.ops[0][1]);dead(e,trap);v.h-=n;clean(g,p)
  add(g,'罠「'+c.name+'」が「'+CARDS[v.i].name+'」に'+n+'ダメージ',trap.i)
+ cue(g,'trap',e,trap,{n,target:v.id,blocked:v.h<=0,aim:target})
  if(v.h<=0)return true
  }
  let u=e.b.find(x=>x.id===target),atk=damage(g,v)
  add(g,who(p.s)+'の「'+CARDS[v.i].name+'」→'+(u?CARDS[u.i].name:who(e.s))+' に'+atk+'ダメージ',v.i)
  if(u){u.h-=atk;v.h-=u.a;clean(g,p);clean(g,e)}
  else{e.hp-=atk;if(g.law===2)p.hp=Math.min(30,p.hp+1)}
+ cue(g,'attack',p,v,{target,n:atk,counter:u?.a})
  finish(g);return true
 }
 function end(g){
  if(!['main','combat'].includes(g.stage))return false
  g.active=1-g.active;g.stage='next';finish(g);return true
 }
-return {ace,count,limit,validate,rng,shuffle,who,type,laws,desc,create,replace,top,free,targets,can,moves,weakest,play,start,legalHits,damage,attack,end,observe,drain}
+return {ace,count,limit,validate,rng,shuffle,who,type,laws,desc,create,replace,top,free,targets,can,moves,weakest,play,start,legalHits,damage,attack,end,observe,drain,takeScenes,snapshot}
 })()
 
 
@@ -1403,6 +1616,7 @@ const current=()=>[...PRESETS,...custom][selected]||PRESETS[0]
 if(![...PRESETS,...custom][selected])selected=0
 function toast(text){let n=$('#toast');if(modal.open){n=$('.dialogToast')||document.createElement('div');n.className='dialogToast';modal.append(n);setTimeout(()=>n.remove(),2500)}n.textContent=text;n.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.classList.remove('on'),2450)}
 function pane(label,body,cls='',back=false){
+ if(screen==='battle'){cancelPlace();cancelAim();clearTimeout(timer);clearTimeout(resultTimer)}
  if(back===true&&modal.open)dialogStack.push([modal.innerHTML,modal.className,modal.scrollTop])
  else if(back!=='replace')dialogStack=[]
  modal.className=cls
@@ -1523,7 +1737,7 @@ const sound=(()=>{
  }
  function duet(j,preview=false){let r=BANK.pairs[j];lines(r.slice(3),.12,r,preview)}
  function meet(before){
- let units=gNow().ps.flatMap((p,s)=>p.b.map(v=>({...v,s,fresh:!before[s].b.some(o=>o.id===v.id)})))
+ let units=visibleGame().ps.flatMap((p,s)=>p.b.map(v=>({...v,s,fresh:!before[s].b.some(o=>o.id===v.id)})))
  let heard=session.heard??=[],found=false
  let order=BANK.pairs.map((r,i)=>i).sort((i,j)=>Number(BANK.pairs[i][2]==='any')-Number(BANK.pairs[j][2]==='any'))
  for(let j of order){
@@ -1567,18 +1781,13 @@ function point(n){
  let r=n?.getBoundingClientRect()
  return r?[r.x+r.width/2,r.y+r.height/2]:[innerWidth/2,innerHeight/2]
 }
-function traceHit(g,id,target){
- let s=g.active,v=g.ps[s].b.find(x=>x.id===id),enemy=g.ps[1-s],t=enemy.b.find(x=>x.id===target)
- let unit=id=>$('[data-act="unit:'+id+'"],[data-act="hit:'+id+'"]')
- return {i:v.i,s,id,target,fatal:enemy.trap.length&&v.h<=Number(CARDS[enemy.trap[0].i].ops[0][1]),trap:enemy.trap[0],guard:t&&CARDS[t.i].g,from:point(unit(id)),to:point(target===-1?$(s?'.self .health':'.enemy .health'):unit(target))}
-}
 function spark(pos,color,mode,n=10,delay=0){
  if(!pref.motion||matchMedia('(prefers-reduced-motion: reduce)').matches)return
  let [x,y]=pos
  function part(css,a,b,ms,wait=0){
  let e=document.createElement('i')
  e.style.cssText='position:fixed;pointer-events:none;z-index:14;left:'+x+'px;top:'+y+'px;color:'+color+';filter:drop-shadow(0 0 4px currentColor);'+css
- document.body.append(e)
+ e.className='castSpark';document.body.append(e)
  let anim=e.animate([{transform:a,opacity:1},{transform:b,opacity:0}],{duration:ms,delay:delay+wait,easing:'cubic-bezier(.18,.6,.35,1)',fill:'both'})
  anim.onfinish=()=>e.remove()
  }
@@ -1587,7 +1796,7 @@ function spark(pos,color,mode,n=10,delay=0){
  let mark=document.createElement('i')
  mark.innerHTML=icon(mode,Math.round(size*.66))
  mark.style.cssText='pointer-events:none;position:fixed;z-index:14;left:'+x+'px;top:'+y+'px;color:'+color+';filter:drop-shadow(0 1px 5px #041020);'
- document.body.append(mark)
+ mark.className='castSpark';document.body.append(mark)
  mark.animate([{transform:'translate(-50%,-50%) scale(.55)',opacity:0},{opacity:1,offset:.25},{transform:'translate(-50%,-66%) scale(1.3)',opacity:0}],{duration:510,delay,fill:'both'}).onfinish=()=>mark.remove()
  }
  let shape=mode==='shield'?'border-radius:12% 12% 55% 55%':mode==='snare'?'border-radius:5%':'border-radius:50%'
@@ -1609,20 +1818,16 @@ function stageCue(k,e,before){
  let side=e.s?'.foe':'.ally'
  if(k==='reserve'){
  play('reserve',.92,rate);play('turn',.48,1.3,.21)
- spark(point($(e.s?'.futureEnemy':'.futureMe')),ink,'clock');return
+ spark(point($('[data-reserved="'+e.id+'"]')||$(e.s?'.futureEnemy':'.futureMe')),ink,'clock');return
  }
  if(k==='hit'){
- if(e.trap){
- play('trap');spark(e.from,roles.罠[1],'snare')
- if(e.fatal){play('break',.8,1,.09);return}
- }
  play(tone,.73,rate);play('rush',.48,rate)
  play(e.guard?'armor':c.a>=4?'smash':'hit',.88,rate,.11)
- if(!gNow().ps[e.s].b.some(v=>v.id===e.id)||e.target!==-1&&!gNow().ps[1-e.s].b.some(v=>v.id===e.target))play('break',.59,1,.2)
+ if(!visibleGame().ps[e.s].b.some(v=>v.id===e.id)||e.target!==-1&&!visibleGame().ps[1-e.s].b.some(v=>v.id===e.target))play('break',.59,1,.2)
  if(e.guard)spark(e.to,roles.守護[1],'shield',6,90)
  return
  }
- let idx=gNow().ps[e.s].b.findIndex(v=>v.i===e.i&&!before?.[e.s].b.some(o=>o.id===v.id))
+ let idx=visibleGame().ps[e.s].b.findIndex(v=>v.i===e.i&&!before?.[e.s].b.some(o=>o.id===v.id))
  let node=idx>=0?$(side).children[idx]:c.type==='罠'?$(e.s?'.enemy .counts':'.self .counts'):$('.divider')
  if(!e.quiet){
  play(base,.78,rate)
@@ -1632,7 +1837,7 @@ function stageCue(k,e,before){
  if(tone==='star')play('chime',.36,rate,.1)
  if(tone==='clock')play('watch',.46,1.13,.07)
  }
- let pos=point(node)
+ let pos=point(node===$('.divider')?$('.storyArt')||node:node)
  spark(pos,ink,mode,c.c+7)
 }
 
@@ -1715,8 +1920,9 @@ function opponent(){
 const rules=[
  ['パックと絵違い','全145種が最初から使えます。無料パックで静止SP全24種と動くSP全3種を別々に集められます。動くSPは各巻の4枚目に1%、最大50回で確定。図鑑で未入手の動画も試せます。図鑑で入手済みのSPを開き「この絵で対戦する」を押すと、編成と対戦に反映されます。絵を替えても能力は同じです。各巻の詳しい抽選条件は「封入内容」へ。'],
  ['最初の1ターン','相手のHPを30から0にすると勝利。初手は5枚。交換したいカードを選び、1度だけ引き直せます。最初は「加速」デッキがおすすめです。'],
- ['手札を使う・未来に予約する','カードを押すと使用方法を選べます。エネルギーがあれば何枚でも使用可能。1ターン待つごとにコストが1安くなり、最低1。例えばコスト4なら3ターン先に1で予約できます。予約は支払い済みで、相手にも見えます。罠と時間魔法は即時のみです。'],
+ ['手札を使う・未来に予約する','手札を自分の場へドラッグすると今すぐ発動。1〜3ターン後の枠に置くと予約します。枠の外で離すとキャンセル。時間魔法は光る予約カードにも直接重ねられます。カードをタップして選ぶ方法もあります。エネルギーがあれば何枚でも使用可能。1ターン待つごとにコストが1安くなり、最低1。例えばコスト4なら3ターン先に1で予約できます。予約は支払い済みで、相手にも見えます。罠と時間魔法は即時のみです。'],
  ['未来の進み方','自分のターン開始時に、自分の予約だけが1列進みます。同じ列は最大3枚、予約順に発動。時間魔法で今すぐ発動させることもできます。遅延は同じ予約に1回まで。罠・時限弾は別枠で各2枚までです。'],
+ ['何が起きたかを確認する','画面中央に発動したカードと結果が出ます。CPUの行動中は「一時停止」で止め、「次へ」で1手ずつ確認。「再生」で再開します。中央の履歴から「ダメージ・退場」を選ぶと、反撃、罠、連動、満員による交代もたどれます。'],
  ['カードを使ったら攻撃','光る味方から敵兵か敵のHPまでドラッグ。枠の外で離すと取り消せます。タップして「攻撃先を選ぶ」でも指定できます。最初の攻撃後はこのターンの手札を使えません。兵は登場の次の自ターンから1ターンに1回攻撃でき、速攻なら登場直後から攻撃できます。自動攻撃は守護、次に本体を優先します。'],
  ['∞ は連動能力','場にいる間、条件を満たすたびに敵本体にダメージ。∞ の横の数字が1回の威力です。兵を押すと条件を確認できます。ドラッグ中の撃破や反撃の表示は、伏せられた罠を除く予測です。'],
  ['守護・反撃・罠','敵に守護がいる場合は守護だけを攻撃できます。兵同士は攻撃力分のダメージを同時に与え、傷は残ります。罠は先に置いた順に攻撃直前に1枚発動。場の兵は5体までで、満員なら攻撃力と残りHPの合計が最も低い兵から交代します。'],
@@ -1868,15 +2074,15 @@ function showCode(){
 ;
 let swaps=new Set(),timer=0,resultTimer=0,flash=null,auto=false,chosen=null,turnBusy=false
 const gNow=()=>session?.g
-const myMove=()=>screen==='battle'&&gNow().win===null&&!gNow().active&&!auto&&!turnBusy&&['main','combat'].includes(gNow().stage)
+const myMove=()=>screen==='battle'&&gNow().win===null&&!gNow().active&&!auto&&!turnBusy&&!inSequence()&&['main','combat'].includes(gNow().stage)
 const storeMatch=()=>save('match',session)
 function begin(retry=false){
- clearTimeout(resultTimer);duelFX.reset()
+ resetFlow();duelFX.reset()
  let seed=crypto.getRandomValues(new Uint32Array(1))[0]
  let deck=retry?session.decks[0]:current(),opp=retry?session.decks[1]:[...PRESETS,...custom][pref.cpu]||PRESETS[seed%9]
  let first=pref.first===2?(seed>>>8)%2:pref.first
  let game=R.create(deck.ids,opp.ids,seed,first)
- session={g:game,decks:[deck,opp],difficulty:pref.difficulty}
+ session={g:game,decks:[deck,opp],difficulty:pref.difficulty,recap:[]}
  storeMatch();swaps=new Set();auto=false;chosen=null;turnBusy=false;flash=null;exchange()
 }
 function exchange(){
@@ -1887,13 +2093,16 @@ function exchange(){
  '<p>交換したいカードを選択。好きな枚数を一度だけ引き直せます。</p>'+
  '<div class="initial">'+p.hand.map(v=>'<div>'+btn('swap:'+v.id,card(v.i,swaps.has(v.id)?'<span class="stamp">交換</span>':''),swaps.has(v.id)?'marked':'','aria-label="'+CARDS[v.i].name+'を交換" aria-pressed="'+swaps.has(v.id)+'"')+btn('info:'+v.i,icon('eye',16)+'効果','plain')+'</div>').join('')+'</div>'+
  '<div class="actions">'+btn('suggestSwap','おすすめ選択')+btn('go',swaps.size?swaps.size+'枚交換して開始':'この手札で開始','primary')+'</div>'+
- '<div class="lesson">'+icon('battle',24)+'<div><b>手札を使ってから、狙って攻撃</b><p>手札は予約で1ターンごとにコストが1下がります。光る味方を敵兵か敵のHPまでドラッグ。守護がいれば先に倒しましょう。</p></div></div></section>'
+ '<div class="lesson">'+icon('battle',24)+'<div><b>手札をドラッグして、使う時を選ぶ</b><p>自分の場に置くと今すぐ発動。1〜3ターン後の枠なら、待つ分だけ消費が減ります。カードをタップして選ぶこともできます。</p></div></div></section>'
 }
 function battle(){
  screen='battle';topbar();drawBoard();queueStep()
 }
 function resume(){
  if(!session)return
+ resetFlow()
+ if(!session.recap){session.prior=gNow().log.slice();session.recap=[]}
+ flow.current=session.recap.at(-1)||null
  auto=false;chosen=null;turnBusy=false;flash=null
  if(gNow().stage==='exchange')exchange();else battle()
 }
@@ -1901,8 +2110,8 @@ function pause(){
  pane('対戦メニュー','<div class="menu">'+btn('close','続ける','primary')+btn('suspend',icon('home')+'中断してデッキ選択へ')+btn('quit','降参する','danger')+'</div>','compact')
 }
 function viewStatus(s){
- let g=gNow(),p=g.ps[s],d=session.decks[s]
- let warn=p.debt.map(x=>(x.due-p.turn)+'ターン後に負債 '+x.n+'ダメージ').concat(p.bomb.map(n=>'次ターンに時限弾 '+n+'ダメージ'))
+ let g=visibleGame(),p=g.ps[s],d=session.decks[s]
+ let warn=p.debt.map(x=>(x.due-p.turn)+'ターン後に負債 '+x.n+'ダメージ '+(CARDS[x.i]?.name||'')).concat(p.bomb.map((n,j)=>'次ターンに時限弾 '+n+'ダメージ '+(CARDS[p.bombFrom?.[j]]?.name||'')))
  pane(R.who(s)+'　'+esc(d.name),
  '<div class="condition">HP '+Math.max(0,p.hp)+'/30　エネルギー '+p.m+'/'+p.max+'<br>手札 '+p.hand.length+'/9　山札 '+p.pile.length+'枚　疲労 '+p.fat+'<br>今ターン発動した予約 '+p.count+'枚<br>罠 '+p.trap.length+'/2　時限弾 '+p.bomb.length+'/2</div>'+
  (warn.length?'<p class="warn">'+warn.join('<br>')+'</p>':'')+
@@ -1923,67 +2132,55 @@ function pilot(g,s){
 }
 function units(g,s){
  let p=g.ps[s],hits=R.legalHits(g)
- return '<div class="field '+(s?'foe':'ally')+'">'+p.b.map(v=>{
+ return '<div class="field '+(s?'foe':'ally')+'"'+(s?'':' data-drop="0"')+'>'+p.b.map(v=>{
  let c=CARDS[v.i],hit=chosen!==null&&s&&hits.includes(v.id)
  return btn(hit?'hit:'+v.id:'unit:'+v.id,image(v.i)+'<span class="unitTitle">'+esc(c.name)+'</span><b class="atk">'+R.damage(g,v)+'</b><b class="life '+(v.h<c.h?'hurt':'')+'">'+v.h+'</b>'+
  '<span class="seal">'+crest(c)+(c.g?'守護':c.r?'速攻':'')+'</span>'+abilitySeal(c)+(!s&&!v.ready?'<small class="rest">休</small>':''),
 
  'unit '+(myMove()&&!s&&v.ready?'ready ':'')+(chosen===v.id?'picked ':'')+(hit?'target ':'')+(c.g?'guarded':''),sigil(c)+' data-uid="'+v.id+'" aria-label="'+(hit?'攻撃先 ':'')+c.name+(c.g?' 守護':'')+' 攻撃'+R.damage(g,v)+' HP'+v.h+(c.power?' 連動 '+R.desc(c):'')+(!s&&myMove()&&v.ready?' ドラッグで攻撃、押して詳細':'')+'"')
- }).join('')+arr(5-p.b.length,()=>'<div class="slot">'+icon('star',14)+'</div>').join('')+'</div>'
+ }).join('')+arr(5-p.b.length,k=>'<div class="slot">'+(!s&&!p.b.length&&k===2&&g.stage==='main'&&myMove()?'<span class="nowSlot">'+icon('plus',16)+'現在</span>':icon('star',14))+'</div>').join('')+'</div>'
 }
 function timeline(g,s){
  let p=g.ps[s]
  return '<div class="timeline '+(s?'futureEnemy':'futureMe')+'">'+arr(3,k=>{
- let d=k+1,x=p.q.filter(v=>v.d===d)
- return btn('queue:'+s+':'+d,'<span class="timeHeader">'+icon('clock',14)+d+'<small>ターン後</small></span><span class="queued">'+x.map(v=>'<i data-reserved="'+v.id+'" '+sigil(CARDS[v.i])+'>'+image(v.i)+'<small>'+esc(CARDS[v.i].name)+'</small></i>').join('')+arr(3-x.length,()=>'<i></i>').join('')+'</span>',x.length?'occupied':'','aria-label="'+R.who(s)+' '+d+'ターン後 '+x.length+'枚"')
+ let d=k+1,x=p.q.filter(v=>Math.max(1,v.d)===d)
+ return btn('queue:'+s+':'+d,'<span class="timeHeader">'+icon('clock',14)+d+'<small>ターン後</small></span><span class="queued">'+x.map(v=>'<i data-reserved="'+v.id+'" '+sigil(CARDS[v.i])+'>'+image(v.i)+'<small>'+esc(CARDS[v.i].name)+'</small></i>').join('')+arr(3-x.length,()=>'<i></i>').join('')+'</span>',x.length?'occupied':'',(s?'':'data-drop="'+d+'" ')+'aria-label="'+R.who(s)+' '+d+'ターン後 '+x.length+'枚"')
  }).join('')+'</div>'
 }
 function hand(g){
- let p=g.ps[0],list=g.stage==='main'&&!g.active?R.moves(g):[]
+ let p=g.ps[0],list=myMove()&&g.stage==='main'?R.moves(g):[]
  return '<div class="handWrap"><div class="hand" style="--number:'+p.hand.length+'">'+p.hand.map(v=>{
  let enabled=list.some(x=>x.id===v.id)
- return btn('hand:'+v.id,card(v.i,'',true),'handCard '+(enabled?'available':''),'aria-label="'+CARDS[v.i].name+' '+(enabled?'使用可能':'効果確認')+'"')
+ return btn('hand:'+v.id,card(v.i,'',true),'handCard '+(enabled?'available ':'')+(myMove()&&g.stage==='main'?'canPlace':''),'aria-label="'+CARDS[v.i].name+' '+(enabled?'ドラッグで使用・予約、タップで詳細':'効果確認')+'"')
  }).join('')+(p.hand.length?'':'<small>手札なし</small>')+'</div></div>'
 }
 let previous=null
 function drawBoard(){
- cancelAim();hidePeek()
- R.observe(gNow())
- previous=gNow().ps.map(p=>({b:p.b.map(x=>({...x})),hp:p.hp}))
- let g=gNow(),p=g.ps[0],can=myMove(),ready=p.b.some(v=>v.ready),x=$('.hand')?.scrollLeft||0
+ cancelPlace();cancelAim();hidePeek()
+ R.observe(gNow(),true)
+ let g=visibleGame(),p=g.ps[0],can=myMove(),ready=p.b.some(v=>v.ready),x=$('.hand')?.scrollLeft||0,y=$('.hand')?.scrollTop||0
+ previous=R.snapshot(g)
  let msg=chosen!==null?'攻撃先を選択'+(R.legalHits(g).includes(-1)?'':'（守護優先）'):flash||(
- g.stage==='over'?'決着':g.active?'CPUのターン':auto?'一斉攻撃中':g.stage==='combat'?'攻撃中 ・ カード使用不可':!R.moves(g).length?(ready?'光る兵を選ぶか一斉攻撃':'ターンを終了できます'):'手札を選択して使用・予約')
+ g.stage==='over'?'決着':g.active?'CPUのターン':auto?'一斉攻撃中':g.stage==='combat'?'攻撃中 ・ カード使用不可':!R.moves(g).length?(ready?'光る兵を選ぶか一斉攻撃':'ターンを終了できます'):'手札を場か予約枠へドラッグ')
  let phase=g.active?'CPU':g.stage==='combat'?'攻撃':'あなた'
  if(g.win!==null){phase='決着';msg='対戦終了 ・ 履歴を見る'}
- let last=g.log.at(-1)
  el.innerHTML='<section class="arena">'+pilot(g,1)+timeline(g,1)+units(g,1)+
- '<div class="divider"><span class="phase '+(g.active?'red':'')+'">'+phase+'</span><button class="message" data-act="log">'+esc(msg)+'</button>'+
- (g.law?btn('info:'+g.lawId,esc(CARDS[g.lawId].name)+' '+(g.expiry-g.t),'law'):'')+
- (can&&chosen===null?btn('hint','ヒント','hintBtn'):'')+ib('speed',pref.fast?'speed':'play',pref.fast?'高速 → 通常':'通常 → 高速')+ib('log','list','履歴')+'</div>'+
- units(g,0)+timeline(g,0)+pilot(g,0)+
+ ribbon(g,phase,msg)+units(g,0)+timeline(g,0)+pilot(g,0)+
  '<div class="control">'+hand(g)+'<div class="turnControls">'+(g.win!==null?btn('result','対戦結果','primary')+btn('finishHome','デッキ選択','plain'):btn('handList',icon('hand',15)+'手札 '+p.hand.length,'plain listHand')+
  (chosen!==null?btn('cancelHit','選び直す'):can?
- ((ready?btn('autoAttack','自動攻撃して終了','primary','title="守護がいないときは敵本体を狙います"'):'')+btn('end',ready?'攻撃せず終了':'ターン終了',ready?'plain':'primary')):'<span class="waiting">'+(g.active?'CPU 思考中…':'進行中…')+'</span>'))+
- '</div></div>'+(last?'<button class="last" data-act="log">'+icon('list',15)+esc(last.line)+'</button>':'')+'</section>'
- $('.hand').scrollLeft=x;setPortraitHint()
- if(can&&ready&&chosen===null){
- let message=$('.message')
- message.title=msg
- message.innerHTML='<span class="attackHint">'+icon('battle',16)+(R.legalHits(g).includes(-1)?'敵兵か本体へドラッグ':'守護へドラッグ')+'</span><span class="playNote">'+esc(msg)+'</span>'
- }
+ ((ready?btn('autoAttack','自動攻撃して終了','primary','title="守護がいないときは敵本体を狙います"'):'')+btn('end',ready?'攻撃せず終了':'ターン終了',ready?'plain':'primary')):timelineButtons()))+
+ '</div></div>'+boardFooter(g,can,ready)+'</section>'
+ $('.hand').scrollLeft=x;$('.hand').scrollTop=y;setPortraitHint()
 }
 function viewQueue(s,d){
- let list=gNow().ps[s].q.filter(v=>v.d===d)
+ let list=visibleGame().ps[s].q.filter(v=>Math.max(1,v.d)===d)
  pane(R.who(s)+'の'+d+'ターン後','<p>同じ列は予約した順に発動します。</p>'+list.map((v,k)=>'<div class="queueItem">'+image(v.i)+'<div><b>'+(k+1)+'. '+esc(CARDS[v.i].name)+(v.slow?'（遅延済み）':'')+'</b><p>'+R.desc(CARDS[v.i])+'</p></div></div>').join('')+(list.length?'':'<p>予約はありません。</p>')+'<div class="actions">'+btn('close','戻る')+'</div>','detail')
 }
-function viewLog(){
- let g=gNow()
- pane('対戦履歴','<small>新しい順 ・ カード名のある行で効果を確認</small><div class="history">'+g.log.slice().reverse().map(x=>btn(x.i>=0?'info:'+x.i:'noop','<small class="'+(x.s?'warn':'lit')+'">'+Math.ceil(x.t/2)+' '+R.who(x.s)+'</small><span>'+esc(x.line)+'</span>','',x.i>=0?'':'disabled')).join('')+'</div>','detail',modal.open)
+function viewLog(filter=0,replace=false){
+ pane('対戦履歴',journal(filter), 'detail battleLog',replace?'replace':modal.open)
 }
-
-
 function viewHand(id){
- let g=gNow(),p=g.ps[0],v=p.hand.find(v=>v.id===id)
+ let g=visibleGame(),p=g.ps[0],v=p.hand.find(v=>v.id===id)
  if(!v)return
  let c=CARDS[v.i]
  if(!myMove()||g.stage!=='main'){inspect(v.i,'<small>自分の攻撃開始前に使用できます。</small>');return}
@@ -2004,7 +2201,7 @@ function viewHand(id){
  inspect(v.i,extra,act)
 }
 function unitInfo(id){
- let g=gNow(),p=g.ps.find(o=>o.b.some(v=>v.id===id)),v=p?.b.find(x=>x.id===id)
+ let g=visibleGame(),p=g.ps.find(o=>o.b.some(v=>v.id===id)),v=p?.b.find(x=>x.id===id)
  if(!v)return
  let active=!p.s&&myMove()&&v.ready
  inspect(v.i,abilityInfo(CARDS[v.i])+'<p>現在の攻撃 '+R.damage(g,v)+'　HP '+v.h+'</p>'+
@@ -2015,52 +2212,22 @@ function fx(kind){
  if(!pref.motion)return
  let e=$('#fx');e.className='';void e.offsetWidth;e.className=kind
 }
-function commit(msg,kind,event){
- let before=previous,g=gNow(),signals=R.drain(g),oldPositions=duelFX.positions(true)
- peekAfter=performance.now()+500
- flash=msg;chosen=null;storeMatch();drawBoard()
- if(kind==='turn'&&event)event.due=signals.filter(x=>x.kind==='resolve').map(x=>x.i)
- if(kind)stageCue(kind,event,before)
- duelFX.present(signals,oldPositions,kind,event,before)
- animateChanges(before,g,kind)
- if(before){
- let newcomers=gNow().ps.flatMap((p,s)=>p.b.filter(v=>!before[s].b.some(x=>x.id===v.id)))
- let v=newcomers.sort((a,b)=>CARDS[b.i].c-CARDS[a.i].c)[0]
- if(v&&!sound.meet(before))sound.say(v.i,wearing(v.i),.09)
- }
- if(g.win!==null){
- auto=false;turnBusy=false
- if(!duelFX.enabled()||pref.fast){showResult();return}
- clearTimeout(resultTimer)
- resultTimer=setTimeout(()=>{if(gNow()===g&&screen==='battle'&&!modal.open)showResult()},900)
- return
- }
- queueStep()
-}
 function humanPlay(id,d,target){
  if(!myMove())return
  let g=gNow(),v=g.ps[0].hand.find(v=>v.id===id)
  if(!v||!R.play(g,id,d,target))return
  close(true)
- if(!d&&!CARDS[v.i].a)sound.say(v.i,wearing(v.i),.09)
  commit(CARDS[v.i].name+(d?' を'+d+'ターン後に予約':' 発動！'),d?'reserve':'summon',{i:v.i,s:0})
 }
 function hit(target,id=chosen){
  if(!myMove()||id===null||modal.open)return
  let g=gNow()
  if(!g.ps[0].b.some(v=>v.id===id&&v.ready)||!R.legalHits(g).includes(target))return
- let action=traceHit(g,id,target);if(R.attack(g,id,target))commit('攻撃！　'+g.log.at(-1).line,'hit',action)
+ if(R.attack(g,id,target))commit('攻撃！','hit')
 }
 function endNow(){
  if(!myMove())return
  R.end(gNow());turnBusy=true;commit('CPUのターンへ','turn')
-}
-function queueStep(){
- clearTimeout(timer)
- if(screen!=='battle'||modal.open||!session)return
- let g=gNow()
- if(g.win!==null||!g.active&&!auto&&g.stage!=='next')return
- timer=setTimeout(step,pref.fast?180:(flash?.startsWith('CPU：')&&pref.motion?1330:760))
 }
 function step(){
  if(screen!=='battle'||modal.open||document.hidden)return
@@ -2079,17 +2246,16 @@ function step(){
  if(m){
  let c=CARDS[p.hand.find(v=>v.id===m.id).i]
  if(R.play(g,m.id,m.d,m.target)){
- if(!m.d&&!c.a)sound.say(c.i,false,.09)
- commit('CPU：'+(c.type==='罠'?'罠を設置':c.name+(m.d?' を'+m.d+'ターン後に予約':' を使用')),m.d?'reserve':'summon',{i:c.i,s:1});revealPlay(c,m.d);return
+ commit('CPU：'+(c.type==='罠'?'罠を設置':c.name+(m.d?' を'+m.d+'ターン後に予約':' を使用')),m.d?'reserve':'summon',{i:c.i,s:1});return
  }}
  }
  if(!g.active&&!auto)return
  let m=Brain.strike(g,!g.active)
- let action=m&&traceHit(g,m.id,m.target);if(m&&R.attack(g,m.id,m.target)){commit(g.log.at(-1).line,'hit',action);return}
+ if(m&&R.attack(g,m.id,m.target)){commit(g.log.at(-1).line,'hit');return}
  R.end(g);auto=false;turnBusy=true;commit(R.who(g.active)+'のターンへ')
 }
 function showResult(announce=true){
- clearTimeout(resultTimer);sound.stop()
+ flow.conclude=false;clearTimeout(resultTimer);sound.stop()
  auto=false;turnBusy=false
  let g=gNow(),s=g.win
  if(announce)sound.fx(s===0?'win':'lose')
@@ -2115,7 +2281,7 @@ function hint(){
  }
 }
 function expandHand(){
- let g=gNow(),p=g.ps[0]
+ let g=visibleGame(),p=g.ps[0]
  pane('手札　'+p.hand.length+' / 9','<div class="expanded">'+p.hand.map(v=>btn('expanded:'+v.id,card(v.i),'catalogFace '+(myMove()&&R.moves(g).some(m=>m.id===v.id)?'available':''))).join('')+'</div><div class="actions">'+btn('close','閉じる')+'</div>','detail')
 }
 function animateChanges(before,after,kind){
@@ -2132,15 +2298,15 @@ function animateChanges(before,after,kind){
 }
 let peekAfter=0
 function peek(e){
- if(aimDrag||performance.now()<peekAfter||!matchMedia('(hover:hover) and (min-width:850px)').matches||modal.open)return
+ if(aimDrag||placing||performance.now()<peekAfter||!matchMedia('(hover:hover) and (min-width:850px)').matches||modal.open)return
  let n=e.target.closest('.catalogFace,.handCard,.unit,.initial [data-act^="swap:"]')
  if(!n||n.contains(e.relatedTarget))return
  let [a,id]=n.dataset.act.split(':'),v
  if(a==='info')v=CARDS[+id]
- else if(session)for(let p of session.g.ps){let x=[...p.b,...p.hand].find(v=>v.id===+id);if(x)v=CARDS[x.i]}
+ else if(session)for(let p of visibleGame().ps){let x=[...p.b,...p.hand].find(v=>v.id===+id);if(x)v=CARDS[x.i]}
  if(!v)return
  let tip=$('#peek'),r=n.getBoundingClientRect()
- tip.innerHTML='<b>'+esc(v.name)+'</b>　<small>'+R.type(v.type)+'　'+v.c+'コスト</small>'+abilityInfo(v)+'<p>'+R.desc(v)+'</p>'+(n.matches('.ally .ready')?'<small>ドラッグで攻撃先を指定</small>':'')
+ tip.innerHTML='<b>'+esc(v.name)+'</b>　<small>'+R.type(v.type)+'　'+v.c+'コスト</small>'+abilityInfo(v)+'<p>'+R.desc(v)+'</p>'+(n.matches('.ally .ready')?'<small>ドラッグで攻撃先を指定</small>':n.matches('.canPlace')?'<small>自分の場か予約枠へドラッグ</small>':'')
  tip.hidden=false
  tip.style.top=Math.max(8,Math.min(r.top,innerHeight-tip.offsetHeight-8))+'px'
  tip.style.left=Math.max(5,r.right+tip.offsetWidth+16<innerWidth?r.right+9:r.left-tip.offsetWidth-9)+'px'
@@ -2154,16 +2320,6 @@ document.addEventListener('scroll',hidePeek,true)
 document.addEventListener('keydown',hidePeek,true)
 
 
-function revealPlay(c,d){
- if(pref.fast||!pref.motion||gNow().win!==null)return
- let node=document.createElement('div')
- node.className='revealPlay'
- let hidden=c.type==='罠'
- let details=hidden?'次の攻撃に注意':R.desc(c)
- node.innerHTML=(hidden?icon('snare',45):image(c.i))+'<div><b>'+esc(hidden?'CPUが罠を設置':(d?d+'ターン後に予約　':'CPU が使用　')+c.name)+'</b><span>'+esc(details)+'</span></div>'
- $('.foe').append(node)
- setTimeout(()=>node.remove(),1200)
-}
 function setPortraitHint(){
  let b=$('.portrait.target')
  if(!b)return
@@ -2383,6 +2539,7 @@ const duelFX=(()=>{
  const flags=new Set()
  function reset(){
   cancelAnimationFrame(frameId);frameId=0;jobs=[]
+  for(let n of $$('.castSpark'))n.remove()
   for(let f of flags)f.remove()
   flags.clear()
   if(canvas.parentNode){canvas.remove();canvas.width=canvas.height=1}
@@ -2397,22 +2554,30 @@ const duelFX=(()=>{
   document.body.append(tag);flags.add(tag)
   tag.animate([{opacity:0,transform:'translate(-50%,-20%) scale(.5)'},{opacity:1,transform:'translate(-50%,-70%) scale(1.15)',offset:.14},{opacity:1,transform:'translate(-50%,-95%)',offset:.68},{opacity:0,transform:'translate(-50%,-145%)'}],{duration:pref.fast?350:790,delay,fill:'both'}).onfinish=()=>{tag.remove();flags.delete(tag)}
  }
- function settle(old,next,kind){
+ function settle(old,next,kind,fallen){
   if(!enabled()||pref.fast||!old.faces)return
-  let delay=kind==='hit'?265:355
+  const delay=kind==='hit'?145:225
   for(let {node,id,box} of old.faces){
    let live=$('.unit[data-uid="'+id+'"]')
    if(live){
     let dx=old.get(id)[0]-next.get(id)[0]
-    if(Math.abs(dx)>6)live.animate([{translate:dx+'px 0'},{translate:'0px 0'}],{delay:delay+150,duration:225,fill:'backwards',easing:'ease-out'})
+    if(Math.abs(dx)>6){
+     const a=live.animate([{translate:dx+'px 0'},{translate:'0px 0'}],{delay:delay+660,duration:230,fill:'backwards',easing:'ease-out'})
+     a.id='reflow'
+    }
    }else{
-    // Keep the actual casualty under the impact until neighbours move into its slot.
+    const casualty=fallen?.find(x=>x.id===id)
+    if(!casualty)continue
+    // Show the actual card in its old slot with the last hit, even if its
+    // equipped print is a video. Adjacent cards slide in only after the fade.
     let ghost=document.createElement('div')
     ghost.className='fallenCard';ghost.setAttribute('aria-hidden','true')
-    ghost.append(node.querySelector('img').cloneNode(true),node.querySelector('.unitTitle').cloneNode(true))
+    ghost.innerHTML=artImage(casualty.i,wearing(casualty.i),'',true)+'<span class="unitTitle">'+esc(CARDS[casualty.i].name)+'</span>'+
+     '<b class="fallReason">'+esc(casualty.reason)+(casualty.n?' −'+casualty.n:'')+'</b>'+
+     (casualty.n?'<b class="life">0</b>':'')
     Object.assign(ghost.style,{left:box.left+'px',top:box.top+'px',width:box.width+'px',height:box.height+'px'})
     document.body.append(ghost);flags.add(ghost)
-    ghost.animate([{opacity:1,filter:'brightness(1)'},{opacity:.95,filter:'brightness(1.6) saturate(.7)',offset:.25},{opacity:0,filter:'brightness(.35) saturate(.1)',transform:'scale(.74) rotate(-7deg)'}],{duration:245,delay,fill:'both'}).onfinish=()=>{ghost.remove();flags.delete(ghost)}
+    ghost.animate([{opacity:1,filter:'brightness(1.4)'},{opacity:1,filter:'brightness(.95) saturate(.68)',offset:.17},{opacity:1,filter:'brightness(.88) saturate(.5)',offset:.72},{opacity:0,filter:'brightness(.45) saturate(.1)',transform:'translateY(8px) scale(.8) rotate(-5deg)'}],{duration:890,delay,fill:'both'}).onfinish=()=>{ghost.remove();flags.delete(ghost)}
    }
   }
  }
@@ -2662,7 +2827,7 @@ const duelFX=(()=>{
   else if(canvas.isConnected)canvas.remove()
  }
  function add(type,from,to,delay=0,strength=1,quick=false,seal=null){
-  if(!ctx||!enabled()||!to||jobs.length>=22)return
+  if(!ctx||!enabled()||!from||!to||jobs.length>=22)return
   init()
   let dx=to[0]-from[0],dy=to[1]-from[1]
   let size=Math.max(.38,Math.min(1.25,innerWidth/870,innerHeight/640))*strength
@@ -2683,13 +2848,13 @@ const duelFX=(()=>{
   }else setTimeout(()=>{badge.remove();flags.delete(badge)},1000)
  }
  function present(signals,old,kind,action,before){
-  let next=positions(),center=point($('.divider'))
-  settle(old,next,kind)
+  let next=positions(),center=point($('.storyArt')||$('.divider'))
+  settle(old,next,kind,action.falls)
   let leader=s=>point($(s?'.enemy .health':'.self .health'))
   let unit=id=>old.faces.some(f=>f.id===id)?old.get(id):next.get(id)||old.get(id)
   let links=new Map(),hits=0
   for(let s=0;s<2;s++){
-   let p=gNow().ps[s],delta=p.hp-before[s].hp
+   let p=visibleGame().ps[s],delta=p.hp-before[s].hp
    if(delta)floatLabel(leader(s),(delta>0?'+':'−')+Math.abs(delta),delta>0?'#7bffb0':'#ff9d98',kind==='hit'?130:250)
    for(let v of p.b){
     let prev=before[s].b.find(u=>u.id===v.id)
@@ -2697,28 +2862,31 @@ const duelFX=(()=>{
     if(prev&&v.a>prev.a)floatLabel(unit(v.id),'攻撃 +'+(v.a-prev.a),'#fff0a7',195,true)
    }
   }
+  if(kind==='reserve'){add('clock',old.get(action.id)||center,next.get(action.id),0,.76,true);return}
+  if(kind==='trap'){add(aspect(action.i),center,old.get(action.target),0,.94,true);return}
+  if(kind==='fatigue'){add('shadow',leader(action.s),leader(action.s),0,.78,true);return}
   if(kind==='hit'){
-   let e=action
-   if(e.trap)add(aspect(e.trap.i),e.from,e.from,0,.83,true)
-   if(!e.fatal)add(aspect(e.i),e.from,e.to,e.trap?80:0,CARDS[e.i].a>=4?1.12:.86,true)
+   const e=action
+   add(aspect(e.i),e.from,e.to,0,CARDS[e.i].a>=4?1.12:.86,true)
+   if(e.counter)add('blade',e.to,e.from,100,.65,true)
    return
   }
   for(let e of signals){
    let c=CARDS[e.i],type=c?aspect(e.i):'shadow'
    let ally=leader(e.s),enemy=leader(1-e.s)
-   let origin=c?.a?unit(e.id)||center:old.get(e.id)||center
+   let origin=c?.a?unit(e.id)||center:action.kind==='scheduled'&&old.has(e.id)?old.get(e.id):center
    let delay=pref.fast?0:Math.min(170,hits*35)
+   if(e.n===0&&['u','q','h'].includes(e.kind))continue
    switch(e.kind){
     case 'link':
      if(links.has(e.id))links.get(e.id).count++
      else links.set(e.id,{e,count:1})
      break
     case 'resolve':
-     if(c.type==='罠')break
+     if(!c||c.type==='罠')break
      if(c.a&&unit(e.id)){
-      add(type,unit(e.id),unit(e.id),delay,c.power||c.c>=4?.84:.52,true)
+      add(type,old.get(e.id)||center,unit(e.id),delay,c.power||c.c>=4?.84:.52,true)
      }else if(c.type==='法則')add(type,center,center,delay,1)
-     if(old.has(e.id)&&e.id!==action?.id&&action?.i!==e.i&&kind==='summon')sound.fx(flavor(c)[0],.35,1,.1)
      break
     case 'q':case 'f':add(type,origin,enemy,delay,1.14);hits++;break
     case 'p':case 'bomb':case 'debt':add(e.kind==='bomb'?'poison':'shadow',ally,ally,delay,.88);hits++;break
@@ -2742,17 +2910,6 @@ const duelFX=(()=>{
      break
    }
   }
-  if(links.size){
-   let data=[...links.values()],total=data.reduce((n,{e,count})=>n+e.n*count,0)
-   let msg=$('.message'),first=data[0].e
-   let note=document.createElement('span')
-   note.className='linkNotice';note.setAttribute('role','status')
-   let keys=new Set(data.map(({e})=>CARDS[e.i].key))
-   let category=keys.size===1?linkNames[CARDS[first.i].key]:'複合'
-   note.textContent=(data.length>1?category+'・'+data.length+'体':CARDS[first.i].name)+' 連動　−'+total
-   msg.append(note)
-   setTimeout(()=>note.remove(),pref.fast?620:1700)
-  }
   let j=0
   for(let {e,count} of links.values()){
    let c=CARDS[e.i],pos=unit(e.id)||center,delay=pref.fast?j*30:80+j*92
@@ -2772,6 +2929,484 @@ const duelFX=(()=>{
  document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()})
  return {reset,positions,present,enabled}
 })()
+
+;
+// Keep the public explanation for each rules step. All numbers come from this
+// step's board, including the last hit on units already removed by clean().
+function account(scene,before){
+ const {kind,s,i,id,n,signals,view:g,target}=scene
+ const p=g.ps[s],c=CARDS[i],src=before.ps[s],opp=before.ps[1-s]
+ const name=v=>CARDS[v.i].name,side=x=>x?'敵':'味方',owner=x=>x?'CPU':'自分'
+ const marks=scene.marks=[],falls=scene.falls=[]
+ const who=kind==='bomb'?1-s:s
+ let title=c?.name||'',tag='',lines=[],notes=[],damage=false
+ function mark(what,key,tone='loss'){marks.push({what,key,tone})}
+ function hp(x,amount,label=''){
+  let a=before.ps[x].hp,b=g.ps[x].hp
+  mark('leader',x,amount<0?'gain':'loss')
+  if(amount>0)damage=true
+  return label+owner(x)+' HP '+Math.max(0,a)+'→'+Math.max(0,b)+'（'+(amount<0?'＋':'−')+Math.abs(amount)+'）'
+ }
+ function wound(x,key,amount,reason){
+  let unit=before.ps[x].b.find(v=>v.id===key)
+  if(!unit)return ''
+  let left=Math.max(0,unit.h-amount)
+  if(!left)falls.push({id:key,i:unit.i,n:amount,reason})
+  if(amount>0)damage=true
+  mark('unit',key)
+  return side(x)+'の'+name(unit)+' −'+amount+'　HP '+unit.h+'→'+left+(!left?' 撃破':'')
+ }
+ function drawLines(){
+  let got=signals.filter(a=>a.kind==='draw'),lost=signals.filter(a=>a.kind==='overflow')
+  if(got.length)lines.push(s?'CPUが'+got.length+'枚引いた':got.map(name).join('・')+'を引いた')
+  for(let x of lost)lines.push('手札が満杯で「'+name(x)+'」を破棄')
+  if(got.length||lost.length)mark('stock',s,'gain')
+ }
+ if(kind==='reserve'){
+  tag='予約';lines.push(scene.d+'ターン後に発動　消費 '+(c.c-scene.d))
+  notes.push(R.desc(c));mark('reserve',id,'gain')
+ }else if(kind==='turn'||kind==='draw'){
+  title=kind==='draw'?'ドロー':'エネルギー回復';tag='ターン開始'
+  drawLines()
+  if(!lines.length)lines.push('エネルギー '+p.m+' / '+p.max)
+  if(p.count)notes.push('このターンに予約が'+p.count+'枚発動')
+ }else if(kind==='attack'){
+  tag='攻撃'
+  if(target===-1){
+   lines.push(hp(1-s,n))
+   if(g.law===2&&p.hp>src.hp)lines.push(hp(s,src.hp-p.hp,'回復　'))
+  }else{
+   let enemy=opp.b.find(v=>v.id===target)
+   let attack=wound(1-s,target,n,'攻撃'),counter=wound(s,id,scene.counter,'反撃')
+   lines.push(attack,'反撃　'+counter)
+   if(falls.length===2)tag='相打ち'
+   else if(falls.some(v=>v.id===id))tag='反撃で退場'
+   if(CARDS[enemy.i].g)notes.push(name(enemy)+'が守護で攻撃を受けた')
+  }
+  if(g.law&&(target===-1||g.law!==2))notes.push(CARDS[g.lawId].name+'　'+R.laws[g.law])
+ }else if(kind==='trap'){
+  tag='罠発動'
+  lines.push(wound(1-s,target,n,'罠'),scene.blocked?'攻撃前に撃破したため、攻撃を阻止':'攻撃前に罠が発動。生き残った兵は攻撃を続行')
+ }else if(kind==='link'){
+  tag=linkNames[c.key]+'連動'
+  let cause=CARDS[scene.cause]?.name
+  let rule=['自分の予約を早めた','相手の予約を遅らせた','自分の予約を破棄した','予約が3枚そろった','山札が'+p.pile.length+'枚（19枚以下）','山札が'+p.pile.length+'枚（20枚以上）','疲労 '+p.fat+' を無効化した','未来の自傷を予約した','時限弾を設置した'][c.key]
+  lines.push(hp(1-s,c.power))
+  notes.push((cause?cause+'で':'')+rule+'ため発動')
+ }else if(kind==='fatigue'||kind==='bomb'||kind==='debt'){
+  tag=kind==='fatigue'?'疲労':kind==='bomb'?'時限弾':'負債'
+  if(!title){title=tag;tag='発動'}
+  lines.push(hp(s,n))
+  notes.push(kind==='fatigue'?(c?'カード効果による疲労 '+n:'山札が空のため疲労 '+n):kind==='bomb'?'前のターンに設置した時限弾が爆発':'3ターン前に予約した自傷が発動')
+ }else{
+  tag=({scheduled:'予約発動',accelerated:'即発動',effect:'追加効果'})[kind]||(c?.a?(c.ops.some(x=>!'gr'.includes(x[0]))?'登場効果':'登場'):c?.type==='法則'?'世界法則':c?.type==='時間'?'時間魔法':c?.type==='罠'?'設置':'術')
+  if(scene.hidden){title='伏せた罠';tag='設置'}
+  for(let op of signals){
+   let a=op.n,ids=op.targets
+   switch(op.kind){
+    case 'replace':
+     falls.push({id:op.id,i:op.i,n:0,reason:'交代'})
+     lines.push('場が満員のため'+name(op)+'と交代');break
+    case 'f':lines.push(hp(1-s,a));break
+    case 'p':lines.push(hp(s,a,'自傷　'));break
+    case 'q':
+     lines.push(a?hp(1-s,a):'先に発動した予約がないため不発')
+     if(a)notes.push('先に発動した予約 '+p.count+'枚 × '+(a/p.count)+'ダメージ')
+     break
+    case 'h':lines.push(a?hp(s,-a,'回復　'):'HPが満タンのため回復なし');break
+    case 'k':case 'a':{
+     if(!ids.length){lines.push('対象の兵がいないため不発');break}
+     let sweep=op.kind==='a',hits=ids.map(key=>wound(1-s,key,a,sweep?'全体攻撃':'効果'))
+     if(sweep&&ids.length>1){
+      let killed=falls.filter(v=>ids.includes(v.id)).length
+      lines.push(side(1-s)+'の兵'+ids.length+'体に各 −'+a+(killed?'　'+killed+'体撃破':''))
+      notes.push(...hits)
+     }else{
+      lines.push(...hits)
+      if(!sweep)notes.push('攻撃力が最も高い兵を狙う効果')
+     }
+     break
+    }
+    case 'b':
+     lines.push(ids.length?side(s)+'の兵'+ids.length+'体　攻撃力 ＋'+a:'強化できる兵がいないため不発')
+     ids.forEach(key=>mark('unit',key,'gain'));break
+    case 'l':lines.push(R.laws[a]);notes.push('4手番、双方の兵に適用');break
+    case 'n':lines.push('3ターン後に'+owner(s)+'が'+a+'ダメージ');mark('stock',s);break
+    case 'u':lines.push(a?'次のターンに'+owner(1-s)+'が'+a+'ダメージ':'時限弾は2枠とも使用中で不発');if(a)mark('stock',1-s);break
+    case 'w':lines.push('疲労が'+a+'回発生');break
+    case 'v':{
+     let num=p.pile.length-src.pile.length+signals.filter(v=>v.kind==='draw'||v.kind==='overflow').length
+     lines.push(num?'墓地から山札の底に'+num+'枚戻した':'墓地に戻せるカードなし')
+     mark('stock',s,'gain');break
+    }
+    case 'j':case 'z':case 'y':case 'x':{
+     let key=ids[0],x='xj'.includes(op.kind)?s:1-s
+     let old=before.ps[x].q.find(v=>v.id===key),next=g.ps[x].q.find(v=>v.id===key)
+     if(old)lines.push(name(old)+(next?'　'+old.d+'→'+(next.d>0?next.d+'ターン後':'今すぐ'):'の予約を破棄'))
+     if(next)mark('reserve',key,op.kind==='x'?'gain':'loss')
+     break
+    }
+   }
+  }
+  drawLines()
+  if(scene.hidden||c?.type==='罠'){
+   lines.push('次の攻撃前に発動');mark('stock',s,'gain')
+  }
+  if(c?.a&&kind!=='effect'){
+   let v=p.b.find(x=>x.id===id)
+   let intro='攻撃 '+R.damage(g,v)+'　HP '+v.h+(c.g?'　守護':c.r?'　速攻':'')
+   if(!lines.length)lines.push(intro)
+   if(c.power)notes.push(R.desc(c))
+  }
+ }
+ if(!lines.length)lines.push(c?R.desc(c):'効果を解決')
+ if(kind==='play'&&!scene.hidden)notes.push('消費エネルギー '+c.c)
+ return {t:g.t,s:who,i,title,tag,lines,notes,damage,fallen:falls.length}
+}
+
+;
+// Resolve the rules once and save immediately. Play the resulting public scenes
+// in order without ever running a rule twice, even across a pause or reload.
+Object.assign(icons,{hold:'M8 4v16M16 4v16',step:'M4 4l11 8-11 8zM19 4v16'})
+let flow
+function resetFlow(){
+ clearTimeout(timer);clearTimeout(resultTimer)
+ flow={queue:[],view:null,current:null,held:false,windup:null,delay:0,conclude:false}
+ previous=null
+}
+resetFlow()
+const visibleGame=()=>flow.view||gNow()
+const inSequence=()=>!!flow.windup||!!flow.queue.length
+function timelineButtons(){
+ const held=flow.held
+ return btn('holdFlow',icon(held?'play':'hold',16)+(held?'再生':'一時停止'),'playback '+(held?'primary':''),'aria-pressed="'+held+'"')+
+ btn('nextFlow',icon('step',16)+'次へ','playback','title="一時停止して次の行動へ"')
+}
+function picture(entry){
+ if(CARDS[entry.i])return artImage(entry.i,wearing(entry.i),'',true)
+ return icon(entry.tag==='設置'?'snare':entry.damage?'energy':'clock',25)
+}
+function chapter(entry){
+ return '<span class="storySource '+(entry.s?'opposing':'')+'">'+(entry.s?'CPU':'自分')+'</span><b>'+esc(entry.title)+'</b><small>'+esc(entry.tag)+'</small>'
+}
+function explainMore(row){
+ if(!row)return ''
+ if(row.lines[1])return row.lines[1]
+ if(row.tag.endsWith('連動')||row.tag==='攻撃'||row.tag==='追加効果'||row.tag==='時限弾'||row.tag==='負債')return row.notes[0]||''
+ return ''
+}
+function ribbon(g,phase,msg){
+ const row=chosen===null&&flow.current
+ const second=row&&explainMore(row)
+ const words=row?'<span class="storyArt">'+picture(row)+'</span><span class="storyText"><span class="storyHead">'+chapter(row)+'</span><strong>'+esc(row.lines[0])+'</strong>'+(second?'<span class="secondLine">'+esc(second)+'</span>':'')+'</span>':
+ '<span class="guideLine">'+icon(chosen!==null?'sword':'hand',18)+esc(msg)+'</span>'
+ let color=row?.damage?'#ff9988':row&&CARDS[row.i]?roleOf(CARDS[row.i])[1]:'#8aeedf'
+ return '<div class="divider" style="--story:'+color+'"><span class="phase '+(g.active?'red':'')+'">'+phase+(phase==='CPU'||phase==='あなた'?'の番':'')+'</span>'+
+ btn('log',words,'message '+(row?'reciting':''),'aria-live="polite" aria-atomic="true"')+
+ btn('log',icon('list',18)+'<span>履歴</span>','logBtn','aria-label="対戦履歴"')+'</div>'
+}
+function boardFooter(g,can,ready){
+ let row=flow.current
+ let tip=g.win!==null?'対戦終了　履歴で振り返る':can?(g.stage==='combat'?'光る兵から攻撃先へドラッグ':R.moves(g).length?(ready?'手札を場へ ／ 兵を敵へドラッグ':'手札を場か予約枠へドラッグ'):ready?'光る兵を敵へドラッグ':'ターンを終了できます'):flow.held?'一時停止中　「次へ」で1手進む':g.active?'CPUのターン':'効果を解決中'
+ let extra=explainMore(row)||row?.notes.find(n=>!n.startsWith('消費エネルギー'))
+ if(chosen!==null)tip='守護がいる場合は守護を優先'
+ else if(flow.held)tip='一時停止中　「次へ」で1手進む'
+ if(!row&&can&&!ready&&R.moves(g).length)tip='タップで効果とコストを確認'
+ const showDetail=extra&&(extra!==explainMore(row)||matchMedia('(orientation:landscape) and (max-height:510px)').matches)
+ if(showDetail&&chosen===null)tip=extra
+ return '<div class="last">'+btn('speed',icon(pref.fast?'speed':'play',15)+(pref.fast?'高速':'通常'),'rateBtn','title="進行速度を切り替える"')+
+ btn('log',esc(tip),'footLine')+(g.law?btn('info:'+g.lawId,esc(CARDS[g.lawId].name)+' '+(g.expiry-g.t),'law'):'')+
+ (can&&chosen===null?btn('hint','ヒント','hintBtn'):'')+'</div>'
+}
+function journal(filter=0){
+ let rows=(session.recap||[]).slice(0,session.recap?.length-flow.queue.length)
+ if(filter)rows=rows.filter(x=>x.damage||x.fallen)
+ let list=rows.reverse().map(row=>btn(CARDS[row.i]?'info:'+row.i:'noop',
+  '<span class="reportTurn">T'+Math.ceil(row.t/2)+'</span><span class="storyArt">'+picture(row)+'</span><span class="reportCopy"><span class="storyHead">'+chapter(row)+'</span>'+
+  row.lines.map(x=>'<strong>'+esc(x)+'</strong>').join('')+
+  row.notes.map(x=>'<span>'+esc(x)+'</span>').join('')+'</span>',
+  'reportRow '+(row.fallen?'lossRow':''),CARDS[row.i]?'':'disabled')).join('')
+ const earlier=filter?'':(session.prior||[]).slice().reverse().map(x=>btn(x.i>=0?'info:'+x.i:'noop','<small>T'+Math.ceil(x.t/2)+'</small><span>'+esc(x.line)+'</span>','',x.i>=0?'':'disabled')).join('')
+ return '<div class="historyTabs">'+btn('logFilter:0','すべて',!filter?'selected':'')+btn('logFilter:1','ダメージ・退場',filter?'selected':'')+'</div><p class="reportGuide">新しい順　カードを押すと効果を確認できます</p><div class="history reports">'+(list+earlier||'<p>該当する行動はまだありません。</p>')+'</div>'
+}
+function flashMarks(scene,pre=false){
+ const {id,s,kind,marks}=scene
+ const source=$('[data-uid="'+id+'"]')||$('[data-reserved="'+id+'"]')
+ if(source&&kind!=='reserve'){
+  source.classList.add('originFlash')
+  if(!pre&&!flow.held)setTimeout(()=>source.classList.remove('originFlash'),pref.fast?380:1450)
+ }
+ if(kind==='trap')$(s?'.enemy .counts':'.self .counts')?.classList.add('originFlash')
+ for(let {what,key,tone} of marks){
+  const selector=what==='unit'?'[data-uid="'+key+'"]':what==='reserve'?'[data-reserved="'+key+'"]':(key?'.enemy':'.self')+(what==='leader'?' .portrait':' .counts')
+  $(selector)?.classList.add(pre?'targetFlash':tone==='gain'?'gainFlash':'hurtFlash')
+ }
+}
+function screenTime(scene){
+ if(pref.fast)return scene.report.fallen?435:300
+ return scene.report.fallen||scene.kind==='attack'&&scene.target!==-1?2180:
+  scene.kind==='draw'?970:scene.kind==='reserve'?1450:scene.kind==='link'||scene.report.lines.length>1?1810:1540
+}
+function showAction(advance=false){
+ let scene=flow.windup||flow.queue.shift()
+ if(!scene)return
+ duelFX.reset()
+ flow.current=scene.report
+ // Announce the source and light up the intended targets on the intact board.
+ if(!flow.windup&&!advance&&!flow.held&&!pref.fast&&(scene.view.active||auto)&&!['draw','turn'].includes(scene.kind)){
+  flow.windup=scene;flow.view=scene.before;flow.delay=520
+  drawBoard()
+  $('.arena').classList.add('announcing')
+  flashMarks(scene,true)
+  queueStep();return
+ }
+ flow.windup=null
+ flow.view=flow.queue.length?scene.view:null
+ let g=visibleGame(),old=duelFX.positions(true),prior=scene.before.ps
+ flow.delay=screenTime(scene)
+ if(!inSequence()&&(!g.active&&!auto||g.win!==null))flow.held=false
+ if(g.win!==null){auto=false;turnBusy=false;flow.conclude=true}
+ drawBoard()
+ if($('.matchInfo b'))$('.matchInfo b').textContent=Math.ceil(g.t/2)
+ flashMarks(scene)
+ playAction(scene,prior,old)
+ queueStep()
+}
+function playAction(scene,prior,old){
+ let {i,id,s,kind,view,signals}=scene,c=CARDS[i]
+ let action=scene,k=kind
+ if(kind==='attack'){
+  k='hit'
+  let defender=prior[1-s].b.find(v=>v.id===scene.target)
+  action={...scene,guard:defender&&CARDS[defender.i].g,from:old.get(id),to:defender?old.get(defender.id):point($(s?'.self .health':'.enemy .health'))}
+  stageCue('hit',action,prior)
+ }else if(kind==='trap'){
+  sound.fx('trap');spark(old.get(scene.target)||point($('.divider')),roles.罠[1],'snare')
+  if(scene.blocked)sound.fx('break',.7,1,.17)
+ }else if(kind==='reserve'){
+  stageCue('reserve',scene,prior)
+ }else if(kind==='draw'||kind==='turn'){
+  sound.fx('draw',.62)
+ }else if(scene.hidden){
+  sound.fx('trap',.72);spark(point($('.enemy .counts')),roles.罠[1],'snare',7)
+ }else if(['play','scheduled','accelerated'].includes(kind)){
+  k='summon';stageCue(k,scene,prior)
+  if(c.a){if(!sound.meet(prior))sound.say(i,wearing(i),.09)}
+  else sound.say(i,s?false:wearing(i),.09)
+ }else if(['bomb','debt','fatigue'].includes(kind))sound.fx('abyss',.65)
+ if(scene.falls.length&&kind!=='attack'&&kind!=='trap')sound.fx('break',.62,1,.22)
+ duelFX.present(signals,old,k,action,prior)
+ animateChanges(prior,view,k)
+}
+function commit(msg,kind,event){
+ const g=gNow()
+ let scenes=R.takeScenes(g)
+ R.drain(g)
+ peekAfter=performance.now()+500
+ flash=msg;chosen=null
+ if(kind==='turn'&&event)fx('turn')
+ if(kind==='turn'&&event&&!scenes.length)scenes.push({kind:'turn',s:g.active,view:R.snapshot(g),signals:[]})
+ let state=previous||R.snapshot(g)
+ session.recap??=[]
+ for(let frame of scenes){
+  frame.before=state
+  frame.report=account(frame,state)
+  state=frame.view
+  session.recap.push(frame.report)
+ }
+ if(session.recap?.length>360)session.recap.splice(0,session.recap.length-360)
+ storeMatch()
+ if(scenes.length){
+  flow.queue=scenes;showAction()
+ }else{
+  flow.delay=pref.fast?100:400
+  flow.current=null;flow.view=null
+  if(g.win!==null){flow.conclude=true;flow.held=false}
+  drawBoard();queueStep()
+ }
+}
+function toggleFlow(){
+ flow.held=!flow.held
+ if(flow.windup&&flow.held){showAction(true);return}
+ for(let n of $$('.turnControls .playback'))n.remove()
+ $('.turnControls').insertAdjacentHTML('beforeend',timelineButtons())
+ $('.last').outerHTML=boardFooter(visibleGame(),false,false)
+ queueStep()
+}
+function stepFlow(){
+ if(screen!=='battle'||modal.open||document.hidden)return
+ clearTimeout(timer);flow.held=true
+ if(inSequence())showAction(true)
+ else step()
+}
+function queueStep(){
+ clearTimeout(timer);clearTimeout(resultTimer)
+ if(screen!=='battle'||modal.open||document.hidden||!session||flow.held)return
+ let g=gNow()
+ if(!inSequence()&&g.win!==null){
+  if(flow.conclude)resultTimer=setTimeout(()=>{if(g===gNow()&&!modal.open&&!document.hidden&&screen==='battle')showResult()},pref.fast?320:Math.max(flow.delay,1650))
+  return
+ }
+ if(!inSequence()&&!g.active&&!auto&&g.stage!=='next')return
+ let delay=flow.delay||(pref.fast?250:1150)
+ timer=setTimeout(()=>{
+  if(screen!=='battle'||modal.open||document.hidden||flow.held)return
+  if(inSequence())showAction()
+  else step()
+ },delay)
+}
+function changeSpeed(){
+ if(flow.windup&&pref.fast){showAction(true);return}
+ flow.delay=pref.fast?275:1620
+ drawBoard();queueStep()
+}
+
+;
+// Pointer Events support the same release-to-commit gesture with a mouse,
+// stylus or finger. A short tap always takes the inspection route.
+let placing=null
+function beginPlace(e,b){
+ if(placing)cancelPlace()
+ if(aimDrag||!b?.matches('.canPlace')||e.button!==0||modal.open||!myMove())return
+ let g=gNow(),v=g.ps[0].hand.find(item=>item.id===Number(b.dataset.act.split(':')[1]))
+ if(!v||g.stage!=='main')return
+ const hand=b.parentNode
+ placing={b,g,v,c:CARDS[v.i],id:e.pointerId,x:e.clientX,y:e.clientY,root:$('.arena'),hand,left:hand.scrollLeft,top:hand.scrollTop,touch:e.pointerType==='touch',spots:[]}
+}
+function placeLabel(a,text,warning=false){
+ a.note.classList.toggle('blocked',warning)
+ a.note.innerHTML='<b>'+esc(a.c.name)+'</b><span>'+esc(text)+'</span>'
+}
+function startPlace(a){
+ const {g,v,c,root}=a,p=g.ps[0]
+ hidePeek();duelFX.reset()
+ a.active=true;a.b.classList.add('placingSource')
+ root.classList.add('placing')
+ a.note=document.createElement('div')
+ a.note.className='aimLabel placeLabel'
+ a.note.setAttribute('role','status')
+ $('.divider').append(a.note)
+ a.ghost=document.createElement('div')
+ a.ghost.className='cardInFlight';a.ghost.setAttribute('aria-hidden','true')
+ a.ghost.style.setProperty('--ink',roleOf(c)[1])
+ a.ghost.innerHTML=artImage(v.i,wearing(v.i),'',true)+'<b>'+esc(c.name)+'</b><span>'+c.c+'</span><i></i>'
+ document.body.append(a.ghost)
+ function spot(node,d,label,reason,target=null){
+  let cost=c.c-d
+  node.classList.add(reason?'closedDrop':'openDrop')
+  if(target===null){
+   let tag=document.createElement('span')
+   tag.className='dropFlag'
+   tag.innerHTML='<b>'+label+'</b>'+(reason?'<small>'+esc(cost<1?'対象外':reason==='エネルギー不足'?'不足':reason.includes('満杯')?'満杯':'不可')+'</small>':'<strong>'+icon('energy',16)+cost+'</strong>')
+   node.append(tag)
+  }
+  a.spots.push({node,d,label,reason,cost,target})
+ }
+ let time=c.type==='時間'
+ for(let node of root.querySelectorAll('[data-drop]')){
+  const d=+node.dataset.drop
+  if(time&&d)continue
+  let reason=R.can(g,v,d)
+  let label=d?d+'ターン後':time?'現在・対象選択':c.type==='罠'?'現在・罠を設置':'現在'
+  spot(node,d,label,reason)
+ }
+ if(time){
+  let reason=R.can(g,v,0)
+  for(let t of R.targets(g,c)){
+   let node=$('[data-reserved="'+t.id+'"]')
+   if(node)spot(node,0,CARDS[t.i].name,reason,t.id)
+  }
+ }
+ a.prompt=a.spots.every(x=>x.reason)?R.can(g,v,0)||'置ける場所がありません':
+ time?'光る予約に重ねて発動 ／ 外で取消':'現在か未来に置く ／ 外で取消'
+ a.swap=c.a&&p.b.length===5?CARDS[R.weakest(p).i].name:''
+}
+function hoverPlace(a,x,y){
+ let elem=document.elementFromPoint(x,y)
+ let spot=a.spots.find(item=>item.node.contains(elem))||null
+ if(spot===a.hover)return
+ a.hover?.node.classList.remove('dropFocus')
+ a.hover=spot
+ a.ghost.classList.toggle('valid',!!spot&&!spot.reason)
+ a.ghost.classList.toggle('invalid',!!spot?.reason)
+ a.ghost.querySelector('span').textContent=spot&&spot.cost>0?spot.cost:a.c.c
+ if(!spot){placeLabel(a,a.prompt,a.spots.every(x=>x.reason));return}
+ spot.node.classList.add('dropFocus')
+ let {label,reason,d,target,cost}=spot
+ if(reason){placeLabel(a,label+'　'+reason,true);return}
+ let sub=target!==null?' → '+label:!d&&a.swap?'満員　'+a.swap+'と交代':label
+ placeLabel(a,sub+'　消費 '+cost+'（残り '+(a.g.ps[0].m-cost)+'）')
+}
+function movePlace(e){
+ const a=placing
+ if(!a||a.id!==e.pointerId)return
+ if(modal.open||!a.b.isConnected||a.g!==gNow()||!myMove()){cancelPlace();return}
+ let x=e.clientX,y=e.clientY,dx=x-a.x,dy=y-a.y
+ if(!a.active&&!a.scroll){
+  if(Math.hypot(dx,dy)<(a.touch?10:6))return
+  let h=a.hand
+  // In portrait the hand scrolls sideways. In the short landscape layout
+  // it scrolls vertically. Leave diagonal moves free to reach distant slots.
+  const vertical=getComputedStyle(h).overflowY==='auto'
+  if(a.touch&&!vertical&&h.scrollWidth>h.clientWidth+2&&Math.abs(dx)>Math.abs(dy)*3)a.scroll='x'
+  else if(a.touch&&vertical&&h.scrollHeight>h.clientHeight+2&&Math.abs(dy)>Math.abs(dx)*3)a.scroll='y'
+  else startPlace(a)
+  try{a.b.setPointerCapture(a.id)}catch{}
+ }
+ if(e.cancelable)e.preventDefault()
+ if(a.scroll){
+  // A diagonal reach from one end of a long hand can start like a swipe.
+  // Once the finger clearly crosses into the board, keep the original card.
+  const r=a.hand.getBoundingClientRect()
+  const leaving=a.scroll==='x'?dy<-35&&y<r.top-8:dx<-35&&x<r.left-8
+  if(!leaving){
+   if(a.scroll==='x')a.hand.scrollLeft=a.left-dx
+   else a.hand.scrollTop=a.top-dy
+   return
+  }
+  a.scroll=null
+  a.hand.scrollLeft=a.left;a.hand.scrollTop=a.top
+  startPlace(a)
+ }
+ a.ghost.style.left=x+'px';a.ghost.style.top=y+'px'
+ a.ghost.classList.toggle('low',y<109)
+ a.ghost.classList.toggle('flip',x>innerWidth-112)
+ hoverPlace(a,x,y)
+}
+function cancelPlace(){
+ let a=placing
+ if(!a)return false
+ placing=null
+ if(!a.active&&!a.scroll)return false
+ dropBlock=performance.now()+710
+ a.note?.remove();a.ghost?.remove()
+ a.b.classList.remove('placingSource');a.root.classList.remove('placing')
+ for(let {node} of a.spots){
+  node.classList.remove('openDrop','closedDrop','dropFocus')
+  node.querySelector('.dropFlag')?.remove()
+ }
+ if(a.b.hasPointerCapture(a.id))a.b.releasePointerCapture(a.id)
+ return true
+}
+function finishPlace(e){
+ const a=placing
+ if(!a||a.id!==e.pointerId)return false
+ movePlace(e)
+ if(!cancelPlace())return !!a.active
+ if(a.scroll||e.button!==0||!a.hover||a.g!==gNow()||!myMove())return true
+ let {d,target,reason}=a.hover
+ if(reason){toast(reason);return true}
+ if(a.c.type==='時間'&&target===null)viewHand(a.v.id)
+ else humanPlay(a.v.id,d,target??undefined)
+ return true
+}
+document.addEventListener('pointermove',movePlace,{passive:false})
+document.addEventListener('pointercancel',e=>{if(e.pointerId===placing?.id)cancelPlace()})
+document.addEventListener('lostpointercapture',e=>{if(placing?.b===e.target&&placing.id===e.pointerId)cancelPlace()})
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.canPlace'))e.preventDefault()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelPlace()})
+window.addEventListener('blur',cancelPlace)
+window.addEventListener('resize',cancelPlace)
 
 ;
 // Digital prints have their own inventory; no purchase or network code.
@@ -3164,7 +3799,7 @@ document.addEventListener('pointerup',untilt)
 
 ;
 function leave(){
- cancelAim();clearTimeout(resultTimer);duelFX.reset()
+ cancelPlace();cancelAim();resetFlow();duelFX.reset()
  if(modal.open)close(true)
  clearTimeout(timer);draft=null;auto=false;chosen=null;turnBusy=false;home()
 }
@@ -3193,13 +3828,13 @@ function dispatch(key){
  case 'setup':setup();break
  case 'start':close(true);begin();break
  case 'resume':resume();break
- case 'pause':if(gNow()?.win!=null)showResult(false);else pause();break
+ case 'pause':if(visibleGame()?.win!=null)showResult(false);else pause();break
  case 'suspend':storeMatch();leave();break
  case 'quit':confirmBox('降参','この対戦を終了しますか？','giveUp','降参する');break
- case 'giveUp':close(true);gNow().win=1;gNow().stage='over';gNow().quit=true;screen='battle';topbar();storeMatch();drawBoard();showResult();break
+ case 'giveUp':close(true);resetFlow();duelFX.reset();gNow().win=1;gNow().stage='over';gNow().quit=true;screen='battle';topbar();storeMatch();drawBoard();showResult();break
  case 'swap':if(swaps.has(i))swaps.delete(i);else swaps.add(i);exchange();break
  case 'suggestSwap':swaps=new Set(gNow().ps[0].hand.filter(v=>CARDS[v.i].c>=5||CARDS[v.i].type==='時間').map(v=>v.id));exchange();break
- case 'go':R.replace(gNow(),[...swaps]);R.start(gNow());storeMatch();flash=gNow().active?'CPUの先攻':'手札を選んで使用／予約';battle();stageCue('turn',{due:[]});break
+ case 'go':R.replace(gNow(),[...swaps]);R.start(gNow());storeMatch();flash=gNow().active?'CPUの先攻':'手札を場か予約枠へドラッグ';battle();stageCue('turn',{due:[]});break
  case 'expanded':close(true);viewHand(i);break
  case 'handList':expandHand();break
  case 'hint':hint();break
@@ -3212,10 +3847,13 @@ function dispatch(key){
  case 'queue':viewQueue(i,d);break
  case 'status':viewStatus(i);break
  case 'info':info(i);break
- case 'autoAttack':if(myMove()){auto=true;chosen=null;flash='一斉攻撃';drawBoard();queueStep()}break
+ case 'autoAttack':if(myMove()){auto=true;chosen=null;flash='一斉攻撃';flow.current=null;flow.delay=pref.fast?150:460;drawBoard();queueStep()}break
  case 'end':if(myMove()){if(gNow().ps[0].b.some(x=>x.ready))confirmBox('攻撃をスキップ','まだ攻撃できる兵がいます。攻撃せずターンを終了しますか？','skip','攻撃せず終了');else endNow()}break
  case 'skip':close(true);endNow();break
- case 'speed':pref.fast=!pref.fast;save('pref',pref);drawBoard();queueStep();toast(pref.fast?'高速で進行':'通常の速度で進行');break
+ case 'holdFlow':toggleFlow();break
+ case 'nextFlow':stepFlow();break
+ case 'logFilter':viewLog(i,true);break
+ case 'speed':pref.fast=!pref.fast;save('pref',pref);changeSpeed();toast(pref.fast?'高速で進行':'通常の速度で進行');break
  case 'log':case 'resultLog':viewLog();break
  case 'result':showResult(false);break
  case 'finishHome':case 'resultHome':session=null;save('match',null);leave();break
@@ -3243,9 +3881,9 @@ function dispatch(key){
  }
 }
 function dismiss(){
- if(cancelAim())return
+ if(cancelPlace()||cancelAim())return
  if(modal.open){close();return}
- if(screen==='battle'&&gNow()?.win!=null){showResult(false);return}
+ if(screen==='battle'&&visibleGame()?.win!=null){showResult(false);return}
  if(chosen!==null){chosen=null;drawBoard();return}
  if(screen==='battle'||screen==='exchange')pause()
  else if(screen==='builder'){if($('#deckPanel').classList.contains('show'))dispatch('hideDeck');else dispatch('home')}
@@ -3278,17 +3916,17 @@ function init(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&screen==='battle')queueStep()})
  window.addEventListener('pageshow',()=>{if(screen==='battle')queueStep()})
  modal.addEventListener('cancel',e=>{e.preventDefault();dismiss()})
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open){if(isWide()){e.preventDefault();fullscreen()}else dismiss()}})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open){if(cancelPlace()||cancelAim()){e.preventDefault();return}if(isWide()){e.preventDefault();fullscreen()}else dismiss()}})
  let down,lastPointer
  document.addEventListener('pointerdown',e=>{
  if(!e.isPrimary)return
  if(lastPointer?.fired)lastPointer=null
  sound.init();down={x:e.clientX,y:e.clientY,b:e.target.closest('button[data-act]'),id:e.pointerId}
- beginAim(e,down.b)
+ beginAim(e,down.b);beginPlace(e,down.b)
  },true)
  function fire(b){if(!b||b.disabled||!b.isConnected)return;hidePeek();sound.init();if(!/^(hit|play|end|go|pick|autoAttack|pack)(:|$)/.test(b.dataset.act))sound.fx('tap');dispatch(b.dataset.act)}
  document.addEventListener('pointerup',e=>{
- if(finishAim(e)){down=null;lastPointer=null;return}
+ if(finishPlace(e)||finishAim(e)||performance.now()<dropBlock){down=null;lastPointer=null;return}
  let b=e.target.closest('button[data-act]')
  if(!b||e.button!==0||!down||e.pointerId!==down.id||b!==down.b||Math.hypot(e.clientX-down.x,e.clientY-down.y)>10)return
  // Delay until the native click has a chance to arrive. Avoid tap-through on replacement UI.
@@ -3316,7 +3954,7 @@ function init(){
  pref[id]=['fast','motion'].includes(id)?!!+value:+value;save('pref',pref)
  if(id==='cpu')$('#opponent').innerHTML=opponent()
  if(id==='motion'){document.body.classList.toggle('still',!pref.motion);duelFX.reset()}
- if(id==='fast'&&screen==='battle')drawBoard()
+ if(id==='fast'&&screen==='battle')changeSpeed()
  }
  if(['type','cost','theme'].includes(id)){filter[id]=value;renderCards(true)}
  })
