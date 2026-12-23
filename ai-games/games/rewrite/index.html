@@ -5168,6 +5168,10 @@ const guestRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('rw.
 const cloudFields=['custom','edition01','pref','selected','victories','journal']
 const cloudSlot='player-v1'
 let cloud=guestRead(cloudSlot,null),cloudPending=null,cloudProblem='',cloudJob=null,cloudTimer,cloudBusy=false,cloudStale=false
+if(cloud&&cloud.inventoryVersion==null){
+ cloud.legacy=!!cloud.dirty
+ cloud.inventoryVersion=1
+}
 const cloudCopy=v=>JSON.parse(JSON.stringify(v))
 function read(key,fallback){
  if(cloud&&cloudFields.includes(key))return cloudCopy(cloud.data[key]??fallback)
@@ -5226,11 +5230,11 @@ function cloudSchedule(ms){
 async function cloudSync(check=false){
  if(!cloud||cloudStale||cloudPending)return false
  if(cloudJob){await cloudJob;return cloud?.dirty&&!cloudProblem?cloudSync(check):!cloudProblem&&!cloudPending}
- const c=cloud,sending=c.dirty,payload=JSON.stringify(c.data)
+ const c=cloud,sending=c.dirty,payload=JSON.stringify(c.data),events=c.events||[],sent=events.length
  if(!sending&&!check)return true
  cloudJob=(async()=>{
   try{
-   const r=await cloudRequest(sending?'save':'load',sending?{revision:c.revision,data:c.data}:{})
+   const r=await cloudRequest(sending?'save':'load',sending?{revision:c.revision,data:c.data,events,legacy:!!c.legacy}:{})
    if(cloud!==c||cloudStale)return false
    cloudProblem=''
    if(r.error==='conflict'||(!sending&&r.revision!==c.revision)){
@@ -5239,7 +5243,7 @@ async function cloudSync(check=false){
    }
    if(!sending&&c.revision===r.revision)return true
    c.revision=r.revision;c.updated=r.updated
-   if(sending&&JSON.stringify(c.data)===payload)c.dirty=false
+   if(sending){delete c.legacy;c.events=(c.events||[]).slice(sent);if(JSON.stringify(c.data)===payload)c.dirty=false}
    cloudPersist()
    if(c.dirty)cloudSchedule(600)
    return true
@@ -5268,12 +5272,12 @@ function cloudMenu(){
  if(!cloud)return cloudPane('アカウント','<small>この端末のゲストデータ</small>'+cloudSummary(cloudGuest())+cloudBtn('Create','新規登録へ','primary')+cloudBtn('Login','ログイン・引き継ぎ')+'<p>登録するとデッキ、コレクション、物語、対戦履歴、設定をクラウドに保存します。ゲストの記録はこの端末に残ります。</p><p>対戦途中の状態とルーム参加情報は引き継ぎの対象外です。</p>')
  if(cloud.pendingKey)return cloudReveal(cloud.pendingKey)
  if(cloudPending&&!cloudProblem)return cloudConflict()
- cloudPane('クラウドセーブ','<small>プレイヤーID　'+esc(cloud.id)+'</small>'+cloudSummary(cloud.data)+'<div id="cloudStatus" role="status"></div>'+cloudBtn('Sync','今すぐ同期')+cloudBtn('Ticket','機種変更コードを発行','primary')+cloudBtn('Rotate','復旧キーを再発行')+(cloudProblem?cloudBtn('Login','同じアカウントで再ログイン'):'')+cloudBtn('Logout','ログアウト','plain')+'<p>変更は自動保存されます。機種変更の前に「同期済み」を確認してください。</p>')
+ cloudPane('クラウドセーブ','<small>プレイヤーID　'+esc(cloud.id)+'</small>'+cloudSummary(cloud.data)+'<div id="cloudStatus" role="status"></div>'+cloudBtn('Audit','サーバー確認済みの記録')+cloudBtn('Sync','今すぐ同期')+cloudBtn('Ticket','機種変更コードを発行','primary')+cloudBtn('Rotate','復旧キーを再発行')+(cloudProblem?cloudBtn('Login','同じアカウントで再ログイン'):'')+cloudBtn('Logout','ログアウト','plain')+'<p>変更は自動保存されます。機種変更の前に「同期済み」を確認してください。</p>')
  cloudPaint()
 }
 function cloudConflict(){
  const x=cloudPending
- cloudPane('使うデータを選択','<p>別端末でも更新されています。自動保存を一時停止しました。選ばなかった側の変更は統合されません。</p><small>この端末</small>'+cloudSummary(cloud.data)+'<small>クラウド　'+cloudTime(x.updated)+'</small>'+cloudSummary(x.data)+cloudBtn('Remote','クラウドから復元する')+cloudBtn('Local','この端末でクラウドを更新する'))
+ cloudPane('使うデータを選択','<p>'+(x.inventory?'カードや素材の増減を確認できませんでした。':'別端末でも更新されています。')+'自動保存を一時停止しました。選ばなかった側の変更は統合されません。</p><small>この端末</small>'+cloudSummary(cloud.data)+'<small>クラウド　'+cloudTime(x.updated)+'</small>'+cloudSummary(x.data)+cloudBtn('Remote','クラウドから復元する')+cloudBtn('Local',x.inventory?'コレクションだけクラウドから戻す':'この端末でクラウドを更新する'))
 }
 function cloudReveal(code,until){
  const full=(cloud.id+code).toUpperCase().match(/.{1,4}/g).join('-')
@@ -5287,6 +5291,7 @@ async function cloudAction(key){
   if(key==='cloudSync'&&cloudPending&&cloudProblem){cloudProblem='';return cloudMenu()}
   if(cloudStale&&key!=='cloudReload')return cloudMenu()
   if(key==='cloud')return cloudMenu()
+  if(key==='cloudAudit')return await showAudit()
   if(key==='cloudReload')return cloudReload()
   if(key==='cloudCopy'){
    const b=$('#cloudCode');b.focus();b.select()
@@ -5308,14 +5313,20 @@ async function cloudAction(key){
    return cloudReload()
   }
   if(key==='cloudDone'){if(cloud.pendingKey){delete cloud.pendingKey;cloudPersist()}return cloudMenu()}
-  if(key==='cloudRemote'||key==='cloudLocal')return cloudPane('データの切り替え','<p>'+(key==='cloudRemote'?'この端末の未同期の変更を破棄して、クラウドの記録に戻しますか？':'クラウドにある記録をこの端末の内容で上書きしますか？')+'</p>'+cloudBtn(key==='cloudRemote'?'Pull':'Push','確定する','primary')+cloudBtn('','戻る'))
+  if(key==='cloudRemote'||key==='cloudLocal')return cloudPane('データの切り替え','<p>'+(key==='cloudRemote'?'この端末の未同期の変更を破棄して、クラウドの記録に戻しますか？':cloudPending.inventory?'この端末の収集状況と素材をクラウドの内容に戻し、デッキや物語などはこの端末の内容で更新しますか？':'クラウドにある記録をこの端末の内容で上書きしますか？')+'</p>'+cloudBtn(key==='cloudRemote'?'Pull':'Push','確定する','primary')+cloudBtn('','戻る'))
   if(key==='cloudPull'||key==='cloudPush'){
    const x=cloudPending
    if(key==='cloudPull'){
     const r=await cloudRequest('load').catch(e=>{cloudProblem=e.message;cloudMenu();throw e})
     if(r.revision!==x.revision){cloudPending=r;return cloudMenu()}
-    if(!guestSave(cloudSlot,{...cloud,data:x.data,updated:x.updated,revision:x.revision,dirty:false}))throw Error('端末の保存領域が足りません。')
+    if(!guestSave(cloudSlot,{...cloud,events:[],legacy:false,data:x.data,updated:x.updated,revision:x.revision,dirty:false}))throw Error('端末の保存領域が足りません。')
     return cloudReload()
+   }
+   if(x.inventory){
+    const r=await cloudRequest('load')
+    if(r.revision!==x.revision){cloudPending=r;return cloudMenu()}
+    cloud.events=[];cloud.data.edition01=cloudCopy(r.data.edition01)
+    Object.assign(ledger,cloudCopy(r.data.edition01))
    }
    cloud.revision=x.revision;cloud.dirty=true;cloudPending=null;cloudPersist()
    await cloudSync();return cloudMenu()
@@ -6021,7 +6032,7 @@ async function freeRequest(q,body){
   return
  }
  if(!data.g){
-  freeStop(q);titlePage();roomLobby()
+  freeStop(q,!!data.auth);titlePage();roomLobby()
   roomMessage(data.error||'検索を取り消しました')
   return
  }
@@ -6111,7 +6122,7 @@ const roomEndpoint=['yamamu-youtube.jp','www.yamamu-youtube.jp'].includes(locati
 async function roomAPI(r,body){
  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),9000)
  try{
-  const response=await fetch(roomEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({...body,token:r.token,code:r.code,rev:r.rev}),signal:ctrl.signal})
+  const response=await fetch(roomEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({...body,auth:cloud?{id:cloud.id,secret:cloud.session}:undefined,token:r.token,code:r.code,rev:r.rev}),signal:ctrl.signal})
   if(!response.ok)throw Error('通信に失敗しました')
   return await response.json()
  }finally{clearTimeout(timeout)}
@@ -6217,6 +6228,7 @@ async function roomSend(body){
  }
  if(r!==online||seq!==r.serial)return
  roomBusy=false;r.offline=false
+ if(data.auth){roomExit(false);toast(data.error);return}
  if(data.closed||data.gone){roomExit();if(data.error)toast(data.error);return}
  if(data.seat){roomSeat(data.seat,body);roomStatus();return}
  if(data.error){r.volley=false;toast(data.error);if(!data.g&&screen==='battle')drawBoard()}
@@ -8220,12 +8232,61 @@ function flipFavorite(){
  else ledger.favorite.push(code)
  saveLedger();updatePrint(i,sp)
 }
-function newPack(){
+let openingVerified=false
+async function newPack(){
+ if(openingVerified||!['packs','opened'].includes(screen))return
+ if(!cloud)return localPack()
+ if(cloudStale||cloudPending)return toast('タイトルのアカウントから保存状態を確認してください')
+ if(!navigator.onLine){localPack();toast('オフライン開封 ・ 確認済み記録の対象外');return}
+ openingVerified=true
+ const c=cloud,volume=choice,where=screen
+ const trigger=document.querySelector('[data-act=unseal],[data-act=againPack]')
+ if(trigger)trigger.disabled=true
+ try{
+  const synced=await cloudSync()
+  if(cloud!==c||cloudStale||cloudPending||choice!==volume||screen!==where)return
+  if(!synced&&cloudProblem.startsWith('通信できません')){
+   localPack();toast('端末で開封しました。確認済み記録の対象外です');return
+  }
+  if(!synced||c.dirty){toast('同期を確認してから、もう一度お試しください');return}
+  const job=cloudRequest('open',{volume,revision:c.revision})
+  const wait=cloudJob=job.then(()=>true,()=>false)
+  let r
+  try{r=await job}finally{if(cloudJob===wait)cloudJob=null}
+  if(cloudStale||cloud!==c)return
+  if(r.error)return toast('別端末の更新があります。タイトルでセーブを確認してください')
+  for(const k of ['owned','live','prints','packs','dry','miss','dust','recent','recentVolume'])ledger[k]=r.edition01[k]
+  c.data.edition01=cloudCopy(ledger)
+  c.revision=r.revision;c.updated=r.updated;cloudProblem=''
+  cloudPersist()
+  if(screen===where&&choice===volume&&!modal.open){stopRoll();showPack(ledger.recent,false)}
+  else toast('開封しました。パックの「直前の5枚」で確認できます')
+ }catch(e){
+  if(cloud!==c||cloudStale||screen!==where||choice!==volume)return
+  if(e.message.startsWith('通信できません')){
+   localPack();toast('通信できないため端末で開封しました。確認済み記録の対象外です')
+  }else toast(e.message)
+ }finally{
+  openingVerified=false
+  if(trigger)trigger.disabled=false
+ }
+}
+async function showAudit(){
+ const {results:r,collection:c}=await cloudRequest('audit')
+ if(!modal.open||!modal.classList.contains('cloudBox'))return
+ const counts=(names,values)=>'<div class="cloudCounts">'+names.map((n,i)=>'<span><b>'+values[i]+'</b>'+n+'</span>').join('')+'</div>'
+ cloudPane('サーバー確認済みの記録','<small>フリー対戦</small>'+counts(['対戦','勝利','敗北','引分'],[r.wins+r.losses+r.draws,r.wins,r.losses,r.draws])+
+ '<small>オンライン開封 ・ 入手した絵柄の種類</small>'+counts(['パック','通常','SP','動くSP'],[c.packs,c.normal.length,c.sp.length,c.live.length])+
+ '<p>この機能の追加後、ログイン中にサーバーで確定した分を集計します。過去の記録、ゲスト・オフラインでの開封、工房での生成は含みません。</p>'+cloudBtn('','戻る','primary'))
+}
+
+function localPack(){
  if(screen!=='packs'&&screen!=='opened')return
  stopRoll()
- let cards=issue(ledger,choice,()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296)
+ const trace=[];const draw=()=>{const x=crypto.getRandomValues(new Uint32Array(1))[0];trace.push(x);return x/4294967296}
+ let cards=issue(ledger,choice,()=>draw())
  const live=motionIds[choice]
- if(ledger.dry[choice]>=49||crypto.getRandomValues(new Uint32Array(1))[0]/4294967296<.01){
+ if(ledger.dry[choice]>=49||draw()<.01){
  cards[3]={i:live,sp:2,fresh:!ledger.live.includes(live)}
  ledger.dry[choice]=0
  }else ledger.dry[choice]++
@@ -8236,6 +8297,7 @@ function newPack(){
  if(!list.includes(i))list.push(i);else ledger.dust+=sp===2?25:sp?10:({N:1,R:2,SR:4})[grade(i)]
  }
  ledger.recent=cards;ledger.recentVolume=choice
+ if(cloud)(cloud.events??=[]).push([choice,...trace])
  saveLedger()
  showPack(cards,false)
 }
@@ -8621,6 +8683,7 @@ function leave(){
 }
 function dispatch(key){
  if(key.startsWith('cloud')){cloudAction(key);return}
+ if(openingVerified&&['unseal','againPack','make','bind'].includes(key.split(':')[0]))return
  const [a,...tokens]=key.split(':'),[i,d,target]=tokens.map(Number)
  if(a==='journal')return journalView(tokens.length?i:0,tokens.length>1?d:-1);if(roomAction(a,i,d,target))return; if(atelierAction(a,i,d))return; if(a==='speak'){sound.say(i,!!d,0,true);return}
  if(a==='book'){duetBook();return}
@@ -13430,6 +13493,7 @@ function atelierAction(a,i,r){
  if(![1,2].includes(r)||!(r===2?finishes:alternate).includes(i)||hasPrint(i,r)||ledger.dust<price)return true
  if(a==='make')confirmBox('生成の確認','「'+CARDS[i].name+'」の'+(r===2?'動くSP':'SP')+'を'+price+'片で生成します。','bind:'+i+':'+r,'生成する')
  else{
+ if(cloud)(cloud.events??=[]).push([-1,i,r])
  ledger.dust-=price
  ;(r===2?ledger.live:ledger.owned).push(i)
  saveLedger();sound.fx('foil');sound.say(i,true,.26)
