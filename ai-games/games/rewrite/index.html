@@ -2059,10 +2059,28 @@ body .arena .turnControls button{font-size:clamp(10px,1.55vw,14px);line-height:1
 @media(hover:none),(pointer:coarse),(max-width:899px){
 body .arena .handWrap .hand .handCard:is(:hover,:active,:focus){z-index:auto!important;outline:none!important;translate:none!important;transform:none!important}
 }
+.rooms .freeNote{line-height:1.55;color:#bdd6df;font-size:12px}
+.rooms .roomPane{gap:8px}
+.freeWait h2{font-size:clamp(17px,5vw,22px)}
+.freeWait strong{font:26px Georgia;color:#f7d687;font-variant-numeric:tabular-nums}
+.freeClock{position:relative;margin:auto;width:72px;aspect-ratio:1;border:2px solid #d8b97b;border-radius:50%;background:repeating-conic-gradient(#ffe4a3 0 2deg,transparent 2deg 30deg);box-shadow:0 0 25px #6abcb747}
+.freeClock:before{content:'';position:absolute;inset:6px;border-radius:50%;background:#0d223a;border:1px solid #695638}
+.freeClock:after{content:'';position:absolute;top:14%;left:49%;width:2px;height:36%;background:#aafff1;box-shadow:0 0 6px cyan;transform-origin:bottom;animation:freeTick 6s steps(12) infinite}
+@keyframes freeTick{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.freeClock:after{animation:none}}
+@media(max-height:450px){.freeClock{width:44px}.freeWait .roomPane{gap:5px}.freeWait h2{font-size:16px}}
+
+.freeTime{display:inline-block;margin-left:4px;color:#ffe2a3;font:700 13px Georgia;font-variant-numeric:tabular-nums}
+.freeTime.urgent{color:#ff896b}
+.rooms .roomPane label{gap:3px}
+.rooms .roomHero img{width:44px;height:44px}
+.rooms .roomPane #roomStatus{font-size:12px}
+.rooms .freeNote{font-size:12px;line-height:1.4}
+.rooms .roomPane .roomSep{letter-spacing:.04em}
 
 dialog.journalBox{width:min(480px,95vw);padding:14px;background:linear-gradient(135deg,#172f48,#081326 70%);max-height:90dvh;overflow:auto;overscroll-behavior:contain}
 .jr{display:grid;gap:9px;grid-template-columns:minmax(0,1fr);text-align:left;overflow-wrap:anywhere}
-.jr nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.jr nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .jr button{min-height:44px;padding:5px;font-size:14px}
 .jr small{font-size:12px;color:#afc7dc;font-weight:400}
 .jrStats,.jrSide{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#ffdf9e;padding:6px}
@@ -2073,6 +2091,8 @@ dialog.journalBox{width:min(480px,95vw);padding:14px;background:linear-gradient(
 .jr [data-w="0"]{color:#8deacf}.jr [data-w="1"]{color:#ffa896}
 .jr p{font-size:14px;line-height:1.55;padding:7px;border-left:2px solid #c5a465;background:#11243d}
 @media(max-width:359px){body[data-screen=title] #top{gap:3px;right:4px}body[data-screen=title] #top .cloudBadge{padding:0 5px}}
+
+.jr nav button{padding:2px;font-size:clamp(11px,3.4vw,14px)}
 </style></head>
 <body><div id="sky"></div><div id="stars"></div><div id="app"><header id="top"></header><main id="main"></main></div><dialog id="modal"></dialog><div role="status" id="toast"></div><div id="fx" aria-hidden="true"></div>
 <script>'use strict';(()=>{const BANK={"v":{"0":["窯の火なら、ここにあるよ！","Laura","audio/v-0.mp3"],"1":["隊長、赤旗を上げてください！","Voice Design V4・A","audio/v-1.mp3"],"2":["今日は火鼠より先に着く！","Voice Design V4・B","audio/v-2.mp3"],"3":["二本目は、一拍遅れて来るぞ。","Voice Design V4・C","audio/v-3.mp3"],"4":["消灯命令か。ひとつだけ、見逃せ。","Voice Design V4・B","audio/v-4.mp3"],"5":["灰の中に、また切符じゃ。","Voice Design V4・B","audio/v-5.mp3"],"9":["煙の先に、仲間がいる。","Harry","audio/v-9.mp3"],"10":["蹄の跡をたどって！","Will","audio/v-10.mp3"],"11":["パンの耳は、あの子のぶんよ。","Voice Design V4・A","audio/v-11.mp3"],"18":["港の火を絶やすな。王命だ！","Voice Design V4・A","audio/v-18.mp3"],"19":["雲の切れ目、いまよ！","Laura","audio/v-19.mp3"],"20":["殻の向こうで、歌がする。","Jessica","audio/v-20.mp3"],"21":["泉に映った顔、覚えているぞ。","Voice Design V4・A","audio/v-21.mp3"],"22":["返却期限、過ぎてますよ！","Voice Design V4・A","audio/v-22.mp3"],"23":["霧の中でも、鈴は聞こえる。","Voice Design V4・B","audio/v-23.mp3"],"24":["雲を裂く！　今だ、撃て！","Harry","audio/v-24.mp3"],"25":["宛名より、窓の匂いを覚えろ。","Voice Design V4・A","audio/v-25.mp3"],"27":["こぼれた星を、拾っておいて。","Lily","audio/v-27.mp3"],"28":["凍らせるのは、落ちる一瞬だけ。","Voice Design V4・A","audio/v-28.mp3"],"30":["あの窓、まだ待ってる人がいる。","Voice Design V4・A","audio/v-30.mp3"],"32":["飛び方は、小鳥に習ったんだ！","Voice Design V4・B","audio/v-32.mp3"],"38":["桜の根に、まだ熱がある。","Voice Design V4・A","audio/v-38.mp3"],"39":["この手紙、百年待たせたね。","Voice Design V4・A","audio/v-39.mp3"],"40":["飯は一人分、多く頼む。","Voice Design V4・B","audio/v-40.mp3"],"41":["橋を閉じろ！　列車が来るぞ！","Voice Design V4・C","audio/v-41.mp3"],"42":["点呼だ。消えた者の名も呼べ。","Voice Design V4・A","audio/v-42.mp3"],"43":["この筆跡、私のものだわ。","Voice Design V4・B","audio/v-43.mp3"],"49":["名を覚えるのが、せめてもの弔いだ。","Voice Design V4・A","audio/v-49.mp3"],"51":["対岸の灯、今夜もゼロ。","Daniel","audio/v-51.mp3"],"52":["その羽は、見なかったことにする。","Voice Design V4・C","audio/v-52.mp3"],"57":["あの尻尾が揺れたら、門を開けて。","Voice Design V4・B","audio/v-57.mp3"],"58":["鍵を持つ者も、囚人だ。","Voice Design V4・A","audio/v-58.mp3"],"59":["待って！　まだ声が聞こえる！","Sarah","audio/v-59.mp3"],"60":["星の穴、ぼくが縫うよ。","Voice Design V4・B","audio/v-60.mp3"],"61":["空白を、ゼロと書かないで。","Voice Design V4・B","audio/v-61.mp3"],"62":["朝が来るまで、私の陰に。","Lily","audio/v-62.mp3"],"67":["休符まで、私の合図を。","Voice Design V4・C","audio/v-67.mp3"],"68":["湖のほうが、星が多い！","Voice Design V4・B","audio/v-68.mp3"],"69":["ボタンの代わりに、この石は？","River","audio/v-69.mp3"],"73":["お茶をどうぞ。朝はもうすぐ。","Voice Design V4・B","audio/v-73.mp3"],"74":["日の出は見える。朝食が見えない。","Voice Design V4・B","audio/v-74.mp3"],"78":["消えた星から、手紙が届いた。","Matilda","audio/v-78.mp3"],"79":["今夜は、仮面を外そう。","Voice Design V4・B","audio/v-79.mp3"],"80":["傷の匂いだ。こっちだ！","Harry","audio/v-80.mp3"],"81":["公の命令でも、従えぬ。","Voice Design V4・C","audio/v-81.mp3"],"82":["三つ目の鐘で、お支払いを。","Voice Design V4・A","audio/v-82.mp3"],"83":["悪夢は俺に食わせろ。","Callum","audio/v-83.mp3"],"87":["雪がやむまで、翼の下に。","Voice Design V4・B","audio/v-87.mp3"],"88":["七つの傷。誰をかばったの？","Voice Design V4・A","audio/v-88.mp3"],"89":["船を押せ！　傷はあとだ！","Voice Design V4・B","audio/v-89.mp3"],"90":["この幕の内へ、負傷者を！","Brian","audio/v-90.mp3"],"96":["思い出ひとつ、買いましょうか。","Voice Design V4・A","audio/v-96.mp3"],"98":["妹には告げるな。船を出せ。","Voice Design V4・B","audio/v-98.mp3"],"99":["港へ帰ろう。僕の足で。","Voice Design V4・A","audio/v-99.mp3"],"100":["一秒あれば、間に合う！","Voice Design V4・A","audio/v-100.mp3"],"101":["石炭ひとつ、三秒短縮！","Voice Design V4・A","audio/v-101.mp3"],"102":["手紙より、先に着いてみせる！","Liam","audio/v-102.mp3"],"105":["狙うのは、砂時計だけ。","Voice Design V4・A","audio/v-105.mp3"],"106":["門を閉じろ。夜が来る。","Voice Design V4・B","audio/v-106.mp3"],"107":["あの子の明日、凍らせてでも守る。","Voice Design V4・A","audio/v-107.mp3"],"110":["名前の灰だけ、軽すぎる。","Voice Design V4・B","audio/v-110.mp3"],"111":["その暦は、まだ食えぬ。","Brian","audio/v-111.mp3"],"112":["この予約は、私の名で取り消す。","Voice Design V4・B","audio/v-112.mp3"],"115":["三つ目の音は、あなたの声で。","Voice Design V4・C","audio/v-115.mp3"],"116":["歌を、対岸まで通せ！","Adam","audio/v-116.mp3"],"117":["三つの星を、起こす時ね。","Voice Design V4・A","audio/v-117.mp3"],"118":["上着の裏で、芽が出たよ！","Jessica","audio/v-118.mp3"],"120":["残り十九ページ。道が見えた！","Voice Design V4・B","audio/v-120.mp3"],"121":["まだ、本を閉じるな！","Voice Design V4・A","audio/v-121.mp3"],"122":["明日の欄は、空けておけ。","Voice Design V4・B","audio/v-122.mp3"],"125":["書庫で火を使うな！","Voice Design V4・C","audio/v-125.mp3"],"126":["綴じ穴が、一つずれとる。","Voice Design V4・A","audio/v-126.mp3"],"127":["この一行は、焼かせんぞ。","Voice Design V4・C","audio/v-127.mp3"],"130":["灰で、海に道を描け！","Voice Design V4・B","audio/v-130.mp3"],"131":["あの背中が見えるまで、眠れない。","Voice Design V4・B","audio/v-131.mp3"],"132":["疲れは、波に変えて返そう。","Voice Design V4・B","audio/v-132.mp3"],"135":["明日の俺に、借りとくよ。","Voice Design V4・A","audio/v-135.mp3"],"136":["あいつの借りなら、俺が受ける。","Adam","audio/v-136.mp3"],"137":["お時間をお求めですか？","Voice Design V4・A","audio/v-137.mp3"],"138":["代金は、三つ先の鐘で！","Voice Design V4・B","audio/v-138.mp3"],"140":["待って、列車が揺れた時に入れ替わったかも！","Voice Design V4・B","audio/v-140.mp3"],"141":["裏門の鍵を、二つに分けて。","Voice Design V4・B","audio/v-141.mp3"],"142":["わたくしの街に、明日を返しなさい。","Voice Design V4・B","audio/v-142.mp3"],"145":["鞄だけでも、間に合え！","Voice Design V4・A","audio/v-145.mp3"],"146":["赤を二本、止まれ！","Voice Design V4・A","audio/v-146.mp3"],"147":["小さな真鍮の羽音","Sound Effects","audio/v-147.mp3"],"148":["火加減なら任せときな！","Voice Design V4・A","audio/v-148.mp3"],"149":["橋がなければ、飛ぶまでだ！","Voice Design V4・A","audio/v-149.mp3"],"150":["さあ、三つの鐘をご一緒に！","Voice Design V4・A","audio/v-150.mp3"],"151":["鼠が鳴らす鈴","Sound Effects","audio/v-151.mp3"],"152":["石炭は、ひとさじでいい。","Voice Design V4・A","audio/v-152.mp3"],"153":["帰りの切符もお忘れなく。","Voice Design V4・A","audio/v-153.mp3"],"154":["始発の汽笛","Sound Effects","audio/v-154.mp3"],"155":["車輪豹の咆哮","Sound Effects","audio/v-155.mp3"],"156":["天を渡る竜の声","Sound Effects","audio/v-156.mp3"],"163":["氷の上は、ゆっくりね。","Voice Design V4・A","audio/v-163.mp3"],"164":["雪夜の羽音","Sound Effects","audio/v-164.mp3"],"165":["その先は氷が薄いぞ。","Voice Design V4・A","audio/v-165.mp3"],"166":["凍った矢が、見えるか？","Voice Design V4・A","audio/v-166.mp3"],"167":["この刃は、まだ下ろさない。","Voice Design V4・A","audio/v-167.mp3"],"168":["この鍵は、預かっておく。","Voice Design V4・A","audio/v-168.mp3"],"169":["大蛇の目覚め","Sound Effects","audio/v-169.mp3"],"170":["雪原の遠吠え","Sound Effects","audio/v-170.mp3"],"171":["判決を保留します。","Voice Design V4・A","audio/v-171.mp3"],"172":["氷の上で会いましょう！","Voice Design V4・A","audio/v-172.mp3"],"173":["その本、もう読んだかね？","Voice Design V4・A","audio/v-173.mp3"],"174":["吹雪の咆哮","Sound Effects","audio/v-174.mp3"],"181":["続き、ここからだよ！","Voice Design V4・A","audio/v-181.mp3"],"182":["紙を噛む山羊","Sound Effects","audio/v-182.mp3"],"183":["背表紙まで、丈夫にね。","Voice Design V4・A","audio/v-183.mp3"],"184":["地図のほうを直そうか。","Voice Design V4・A","audio/v-184.mp3"],"185":["迷子の星を見つけたわ。","Voice Design V4・A","audio/v-185.mp3"],"186":["狐の鳴き声","Sound Effects","audio/v-186.mp3"],"187":["続きを読みに来たぞ！","Voice Design V4・A","audio/v-187.mp3"],"188":["閉館まで、ごゆっくり。","Voice Design V4・A","audio/v-188.mp3"],"189":["花畑の鹿","Sound Effects","audio/v-189.mp3"],"190":["返却の鐘","Sound Effects","audio/v-190.mp3"],"191":["最後の行は、私の花に。","Voice Design V4・A","audio/v-191.mp3"],"192":["歩き出す本棚","Sound Effects","audio/v-192.mp3"],"199":["船なら俺に任せな！","Voice Design V4・A","audio/v-199.mp3"],"200":["封蝋を齧る音","Sound Effects","audio/v-200.mp3"],"201":["舵は私が取る！","Voice Design V4・A","audio/v-201.mp3"],"202":["この借りは、なしにしよう。","Voice Design V4・A","audio/v-202.mp3"],"203":["今夜はもう、おやすみ。","Voice Design V4・A","audio/v-203.mp3"],"204":["鴎の呼び声","Sound Effects","audio/v-204.mp3"],"205":["債鬼の唸り","Sound Effects","audio/v-205.mp3"],"206":["夢を曳く尾びれ","Sound Effects","audio/v-206.mp3"],"207":["三日後に、また会おう。","Voice Design V4・A","audio/v-207.mp3"],"208":["波間の叫び","Sound Effects","audio/v-208.mp3"],"209":["帳簿はこれで、終わりだ。","Voice Design V4・A","audio/v-209.mp3"],"210":["子鯨の歌","Sound Effects","audio/v-210.mp3"],"217":["今度は、歩けるから。","Voice Design V4・A","audio/v-217.mp3"],"218":["おや、誰の名札だろう。","Voice Design V4・A","audio/v-218.mp3"],"219":["狐火の声","Sound Effects","audio/v-219.mp3"],"220":["落としはしないよ。","Voice Design V4・A","audio/v-220.mp3"],"221":["もう一曲、弾きましょう。","Voice Design V4・A","audio/v-221.mp3"],"222":["口笛までそっくりだろ？","Voice Design V4・A","audio/v-222.mp3"],"223":["この花を、あなたに。","Voice Design V4・A","audio/v-223.mp3"],"224":["火の粉を渡る鴉","Sound Effects","audio/v-224.mp3"],"225":["斧を振るうぞ、下がれ！","Voice Design V4・A","audio/v-225.mp3"],"226":["門を守る唸り","Sound Effects","audio/v-226.mp3"],"227":["火遊びなら負けないよ！","Voice Design V4・A","audio/v-227.mp3"],"228":["この名を、忘れないで。","Voice Design V4・A","audio/v-228.mp3"],"229":["白い翅の震え","Sound Effects","audio/v-229.mp3"],"230":["ゆっくり帰ろう。","Voice Design V4・A","audio/v-230.mp3"],"231":["灰に、祈りを捧げよう。","Voice Design V4・A","audio/v-231.mp3"],"232":["生まれ変わる炎","Sound Effects","audio/v-232.mp3"],"233":["その鐘を止めろ！","Voice Design V4・A","audio/v-233.mp3"],"234":["灰の獅子の咆哮","Sound Effects","audio/v-234.mp3"],"241":["水面の遠吠え","Sound Effects","audio/v-241.mp3"],"242":["今のうちに、こちらへ。","Voice Design V4・A","audio/v-242.mp3"],"243":["足音、消せる？","Voice Design V4・A","audio/v-243.mp3"],"244":["この香り、覚えてる？","Voice Design V4・A","audio/v-244.mp3"],"245":["月が隠れたら、行く。","Voice Design V4・A","audio/v-245.mp3"],"246":["飛び交う毒針","Sound Effects","audio/v-246.mp3"],"247":["傘はいらんかね！","Voice Design V4・A","audio/v-247.mp3"],"248":["鍵なら、もう返したよ。","Voice Design V4・A","audio/v-248.mp3"],"249":["あの音が、聞こえる？","Voice Design V4・A","audio/v-249.mp3"],"250":["波間の猫の声","Sound Effects","audio/v-250.mp3"],"251":["水門を閉じろ！","Voice Design V4・A","audio/v-251.mp3"],"252":["全員、潜るよ！","Voice Design V4・A","audio/v-252.mp3"],"253":["みなもを揺らしましょう。","Voice Design V4・A","audio/v-253.mp3"],"254":["池には、白い花を。","Voice Design V4・A","audio/v-254.mp3"],"255":["鏡を裂く海蛇","Sound Effects","audio/v-255.mp3"],"256":["どうか、隣で朝が来るのを見ていてください。","Voice Design V4・B","audio/v-256.mp3"],"257":["お手紙を預かりました。","Voice Design V4・A","audio/v-257.mp3"],"265":["先生、次はあなたです。","Voice Design V4・A","audio/v-265.mp3"],"266":["まだ、立てるとも。","Voice Design V4・A","audio/v-266.mp3"],"267":["あなたに、祝福を。","Voice Design V4・A","audio/v-267.mp3"],"268":["朝を告げる雀","Sound Effects","audio/v-268.mp3"],"269":["苦いほうが効くよ。","Voice Design V4・A","audio/v-269.mp3"],"270":["熱いうちに食べなさい！","Voice Design V4・A","audio/v-270.mp3"],"271":["あのあかりまで、あと少し。","Voice Design V4・A","audio/v-271.mp3"],"272":["ここは二人で守る！","Voice Design V4・A","audio/v-272.mp3"],"273":["寝息と小さなあくび","Sound Effects","audio/v-273.mp3"],"274":["この矢で守る！","Voice Design V4・A","audio/v-274.mp3"],"275":["水を持ってきたよ！","Voice Design V4・A","audio/v-275.mp3"],"276":["病室を訪れる鹿","Sound Effects","audio/v-276.mp3"],"277":["夜明けの合唱","Sound Effects","audio/v-277.mp3"],"278":["今は、翼を休めて。","Voice Design V4・A","audio/v-278.mp3"],"279":["白竜の目覚め","Sound Effects","audio/v-279.mp3"],"280":["はい、よく頑張ったね。","Voice Design V4・A","audio/v-280.mp3"],"281":["いつでも開いてるよ！","Voice Design V4・A","audio/v-281.mp3"],"282":["背中は任せてくれ。","Voice Design V4・A","audio/v-282.mp3"],"289":["焼きたてだよ！","Voice Design V4・A","audio/v-289.mp3"],"290":["お部屋、空いてますよ！","Voice Design V4・A","audio/v-290.mp3"],"291":["お代は、拍手で！","Voice Design V4・A","audio/v-291.mp3"],"292":["石の軋み","Sound Effects","audio/v-292.mp3"],"293":["琥珀色の羽音","Sound Effects","audio/v-293.mp3"],"294":["熊の寝息","Sound Effects","audio/v-294.mp3"],"295":["岸までひと漕ぎさ！","Voice Design V4・A","audio/v-295.mp3"],"296":["旅犬の返事","Sound Effects","audio/v-296.mp3"],"s0":["剣士さんのポケット、パンの匂いだ。","Laura","audio/v-s0.mp3"],"s18":["なんだ、この冠が気に入ったのか。","Voice Design V4・A","audio/v-s18.mp3"],"s19":["見える？　あれが、本物の朝よ。","Laura","audio/v-s19.mp3"],"s20":["お母さんの歌が、ふたつ聞こえる。","Jessica","audio/v-s20.mp3"],"s38":["百年ぶりに、あの駅に列車が帰ってきたのだ。","Voice Design V4・A","audio/v-s38.mp3"],"s39":["赤い封筒、覚えてる？ 開けてごらん。","Voice Design V4・A","audio/v-s39.mp3"],"s58":["飛んでゆけ。わしの判決が届かぬところまで。","Voice Design V4・A","audio/v-s58.mp3"],"s59":["異議、一件。確かに記録しました。","Sarah","audio/v-s59.mp3"],"s60":["ボタンなら、まだひとつ余ってるよ。","Voice Design V4・B","audio/v-s60.mp3"],"s73":["どんなに偉い人でも、このお茶だけは私と半分こです。","Voice Design V4・B","audio/v-s73.mp3"],"s78":["百年前の光が、まだ旅をしてたのね。","Matilda","audio/v-s78.mp3"],"s79":["百年も隠してた顔なのにね。","Voice Design V4・B","audio/v-s79.mp3"],"s87":["春になったら、どこへでも飛んでけ。","Voice Design V4・B","audio/v-s87.mp3"],"s98":["敵を招くのが、それほどおかしいかな？","Voice Design V4・B","audio/v-s98.mp3"],"s99":["そうだよ、ただいま。やっと帰れたよ。","Voice Design V4・A","audio/v-s99.mp3"],"s100":["遅刻の理由？ この子、震えてたから。","Voice Design V4・A","audio/v-s100.mp3"],"s107":["あの日も、こんなふうに雪が降ってた。","Voice Design V4・A","audio/v-s107.mp3"],"s112":["ユノ。そうだ、それが私の名前だった。","Voice Design V4・B","audio/v-s112.mp3"],"s117":["あら、三つ目の星はどこへ？","Voice Design V4・A","audio/v-s117.mp3"],"s122":["答えは急がなくていい。春はまだ長いぞ。","Voice Design V4・B","audio/v-s122.mp3"],"s127":["おいおい、下巻から読んだら泣けんじゃないか！","Voice Design V4・C","audio/v-s127.mp3"],"s132":["おかえり。海の言葉でそう言っているのだよ。","Voice Design V4・B","audio/v-s132.mp3"],"s137":["たった一分だけ、買い戻したいんです。","Voice Design V4・A","audio/v-s137.mp3"],"s142":["どうか、隣で朝が来るのを見ていてください。","Voice Design V4・B","audio/v-s142.mp3"],"p0_0":["ねえ、覚えてる？","Voice Design V4・A","audio/v-p0_0.mp3"],"p0_1":["三年前のあの日も、君を置いていくつもりなんてなかった。","Voice Design V4・A","audio/v-p0_1.mp3"],"p1_0":["遅刻の理由？ この子、震えてたから。","Voice Design V4・A","audio/v-p1_0.mp3"],"p1_1":["今日は切符を届けに来たよ！","Laura","audio/v-p1_1.mp3"],"p2_0":["パンの耳、残ってる？","Laura","audio/v-p2_0.mp3"],"p2_1":["ほら、冷ましておいたよ。","Voice Design V4・A","audio/v-p2_1.mp3"],"p3_0":["朝になれば、俺もただの男に戻る。","Voice Design V4・A","audio/v-p3_0.mp3"],"p3_1":["港へ帰ろう。僕の足で。","Voice Design V4・A","audio/v-p3_1.mp3"],"p4_0":["妹には告げるな。","Voice Design V4・B","audio/v-p4_0.mp3"],"p4_1":["お兄様、どうしていつも、あなたが傷つくことを先に決めてしまうのですか？","Voice Design V4・B","audio/v-p4_1.mp3"],"p5_0":["針を止められるのは、一度だけよ。","Voice Design V4・A","audio/v-p5_0.mp3"],"p5_1":["わたくしにも、選ばせてください。","Voice Design V4・B","audio/v-p5_1.mp3"],"p6_0":["お願いですから、ちょっとだけ頭を上げてください。","Voice Design V4・A","audio/v-p6_0.mp3"],"p6_1":["もう返す時間かね。仕方がない。","Voice Design V4・C","audio/v-p6_1.mp3"],"p7_0":["お前は何を残したい？","Voice Design V4・B","audio/v-p7_0.mp3"],"p7_1":["そこの本は持っていかないでくれ。枕にちょうどいいんだ。","Voice Design V4・C","audio/v-p7_1.mp3"],"p8_0":["たった一分だけ、買い戻したいんです。","Voice Design V4・A","audio/v-p8_0.mp3"],"p8_1":["紙とインクを頼む。","Voice Design V4・B","audio/v-p8_1.mp3"],"p9_0":["ユノ。お前の名だ。","Voice Design V4・A","audio/v-p9_0.mp3"],"p9_1":["もう一度、その名をお聞かせくれないか。","Voice Design V4・B","audio/v-p9_1.mp3"],"p10_0":["今日だけは手が震えて、穴に入らん。","Voice Design V4・A","audio/v-p10_0.mp3"],"p10_1":["待ってくれ！","Voice Design V4・B","audio/v-p10_1.mp3"],"p11_0":["ほら、ぴったり！ あれ、どうして泣いてるの？","Voice Design V4・B","audio/v-p11_0.mp3"],"p11_1":["しっ、もう少し小さな声で。","Voice Design V4・B","audio/v-p11_1.mp3"],"p12_0":["星の穴、ぼくが縫うよ。","Voice Design V4・B","audio/v-p12_0.mp3"],"p12_1":["ならば今夜は、私の背中に乗るといい。","Voice Design V4・B","audio/v-p12_1.mp3"],"p13_0":["ボタンなら、まだひとつ余ってるよ。","Voice Design V4・B","audio/v-p13_0.mp3"],"p13_1":["ボタンのふりをしても、私の目はごまかせないわよ。","Voice Design V4・A","audio/v-p13_1.mp3"],"p14_0":["昨日、あなたが王様だって聞きました。","Voice Design V4・B","audio/v-p14_0.mp3"],"p14_1":["王の印も、帰国の証も、もう手元にはない。","Voice Design V4・A","audio/v-p14_1.mp3"],"p15_0":["白い糸が、あと少ししか残ってないんだ。","Voice Design V4・B","audio/v-p15_0.mp3"],"p15_1":["痛みを分ける方法なら知ってるわ。","Voice Design V4・A","audio/v-p15_1.mp3"],"p16_0":["七つの傷。誰をかばったの？","Voice Design V4・A","audio/v-p16_0.mp3"],"p16_1":["妹には告げるな。","Voice Design V4・B","audio/v-p16_1.mp3"],"p17_0":["すまない、途中で宛名が消えちゃってさ。","Voice Design V4・A","audio/v-p17_0.mp3"],"p17_1":["宛名より、窓の匂いを覚えろ。","Voice Design V4・A","audio/v-p17_1.mp3"],"p18_0":["なあ、もう明かりを消していいか？","Voice Design V4・B","audio/v-p18_0.mp3"],"p18_1":["眠れないのか、小さな星よ。","Voice Design V4・B","audio/v-p18_1.mp3"],"p19_0":["明日の俺に、借りとくよ。","Voice Design V4・A","audio/v-p19_0.mp3"],"p19_1":["お代は明日のあなたからいただきましょう。","Voice Design V4・A","audio/v-p19_1.mp3"],"p20_0":["右の瓶は薬。左の瓶は……","Voice Design V4・B","audio/v-p20_0.mp3"],"p20_1":["右の車両に瓶を、左の車両に手紙を。","Voice Design V4・B","audio/v-p20_1.mp3"],"p21_0":["あ、いた！","Voice Design V4・B","audio/v-p21_0.mp3"],"p21_1":["いいとも。今夜だけはそこがお前の城だ。","Voice Design V4・A","audio/v-p21_1.mp3"],"p22_0":["ひとつ、ふたつ。","Voice Design V4・C","audio/v-p22_0.mp3"],"p22_1":["三つ目の音は、あなたの声で。","Voice Design V4・C","audio/v-p22_1.mp3"],"p23_0":["今度こそ、ふたりで一緒に帰ろう。","Voice Design V4・A","audio/v-p23_0.mp3"],"p23_1":["行って、リト。今度は私が背中を押す。","Voice Design V4・A","audio/v-p23_1.mp3"],"p24_0":["今夜は、わたくしが船の舵を取ります。","Voice Design V4・B","audio/v-p24_0.mp3"],"p24_1":["船を出せ。","Voice Design V4・B","audio/v-p24_1.mp3"],"p25_0":["出てきていいぞ。","Voice Design V4・A","audio/v-p25_0.mp3"],"p25_1":["誰も僕を覚えていなかったら、どうしようかな。","Voice Design V4・A","audio/v-p25_1.mp3"]},"pairs":[[107,100,"any","p0_0","p0_1"],[100,0,"any","p1_0","p1_1"],[0,11,"any","p2_0","p2_1"],[18,99,"any","p3_0","p3_1"],[98,142,"any","p4_0","p4_1"],[107,142,"any","p5_0","p5_1"],[22,127,"any","p6_0","p6_1"],[122,127,"any","p7_0","p7_1"],[137,112,"any","p8_0","p8_1"],[49,112,"any","p9_0","p9_1"],[58,112,"any","p10_0","p10_1"],[60,79,"any","p11_0","p11_1"],[60,132,"any","p12_0","p12_1"],[60,117,"any","p13_0","p13_1"],[73,99,"any","p14_0","p14_1"],[87,88,"any","p15_0","p15_1"],[88,98,"any","p16_0","p16_1"],[39,25,"any","p17_0","p17_1"],[131,132,"any","p18_0","p18_1"],[135,137,"any","p19_0","p19_1"],[140,141,"any","p20_0","p20_1"],[32,18,"any","p21_0","p21_1"],[67,115,"any","p22_0","p22_1"],[100,107,"ally","p23_0","p23_1"],[142,98,"ally","p24_0","p24_1"],[18,99,"enemy","p25_0","p25_1"]],"fx":{"tap":"audio/fx-tap.mp3","choice":"audio/fx-choice.mp3","unseal":"audio/fx-unseal.mp3","reserve":"audio/fx-reserve.mp3","summon":"audio/fx-summon.mp3","hit":"audio/fx-hit.mp3","foil":"audio/fx-foil.mp3","turn":"audio/fx-turn.mp3","lose":"audio/fx-lose.mp3","win":"audio/fx-win.mp3","home":"audio/fx-home.mp3","battle":"audio/fx-battle.mp3","abyss":"audio/fx-abyss.mp3","armor":"audio/fx-armor.mp3","arrow":"audio/fx-arrow.mp3","block":"audio/fx-block.mp3","break":"audio/fx-break.mp3","chime":"audio/fx-chime.mp3","clock":"audio/fx-clock.mp3","dragon":"audio/fx-dragon.mp3","draw":"audio/fx-draw.mp3","fall":"audio/fx-fall.mp3","fire":"audio/fx-fire.mp3","frost":"audio/fx-frost.mp3","guard":"audio/fx-guard.mp3","heal":"audio/fx-heal.mp3","ice":"audio/fx-ice.mp3","inferno":"audio/fx-inferno.mp3","law":"audio/fx-law.mp3","paper":"audio/fx-paper.mp3","pulse":"audio/fx-pulse.mp3","royal":"audio/fx-royal.mp3","rush":"audio/fx-rush.mp3","smash":"audio/fx-smash.mp3","spell":"audio/fx-spell.mp3","star":"audio/fx-star.mp3","steel":"audio/fx-steel.mp3","surf":"audio/fx-surf.mp3","swirl":"audio/fx-swirl.mp3","trap":"audio/fx-trap.mp3","watch":"audio/fx-watch.mp3","wave":"audio/fx-wave.mp3","class0":"audio/fx-class0.mp3","class1":"audio/fx-class1.mp3","class2":"audio/fx-class2.mp3","class3":"audio/fx-class3.mp3","class4":"audio/fx-class4.mp3","class5":"audio/fx-class5.mp3","class6":"audio/fx-class6.mp3","reveal":"audio/fx-reveal.mp3","bloom":"audio/fx-bloom.mp3","last":"audio/fx-last.mp3","ward":"audio/fx-ward.mp3","forecast":"audio/fx-forecast.mp3","bless":"audio/fx-bless.mp3","veil":"audio/fx-veil.mp3","cast-arrow":"audio/fx-cast-arrow.mp3","cast-ashes":"audio/fx-cast-ashes.mp3","cast-bell":"audio/fx-cast-bell.mp3","cast-blood":"audio/fx-cast-blood.mp3","cast-bolt":"audio/fx-cast-bolt.mp3","cast-bubble":"audio/fx-cast-bubble.mp3","cast-chain":"audio/fx-cast-chain.mp3","cast-dagger":"audio/fx-cast-dagger.mp3","cast-drain":"audio/fx-cast-drain.mp3","cast-drum":"audio/fx-cast-drum.mp3","cast-ember":"audio/fx-cast-ember.mp3","cast-eruption":"audio/fx-cast-eruption.mp3","cast-frost":"audio/fx-cast-frost.mp3","cast-gears":"audio/fx-cast-gears.mp3","cast-hammer":"audio/fx-cast-hammer.mp3","cast-meteor":"audio/fx-cast-meteor.mp3","cast-mirror":"audio/fx-cast-mirror.mp3","cast-pages":"audio/fx-cast-pages.mp3","cast-petals":"audio/fx-cast-petals.mp3","cast-pierce":"audio/fx-cast-pierce.mp3","cast-prayer":"audio/fx-cast-prayer.mp3","cast-quill":"audio/fx-cast-quill.mp3","cast-rail":"audio/fx-cast-rail.mp3","cast-rocket":"audio/fx-cast-rocket.mp3","cast-salve":"audio/fx-cast-salve.mp3","cast-shatter":"audio/fx-cast-shatter.mp3","cast-spear":"audio/fx-cast-spear.mp3","cast-starfall":"audio/fx-cast-starfall.mp3","cast-stone":"audio/fx-cast-stone.mp3","cast-tide":"audio/fx-cast-tide.mp3","cast-venom":"audio/fx-cast-venom.mp3","cast-wall":"audio/fx-cast-wall.mp3","cast-whistle":"audio/fx-cast-whistle.mp3","cast-wind":"audio/fx-cast-wind.mp3","cast-wings":"audio/fx-cast-wings.mp3","cast-anvil":"audio/fx-cast-anvil.mp3","cast-arch":"audio/fx-cast-arch.mp3","cast-bark":"audio/fx-cast-bark.mp3","cast-blade":"audio/fx-cast-blade.mp3","cast-brass":"audio/fx-cast-brass.mp3","cast-charge":"audio/fx-cast-charge.mp3","cast-chord":"audio/fx-cast-chord.mp3","cast-claw":"audio/fx-cast-claw.mp3","cast-cloth":"audio/fx-cast-cloth.mp3","cast-coin":"audio/fx-cast-coin.mp3","cast-crow":"audio/fx-cast-crow.mp3","cast-crystal":"audio/fx-cast-crystal.mp3","cast-feast":"audio/fx-cast-feast.mp3","cast-flag":"audio/fx-cast-flag.mp3","cast-flame":"audio/fx-cast-flame.mp3","cast-gear":"audio/fx-cast-gear.mp3","cast-hatch":"audio/fx-cast-hatch.mp3","cast-hoof":"audio/fx-cast-hoof.mp3","cast-hour":"audio/fx-cast-hour.mp3","cast-icewind":"audio/fx-cast-icewind.mp3","cast-ink":"audio/fx-cast-ink.mp3","cast-key":"audio/fx-cast-key.mp3","cast-leaves":"audio/fx-cast-leaves.mp3","cast-pounce":"audio/fx-cast-pounce.mp3","cast-prism":"audio/fx-cast-prism.mp3","cast-quake":"audio/fx-cast-quake.mp3","cast-roar":"audio/fx-cast-roar.mp3","cast-shell":"audio/fx-cast-shell.mp3","cast-smoke":"audio/fx-cast-smoke.mp3","cast-solar":"audio/fx-cast-solar.mp3","cast-spark":"audio/fx-cast-spark.mp3","cast-splash":"audio/fx-cast-splash.mp3","cast-swarm":"audio/fx-cast-swarm.mp3","cast-violin":"audio/fx-cast-violin.mp3","cast-whale":"audio/fx-cast-whale.mp3","cast-wolf":"audio/fx-cast-wolf.mp3"}},VOICES=BANK.v;
@@ -5151,11 +5171,11 @@ let cloud=guestRead(cloudSlot,null),cloudPending=null,cloudProblem='',cloudJob=n
 const cloudCopy=v=>JSON.parse(JSON.stringify(v))
 function read(key,fallback){
  if(cloud&&cloudFields.includes(key))return cloudCopy(cloud.data[key]??fallback)
- return guestRead(cloud&&['match','friend-v1'].includes(key)?cloud.id+'.'+key:key,fallback)
+ return guestRead(cloud&&['match','friend-v1','random-v1'].includes(key)?cloud.id+'.'+key:key,fallback)
 }
 function save(key,data){
  if(cloudStale)return false
- if(!cloud||!cloudFields.includes(key))return guestSave(cloud&&['match','friend-v1'].includes(key)?cloud.id+'.'+key:key,data)
+ if(!cloud||!cloudFields.includes(key))return guestSave(cloud&&['match','friend-v1','random-v1'].includes(key)?cloud.id+'.'+key:key,data)
  if(JSON.stringify(cloud.data[key])===JSON.stringify(data))return true
  cloud.data[key]=cloudCopy(data)
  cloud.dirty=true
@@ -5691,7 +5711,7 @@ function titlePage(){
  const saved=session?.g?.win===null
  el.innerHTML='<section class="titleScene"><img class="titleKey" src="'+ART.title+'" fetchpriority="high" alt="REWRITE 時の余白" draggable="false"><div class="titleMenu">'+
  '<div class="timeRule">'+icon('logo',22)+'</div>'+
- btn('room',icon('battle',21)+(read(roomKey,null)?'ルーム対戦に戻る':'友達とルーム対戦'),'roomStart')+btn(saved?'resume':'home',icon(saved?'play':'battle',23)+(saved?'対戦を再開':'CPU対戦')+icon('right',18),'primary titleStart')+
+ btn('room',icon('battle',21)+(read(freeKey,null)||read(roomKey,null)?'オンライン対戦に戻る':'オンライン対戦'),'roomStart')+btn(saved?'resume':'home',icon(saved?'play':'battle',23)+(saved?'対戦を再開':'CPU対戦')+icon('right',18),'primary titleStart')+
  '<div class="titleLinks">'+(saved?btn('home',icon('battle',18)+'CPU対戦'):'')+btn('story',icon('book',19)+'物語')+btn('packs',icon('deck',19)+'パック')+btn('builder',icon('edit',18)+'デッキ編成')+'</div>'+
  '</div></section>'
 }
@@ -5959,6 +5979,83 @@ function showCode(){
 
 
 ;
+const freeKey='random-v1'
+let looking=null
+function freeStart(){
+ if(online||openingRoom||looking)return
+ const d=deckAt(+$('#roomDeck').value)
+ const saved=read(freeKey,null)
+ let player=cloud?.id||guestRead('queue-device',null)
+ if(!player){player=roomToken();guestSave('queue-device',player)}
+ const q=saved||{token:roomToken(),code:'',since:Date.now()}
+ if(!save(freeKey,q))return roomMessage('端末に保存できません。再読み込みしてください')
+ close(true)
+ looking=q;screen='room';topbar();bar.innerHTML=''
+ el.innerHTML='<section class="roomWait freeWait"><div class="roomPane"><div class="roomSep">フリー対戦</div><div class="freeClock"></div><h2>'+(saved?'対戦を確認中':'対戦相手を探しています')+'</h2><strong id="freeElapsed"></strong><small id="roomStatus" role="status">接続中…</small>'+btn('freeCancel',q.code?'タイトルへ戻る':'検索を取り消す')+'</div></section>'
+ q.clock=setInterval(()=>{
+  const t=Math.max(0,Math.floor((Date.now()-q.since)/1000))
+  $('#freeElapsed').textContent=q.code?'':Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+ },500)
+ freeRequest(q,saved?{op:q.code?'sync':'check'}:{op:'search',player,deck:{cls:d.cls,ids:d.ids}})
+}
+function freeStop(q,retain=false){
+ clearTimeout(q.timer);clearInterval(q.clock);looking=null
+ if(!retain)save(freeKey,null)
+}
+async function freeRequest(q,body){
+ const seq=q.seq=(q.seq||0)+1
+ clearTimeout(q.timer)
+ let data
+ try{data=await roomAPI(q,body)}
+ catch{
+  if(looking!==q||seq!==q.seq)return
+  roomMessage('接続を確認しています…')
+  if(q.cancelled)$('[data-act=freeCancel]').textContent='タイトルへ戻る'
+  q.timer=setTimeout(()=>freeRequest(q,{op:q.code?'sync':q.cancelled?'withdraw':'check'}),2100)
+  return
+ }
+ if(looking!==q||seq!==q.seq)return
+ if(data.searching){
+  roomMessage('待機中のプレイヤーと自動で対戦します。画面を開いたままお待ちください。')
+  q.timer=setTimeout(()=>freeRequest(q,{op:'check'}),1600)
+  return
+ }
+ if(!data.g){
+  freeStop(q);titlePage();roomLobby()
+  roomMessage(data.error||'検索を取り消しました')
+  return
+ }
+ freeStop(q,true)
+ save(freeKey,{token:q.token,code:data.code,since:q.since})
+ resetFlow();duelFX.reset()
+ online={token:q.token,code:data.code,random:true,rev:-1}
+ auto=false;chosen=null;turnBusy=false;flash=null;swaps=new Set();session=null
+ roomReceive(data);roomSchedule()
+ if(body.op==='withdraw')toast('すでに対戦が成立しています')
+}
+function freeCancel(){
+ const q=looking
+ if(!q)return
+ if(q.code||!navigator.onLine||q.cancelled){
+  freeStop(q,true);titlePage();toast('再接続後にオンライン対戦から状態をご確認ください');return
+ }
+ q.cancelled=true
+ roomMessage('検索を取り消しています…')
+ freeRequest(q,{op:'withdraw'})
+}
+
+function freeTime(){
+ if(!online?.random||!online.deadline||gNow()?.win!=null)return
+ const n=screen==='exchange'?$('.exchange .order'):$('.roomState')
+ if(!n)return
+ const t=Math.max(0,Math.ceil((online.deadline-Date.now())/1000))
+ let clock=n.querySelector('.freeTime')
+ if(!clock){clock=document.createElement('span');clock.className='freeTime';n.append(clock)}
+ clock.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+ clock.classList.toggle('urgent',t<=20)
+}
+setInterval(()=>{if(online?.random&&!document.hidden)freeTime()},1000)
+
 // Friend rooms use a separate session. A CPU save is never overwritten.
 let online=null,roomTimer=0,roomBusy=false,openingRoom=false
 const roomKey='friend-v1'
@@ -5971,14 +6068,16 @@ function roomMessage(msg){
 function roomLobby(code=''){
  const back=read(roomKey,null)
  const decks=deckList(true)
- pane('ルーム対戦','<div class="roomPane">'+
+ const pending=read(freeKey,null)
+ pane(code?'ルーム対戦':'オンライン対戦','<div class="roomPane">'+
  (back?btn('roomResume','対戦に戻る　'+esc(back.code),'rejoin'):'')+
  '<label>クラスデッキ<select id="roomDeck">'+decks.map(({k,d})=>'<option value="'+k+'" '+(k===selected?'selected':'')+'>'+esc(CLASSES[d.cls].name+' ／ '+d.name)+'</option>').join('')+'</select></label>'+
  '<div class="roomHero"></div>'+
- (code?'':btn('roomCreate','新しいルームを作る','primary')+'<div class="roomSep">招待された方</div>')+
+ (code?'':btn('freeStart',pending?'フリー対戦に戻る':'ランダムマッチング','primary')+
+ '<small class="freeNote">フリー対戦 ・ ゲスト参加可<br>手札交換は2分まで。その後は操作が2分間ないと敗北します。</small><div class="roomSep">友達とルーム対戦</div>'+btn('roomCreate','新しいルームを作る') )+
  '<label>ルーム番号<input id="roomCode" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="7" placeholder="英数字 7 文字" value="'+esc(code)+'"></label>'+
  btn('roomJoin','このルームに参加',code?'primary':'')+
- '<small id="roomStatus" role="status">2人専用 ・ 別回線から参加OK ・ 2時間有効<br>再接続には同じブラウザを使ってください。</small></div>','rooms')
+ '<small id="roomStatus" role="status">ルームは2時間有効 ・ 復帰は同じブラウザから</small></div>','rooms')
  const select=$('#roomDeck')
  select.onchange=()=>{
   const d=deckAt(+select.value)
@@ -6043,7 +6142,7 @@ async function roomOpen(op){
 }
 function roomExit(clear=true){
  clearTimeout(roomTimer)
- if(clear)save(roomKey,null)
+ if(clear)save(online?.random?freeKey:roomKey,null)
  online=null;roomBusy=false
  $('.seatChoice')?.remove()
  resetFlow();duelFX.reset();cancelPlace();cancelAim()
@@ -6064,6 +6163,7 @@ function roomStatus(){
   n.dataset.state=offline?'lost':!online.live?'away':gNow().active?'wait':'mine'
   n.textContent=offline?'再接続中':!online.live?'復帰待ち':roomBusy?'送信中':gNow().active?'相手の番':'自分の番'
  }
+ freeTime()
  if(online.ready&&screen==='exchange')roomMessage(online.offline?'再接続中…':'相手が手札を決めています…')
 }
 function roomSchedule(delay){
@@ -6126,6 +6226,7 @@ async function roomSend(body){
 function roomReceive(data){
  const r=online
  r.live=data.live
+ if(r.random&&data.left!=null)r.deadline=Date.now()+data.left
  if(data.waiting){roomMessage('友達が参加すると手札交換に進みます');return}
  if(!data.g){roomStatus();return}
  measureRoom(data)
@@ -6139,7 +6240,7 @@ function roomReceive(data){
   roomStatus();return
  }
  if(screen!=='battle'){resetFlow();screen='battle';topbar();drawBoard()}
- if(g.win!==null){save(roomKey,null);r.volley=false}
+ if(g.win!==null){save(r.random?freeKey:roomKey,null);r.volley=false}
  if(g.active)r.volley=false
  if($('.matchInfo b'))$('.matchInfo b').textContent=Math.ceil(g.t/2)
  const turn=data.op==='start'
@@ -6147,6 +6248,8 @@ function roomReceive(data){
  roomStatus()
 }
 function roomAction(key,i,d,target){
+ if(key==='freeStart'){freeStart();return true}
+ if(key==='freeCancel'){freeCancel();return true}
  if(key==='room'){roomLobby();return true}
  if(key==='roomCreate'||key==='roomJoin'||key==='roomResume'){roomOpen(key==='roomCreate'?'create':key==='roomJoin'?'join':'sync');return true}
  if(!online)return false
@@ -6255,17 +6358,17 @@ function downloadStudy(){
 let swaps=new Set(),timer=0,resultTimer=0,flash=null,auto=false,chosen=null,turnBusy=false
 const gNow=()=>session?.g
 const myMove=()=>!roomBusy&&!online?.volley&&screen==='battle'&&gNow().win===null&&!gNow().active&&!auto&&!turnBusy&&!inSequence()&&['main','combat'].includes(gNow().stage)
-const journalModes=['すべて','CPU','物語','ルーム']
+const journalModes=['すべて','CPU','物語','ルーム','フリー']
 const journalRows=()=>read('journal',[])
 const journalResult=r=>r.win===0?'勝利':r.win===1?'敗北':'引分'
 function journalFinish(){
  const {g,decks,story,recap}=session
  if(g.win==null||session.recorded)return
- const mode=online?3:story!=null?2:1
+ const mode=online?.random?4:online?3:story!=null?2:1
  const row={at:Date.now(),mode,win:g.win,quit:!!g.quit,turn:Math.ceil(g.t/2),first:g.first,
   names:decks.map(d=>d.name.slice(0,100)),hp:g.ps.map(p=>Math.max(0,p.hp)),
   chapter:story??-1,
-  last:(recap||[]).slice(-5).map(v=>[v.s?'相手':'自分',v.title,v.tag,v.lines?.[0]].filter(Boolean).join('　').slice(0,108))}
+  last:(recap||[]).slice(g.timeout?-4:-5).map(v=>[v.s?'相手':'自分',v.title,v.tag,v.lines?.[0]].filter(Boolean).join('　').slice(0,108)).concat(g.timeout?['時間切れ']:[])}
  if(save('journal',[row,...journalRows()].slice(0,30)))session.recorded=true
  else toast('対戦履歴を保存できませんでした')
 }
@@ -6510,7 +6613,7 @@ function showResult(announce=true){
  let g=gNow(),s=g.win
  if(announce)sound.fx(s===0?'win':'lose')
  if(session.story!=null&&s===0)completeChapter(session.story)
- pane('対戦結果','<div class="result"><small>'+['DRAW','VICTORY','DEFEAT'][s+1]+'</small><h1>'+['引き分け','勝利','敗北'][s+1]+'</h1><p>'+Math.ceil(g.t/2)+'ラウンド'+(g.quit?' ・ 降参':'')+'</p>'+session.decks.map((d,k)=>'<div>'+portrait(d)+'<span>'+R.who(k)+' ・ '+esc(d.name)+'</span><b>HP '+Math.max(0,g.ps[k].hp)+'</b></div>').join('')+'</div><div class="actions">'+(session.story!=null?btn('chapterMap','章選択')+btn('retry','再戦',s===0?'':'primary')+(s===0?btn('storyEnd:'+session.story,'結末を読む','primary'):''):online?btn('resultHome','ルーム対戦へ','primary'):btn('resultHome','デッキ選択')+btn('retry','再戦','primary'))+'</div>'+btn('resultLog','対戦履歴','plain')+(online?.study?.first===0&&online.study.win!=null?btn('roomStats','匿名の試合統計を保存','plain'):'') ,'compact resultBox')
+ pane('対戦結果','<div class="result"><small>'+['DRAW','VICTORY','DEFEAT'][s+1]+'</small><h1>'+['引き分け','勝利','敗北'][s+1]+'</h1><p>'+Math.ceil(g.t/2)+'ラウンド'+(g.timeout?' ・ 時間切れ':g.quit?' ・ 降参':'')+'</p>'+session.decks.map((d,k)=>'<div>'+portrait(d)+'<span>'+R.who(k)+' ・ '+esc(d.name)+'</span><b>HP '+Math.max(0,g.ps[k].hp)+'</b></div>').join('')+'</div><div class="actions">'+(session.story!=null?btn('chapterMap','章選択')+btn('retry','再戦',s===0?'':'primary')+(s===0?btn('storyEnd:'+session.story,'結末を読む','primary'):''):online?btn('resultHome','オンライン対戦へ','primary'):btn('resultHome','デッキ選択')+btn('retry','再戦','primary'))+'</div>'+btn('resultLog','対戦履歴','plain')+(online?.study?.first===0&&online.study.win!=null?btn('roomStats','匿名の試合統計を保存','plain'):'') ,'compact resultBox')
 }
 
 
