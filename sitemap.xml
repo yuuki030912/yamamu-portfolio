@@ -2545,7 +2545,7 @@
     <priority>0.6</priority>
   </url>
 <!-- ai-games portal -->
-<url><loc>https://yamamu-youtube.jp/ai-games/</loc><lastmod>2026-06-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+<url><loc>https://yamamu-youtube.jp/ai-games/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
 <url><loc>https://yamamu-youtube.jp/ai-games/play/orbit-dash.html</loc><lastmod>2026-06-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://yamamu-youtube.jp/ai-games/play/neon-drifter.html</loc><lastmod>2026-06-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://yamamu-youtube.jp/ai-games/play/timestop-hero.html</loc><lastmod>2026-06-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -2559,12 +2559,14 @@
 <url><loc>https://yamamu-youtube.jp/ai-games/play/neon-hyakki.html</loc><lastmod>2026-07-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://yamamu-youtube.jp/ai-games/play/yomi-duel-kai.html</loc><lastmod>2026-07-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://yamamu-youtube.jp/ai-games/play/wobbly-cup.html</loc><lastmod>2026-07-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://yamamu-youtube.jp/ai-games/play/hitofude-giri.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://yamamu-youtube.jp/ai-games/play/hitofude-giri.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://yamamu-youtube.jp/ai-games/play/gunya-striker.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://yamamu-youtube.jp/ai-games/play/vacation-island.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://yamamu-youtube.jp/ai-games/play/rewrite.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://yamamu-youtube.jp/ai-games/play/hitofude-rhythm.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://yamamu-youtube.jp/ai-games/play/ten-seconds.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://yamamu-youtube.jp/ai-games/play/ten-seconds.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://yamamu-youtube.jp/ai-games/play/floe-fight.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://yamamu-youtube.jp/en/ai-games/play/floe-fight.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://yamamu-youtube.jp/ai-games/play/shiritori-ai.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <!-- YAMAMU PLAYGROUND navigation pages -->
 <url><loc>https://yamamu-youtube.jp/about/</loc><lastmod>2026-07-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
