@@ -2093,6 +2093,42 @@ dialog.journalBox{width:min(480px,95vw);padding:14px;background:linear-gradient(
 @media(max-width:359px){body[data-screen=title] #top{gap:3px;right:4px}body[data-screen=title] #top .cloudBadge{padding:0 5px}}
 
 .jr nav button{padding:2px;font-size:clamp(11px,3.4vw,14px)}
+.regHalo{position:absolute;inset:-12%;border-radius:50%;pointer-events:none;background:conic-gradient(transparent 8%,var(--tone) 19%,white 20%,transparent 21% 58%,var(--tone) 69%,white 70%,transparent 71%);mask:radial-gradient(closest-side,transparent 91%,black 93%);animation:regOrbit 12s linear infinite}
+.regHalo[data-ready=true]{inset:-15%;box-shadow:inset 0 0 4px var(--tone);animation-duration:4s}
+@keyframes regOrbit{to{transform:rotate(1turn)}}
+.regalia{position:fixed;inset:0;pointer-events:none;z-index:9900;display:grid;place-items:center;overflow:hidden;background:linear-gradient(transparent,#05112680 30%,#000a 50%,#05112680 70%,transparent);animation:regVeil var(--life) both}
+.regalia.coronation{background:radial-gradient(ellipse,#101c3688,#02091ce0)}
+.regalia canvas{position:absolute;inset:0;width:100%;height:100%}
+.regBanner{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,38px);width:100%;position:relative;isolation:isolate;animation:regSweep var(--life) both;color:#fff2ce;font-family:var(--min);text-shadow:0 2px 4px #000}
+.regBanner:before{content:"";position:absolute;inset:9% 0;z-index:-1;background:linear-gradient(90deg,transparent,#061021ed 22%,#071326fa 72%,transparent);border-block:3px double;border-image:linear-gradient(90deg,transparent,var(--hue),#fff3bd,var(--hue),transparent) 1}
+.regFace{height:min(34vw,40dvh,250px);aspect-ratio:1;border-radius:50%;border:5px double #ffde99;background:#06101d;box-shadow:0 0 0 3px #4d2b18,0 0 24px var(--hue);overflow:hidden}
+.regFace img{display:block;width:100%;height:100%;object-fit:cover;animation:regZoom var(--life) both}
+.regWords{max-width:51vw;display:grid;gap:4px}
+.regWords strong{font:700 min(6.1vw,9dvh,52px) var(--min);color:#fff2cf;white-space:nowrap}
+.regWords small{font-size:clamp(10px,2.65vw,17px);color:var(--hue);font-weight:bold}
+.regWords p{font-size:clamp(10px,min(2.9vw,3.6dvh),18px);max-width:21em;margin:0;line-height:1.4}
+.coronation .regWords strong{letter-spacing:.28em;font-size:min(8vw,10dvh,62px)}
+.swift .regWords p,.swift canvas{display:none}
+.swift .regFace{height:min(20vw,25dvh)}
+.swift .regBanner{animation:none}
+@keyframes regSweep{0%,10%{opacity:0;transform:translateX(-18%)}25%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateX(12%)}}
+@keyframes regZoom{from{transform:scale(1.36)}to{transform:scale(1)}}
+@keyframes regVeil{0%,100%{opacity:0}17%,80%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.regalia,.regHalo{display:none}}
+.arena .avatar:has(.regHalo) img.leaderArt{animation:regLight 5.6s ease-in-out infinite}
+@keyframes regLight{0%,100%{filter:brightness(.97)}50%{filter:brightness(1.13) saturate(1.11)}}
+.coronation .regBanner:before{inset:2% 0}
+.coronation .regWords p{font-weight:600;color:#fff4d8}
+@media(max-width:500px){.coronation .regWords p{font-size:12px}.coronation .regWords{max-width:54vw}}
+@media(prefers-reduced-motion:reduce){.arena .avatar:has(.regHalo) img.leaderArt{animation:none}}
+
+.regFace:has(.ritoLive){position:relative}
+.ritoLive{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none}
+.regFace .ritoLive{animation:regZoom var(--life) both}
+.critical .ritoLive{filter:grayscale(.34) contrast(1.15)}
+.arena .avatar:has(.ritoLive) strong{z-index:2}
+@media(prefers-reduced-motion:reduce){.ritoLive{display:none}}
+
 </style></head>
 <body><div id="sky"></div><div id="stars"></div><div id="app"><header id="top"></header><main id="main"></main></div><dialog id="modal"></dialog><div role="status" id="toast"></div><div id="fx" aria-hidden="true"></div>
 <script>'use strict';(()=>{const BANK={"v":{"0":["窯の火なら、ここにあるよ！","Laura","audio/v-0.mp3"],"1":["隊長、赤旗を上げてください！","Voice Design V4・A","audio/v-1.mp3"],"2":["今日は火鼠より先に着く！","Voice Design V4・B","audio/v-2.mp3"],"3":["二本目は、一拍遅れて来るぞ。","Voice Design V4・C","audio/v-3.mp3"],"4":["消灯命令か。ひとつだけ、見逃せ。","Voice Design V4・B","audio/v-4.mp3"],"5":["灰の中に、また切符じゃ。","Voice Design V4・B","audio/v-5.mp3"],"9":["煙の先に、仲間がいる。","Harry","audio/v-9.mp3"],"10":["蹄の跡をたどって！","Will","audio/v-10.mp3"],"11":["パンの耳は、あの子のぶんよ。","Voice Design V4・A","audio/v-11.mp3"],"18":["港の火を絶やすな。王命だ！","Voice Design V4・A","audio/v-18.mp3"],"19":["雲の切れ目、いまよ！","Laura","audio/v-19.mp3"],"20":["殻の向こうで、歌がする。","Jessica","audio/v-20.mp3"],"21":["泉に映った顔、覚えているぞ。","Voice Design V4・A","audio/v-21.mp3"],"22":["返却期限、過ぎてますよ！","Voice Design V4・A","audio/v-22.mp3"],"23":["霧の中でも、鈴は聞こえる。","Voice Design V4・B","audio/v-23.mp3"],"24":["雲を裂く！　今だ、撃て！","Harry","audio/v-24.mp3"],"25":["宛名より、窓の匂いを覚えろ。","Voice Design V4・A","audio/v-25.mp3"],"27":["こぼれた星を、拾っておいて。","Lily","audio/v-27.mp3"],"28":["凍らせるのは、落ちる一瞬だけ。","Voice Design V4・A","audio/v-28.mp3"],"30":["あの窓、まだ待ってる人がいる。","Voice Design V4・A","audio/v-30.mp3"],"32":["飛び方は、小鳥に習ったんだ！","Voice Design V4・B","audio/v-32.mp3"],"38":["桜の根に、まだ熱がある。","Voice Design V4・A","audio/v-38.mp3"],"39":["この手紙、百年待たせたね。","Voice Design V4・A","audio/v-39.mp3"],"40":["飯は一人分、多く頼む。","Voice Design V4・B","audio/v-40.mp3"],"41":["橋を閉じろ！　列車が来るぞ！","Voice Design V4・C","audio/v-41.mp3"],"42":["点呼だ。消えた者の名も呼べ。","Voice Design V4・A","audio/v-42.mp3"],"43":["この筆跡、私のものだわ。","Voice Design V4・B","audio/v-43.mp3"],"49":["名を覚えるのが、せめてもの弔いだ。","Voice Design V4・A","audio/v-49.mp3"],"51":["対岸の灯、今夜もゼロ。","Daniel","audio/v-51.mp3"],"52":["その羽は、見なかったことにする。","Voice Design V4・C","audio/v-52.mp3"],"57":["あの尻尾が揺れたら、門を開けて。","Voice Design V4・B","audio/v-57.mp3"],"58":["鍵を持つ者も、囚人だ。","Voice Design V4・A","audio/v-58.mp3"],"59":["待って！　まだ声が聞こえる！","Sarah","audio/v-59.mp3"],"60":["星の穴、ぼくが縫うよ。","Voice Design V4・B","audio/v-60.mp3"],"61":["空白を、ゼロと書かないで。","Voice Design V4・B","audio/v-61.mp3"],"62":["朝が来るまで、私の陰に。","Lily","audio/v-62.mp3"],"67":["休符まで、私の合図を。","Voice Design V4・C","audio/v-67.mp3"],"68":["湖のほうが、星が多い！","Voice Design V4・B","audio/v-68.mp3"],"69":["ボタンの代わりに、この石は？","River","audio/v-69.mp3"],"73":["お茶をどうぞ。朝はもうすぐ。","Voice Design V4・B","audio/v-73.mp3"],"74":["日の出は見える。朝食が見えない。","Voice Design V4・B","audio/v-74.mp3"],"78":["消えた星から、手紙が届いた。","Matilda","audio/v-78.mp3"],"79":["今夜は、仮面を外そう。","Voice Design V4・B","audio/v-79.mp3"],"80":["傷の匂いだ。こっちだ！","Harry","audio/v-80.mp3"],"81":["公の命令でも、従えぬ。","Voice Design V4・C","audio/v-81.mp3"],"82":["三つ目の鐘で、お支払いを。","Voice Design V4・A","audio/v-82.mp3"],"83":["悪夢は俺に食わせろ。","Callum","audio/v-83.mp3"],"87":["雪がやむまで、翼の下に。","Voice Design V4・B","audio/v-87.mp3"],"88":["七つの傷。誰をかばったの？","Voice Design V4・A","audio/v-88.mp3"],"89":["船を押せ！　傷はあとだ！","Voice Design V4・B","audio/v-89.mp3"],"90":["この幕の内へ、負傷者を！","Brian","audio/v-90.mp3"],"96":["思い出ひとつ、買いましょうか。","Voice Design V4・A","audio/v-96.mp3"],"98":["妹には告げるな。船を出せ。","Voice Design V4・B","audio/v-98.mp3"],"99":["港へ帰ろう。僕の足で。","Voice Design V4・A","audio/v-99.mp3"],"100":["一秒あれば、間に合う！","Voice Design V4・A","audio/v-100.mp3"],"101":["石炭ひとつ、三秒短縮！","Voice Design V4・A","audio/v-101.mp3"],"102":["手紙より、先に着いてみせる！","Liam","audio/v-102.mp3"],"105":["狙うのは、砂時計だけ。","Voice Design V4・A","audio/v-105.mp3"],"106":["門を閉じろ。夜が来る。","Voice Design V4・B","audio/v-106.mp3"],"107":["あの子の明日、凍らせてでも守る。","Voice Design V4・A","audio/v-107.mp3"],"110":["名前の灰だけ、軽すぎる。","Voice Design V4・B","audio/v-110.mp3"],"111":["その暦は、まだ食えぬ。","Brian","audio/v-111.mp3"],"112":["この予約は、私の名で取り消す。","Voice Design V4・B","audio/v-112.mp3"],"115":["三つ目の音は、あなたの声で。","Voice Design V4・C","audio/v-115.mp3"],"116":["歌を、対岸まで通せ！","Adam","audio/v-116.mp3"],"117":["三つの星を、起こす時ね。","Voice Design V4・A","audio/v-117.mp3"],"118":["上着の裏で、芽が出たよ！","Jessica","audio/v-118.mp3"],"120":["残り十九ページ。道が見えた！","Voice Design V4・B","audio/v-120.mp3"],"121":["まだ、本を閉じるな！","Voice Design V4・A","audio/v-121.mp3"],"122":["明日の欄は、空けておけ。","Voice Design V4・B","audio/v-122.mp3"],"125":["書庫で火を使うな！","Voice Design V4・C","audio/v-125.mp3"],"126":["綴じ穴が、一つずれとる。","Voice Design V4・A","audio/v-126.mp3"],"127":["この一行は、焼かせんぞ。","Voice Design V4・C","audio/v-127.mp3"],"130":["灰で、海に道を描け！","Voice Design V4・B","audio/v-130.mp3"],"131":["あの背中が見えるまで、眠れない。","Voice Design V4・B","audio/v-131.mp3"],"132":["疲れは、波に変えて返そう。","Voice Design V4・B","audio/v-132.mp3"],"135":["明日の俺に、借りとくよ。","Voice Design V4・A","audio/v-135.mp3"],"136":["あいつの借りなら、俺が受ける。","Adam","audio/v-136.mp3"],"137":["お時間をお求めですか？","Voice Design V4・A","audio/v-137.mp3"],"138":["代金は、三つ先の鐘で！","Voice Design V4・B","audio/v-138.mp3"],"140":["待って、列車が揺れた時に入れ替わったかも！","Voice Design V4・B","audio/v-140.mp3"],"141":["裏門の鍵を、二つに分けて。","Voice Design V4・B","audio/v-141.mp3"],"142":["わたくしの街に、明日を返しなさい。","Voice Design V4・B","audio/v-142.mp3"],"145":["鞄だけでも、間に合え！","Voice Design V4・A","audio/v-145.mp3"],"146":["赤を二本、止まれ！","Voice Design V4・A","audio/v-146.mp3"],"147":["小さな真鍮の羽音","Sound Effects","audio/v-147.mp3"],"148":["火加減なら任せときな！","Voice Design V4・A","audio/v-148.mp3"],"149":["橋がなければ、飛ぶまでだ！","Voice Design V4・A","audio/v-149.mp3"],"150":["さあ、三つの鐘をご一緒に！","Voice Design V4・A","audio/v-150.mp3"],"151":["鼠が鳴らす鈴","Sound Effects","audio/v-151.mp3"],"152":["石炭は、ひとさじでいい。","Voice Design V4・A","audio/v-152.mp3"],"153":["帰りの切符もお忘れなく。","Voice Design V4・A","audio/v-153.mp3"],"154":["始発の汽笛","Sound Effects","audio/v-154.mp3"],"155":["車輪豹の咆哮","Sound Effects","audio/v-155.mp3"],"156":["天を渡る竜の声","Sound Effects","audio/v-156.mp3"],"163":["氷の上は、ゆっくりね。","Voice Design V4・A","audio/v-163.mp3"],"164":["雪夜の羽音","Sound Effects","audio/v-164.mp3"],"165":["その先は氷が薄いぞ。","Voice Design V4・A","audio/v-165.mp3"],"166":["凍った矢が、見えるか？","Voice Design V4・A","audio/v-166.mp3"],"167":["この刃は、まだ下ろさない。","Voice Design V4・A","audio/v-167.mp3"],"168":["この鍵は、預かっておく。","Voice Design V4・A","audio/v-168.mp3"],"169":["大蛇の目覚め","Sound Effects","audio/v-169.mp3"],"170":["雪原の遠吠え","Sound Effects","audio/v-170.mp3"],"171":["判決を保留します。","Voice Design V4・A","audio/v-171.mp3"],"172":["氷の上で会いましょう！","Voice Design V4・A","audio/v-172.mp3"],"173":["その本、もう読んだかね？","Voice Design V4・A","audio/v-173.mp3"],"174":["吹雪の咆哮","Sound Effects","audio/v-174.mp3"],"181":["続き、ここからだよ！","Voice Design V4・A","audio/v-181.mp3"],"182":["紙を噛む山羊","Sound Effects","audio/v-182.mp3"],"183":["背表紙まで、丈夫にね。","Voice Design V4・A","audio/v-183.mp3"],"184":["地図のほうを直そうか。","Voice Design V4・A","audio/v-184.mp3"],"185":["迷子の星を見つけたわ。","Voice Design V4・A","audio/v-185.mp3"],"186":["狐の鳴き声","Sound Effects","audio/v-186.mp3"],"187":["続きを読みに来たぞ！","Voice Design V4・A","audio/v-187.mp3"],"188":["閉館まで、ごゆっくり。","Voice Design V4・A","audio/v-188.mp3"],"189":["花畑の鹿","Sound Effects","audio/v-189.mp3"],"190":["返却の鐘","Sound Effects","audio/v-190.mp3"],"191":["最後の行は、私の花に。","Voice Design V4・A","audio/v-191.mp3"],"192":["歩き出す本棚","Sound Effects","audio/v-192.mp3"],"199":["船なら俺に任せな！","Voice Design V4・A","audio/v-199.mp3"],"200":["封蝋を齧る音","Sound Effects","audio/v-200.mp3"],"201":["舵は私が取る！","Voice Design V4・A","audio/v-201.mp3"],"202":["この借りは、なしにしよう。","Voice Design V4・A","audio/v-202.mp3"],"203":["今夜はもう、おやすみ。","Voice Design V4・A","audio/v-203.mp3"],"204":["鴎の呼び声","Sound Effects","audio/v-204.mp3"],"205":["債鬼の唸り","Sound Effects","audio/v-205.mp3"],"206":["夢を曳く尾びれ","Sound Effects","audio/v-206.mp3"],"207":["三日後に、また会おう。","Voice Design V4・A","audio/v-207.mp3"],"208":["波間の叫び","Sound Effects","audio/v-208.mp3"],"209":["帳簿はこれで、終わりだ。","Voice Design V4・A","audio/v-209.mp3"],"210":["子鯨の歌","Sound Effects","audio/v-210.mp3"],"217":["今度は、歩けるから。","Voice Design V4・A","audio/v-217.mp3"],"218":["おや、誰の名札だろう。","Voice Design V4・A","audio/v-218.mp3"],"219":["狐火の声","Sound Effects","audio/v-219.mp3"],"220":["落としはしないよ。","Voice Design V4・A","audio/v-220.mp3"],"221":["もう一曲、弾きましょう。","Voice Design V4・A","audio/v-221.mp3"],"222":["口笛までそっくりだろ？","Voice Design V4・A","audio/v-222.mp3"],"223":["この花を、あなたに。","Voice Design V4・A","audio/v-223.mp3"],"224":["火の粉を渡る鴉","Sound Effects","audio/v-224.mp3"],"225":["斧を振るうぞ、下がれ！","Voice Design V4・A","audio/v-225.mp3"],"226":["門を守る唸り","Sound Effects","audio/v-226.mp3"],"227":["火遊びなら負けないよ！","Voice Design V4・A","audio/v-227.mp3"],"228":["この名を、忘れないで。","Voice Design V4・A","audio/v-228.mp3"],"229":["白い翅の震え","Sound Effects","audio/v-229.mp3"],"230":["ゆっくり帰ろう。","Voice Design V4・A","audio/v-230.mp3"],"231":["灰に、祈りを捧げよう。","Voice Design V4・A","audio/v-231.mp3"],"232":["生まれ変わる炎","Sound Effects","audio/v-232.mp3"],"233":["その鐘を止めろ！","Voice Design V4・A","audio/v-233.mp3"],"234":["灰の獅子の咆哮","Sound Effects","audio/v-234.mp3"],"241":["水面の遠吠え","Sound Effects","audio/v-241.mp3"],"242":["今のうちに、こちらへ。","Voice Design V4・A","audio/v-242.mp3"],"243":["足音、消せる？","Voice Design V4・A","audio/v-243.mp3"],"244":["この香り、覚えてる？","Voice Design V4・A","audio/v-244.mp3"],"245":["月が隠れたら、行く。","Voice Design V4・A","audio/v-245.mp3"],"246":["飛び交う毒針","Sound Effects","audio/v-246.mp3"],"247":["傘はいらんかね！","Voice Design V4・A","audio/v-247.mp3"],"248":["鍵なら、もう返したよ。","Voice Design V4・A","audio/v-248.mp3"],"249":["あの音が、聞こえる？","Voice Design V4・A","audio/v-249.mp3"],"250":["波間の猫の声","Sound Effects","audio/v-250.mp3"],"251":["水門を閉じろ！","Voice Design V4・A","audio/v-251.mp3"],"252":["全員、潜るよ！","Voice Design V4・A","audio/v-252.mp3"],"253":["みなもを揺らしましょう。","Voice Design V4・A","audio/v-253.mp3"],"254":["池には、白い花を。","Voice Design V4・A","audio/v-254.mp3"],"255":["鏡を裂く海蛇","Sound Effects","audio/v-255.mp3"],"256":["どうか、隣で朝が来るのを見ていてください。","Voice Design V4・B","audio/v-256.mp3"],"257":["お手紙を預かりました。","Voice Design V4・A","audio/v-257.mp3"],"265":["先生、次はあなたです。","Voice Design V4・A","audio/v-265.mp3"],"266":["まだ、立てるとも。","Voice Design V4・A","audio/v-266.mp3"],"267":["あなたに、祝福を。","Voice Design V4・A","audio/v-267.mp3"],"268":["朝を告げる雀","Sound Effects","audio/v-268.mp3"],"269":["苦いほうが効くよ。","Voice Design V4・A","audio/v-269.mp3"],"270":["熱いうちに食べなさい！","Voice Design V4・A","audio/v-270.mp3"],"271":["あのあかりまで、あと少し。","Voice Design V4・A","audio/v-271.mp3"],"272":["ここは二人で守る！","Voice Design V4・A","audio/v-272.mp3"],"273":["寝息と小さなあくび","Sound Effects","audio/v-273.mp3"],"274":["この矢で守る！","Voice Design V4・A","audio/v-274.mp3"],"275":["水を持ってきたよ！","Voice Design V4・A","audio/v-275.mp3"],"276":["病室を訪れる鹿","Sound Effects","audio/v-276.mp3"],"277":["夜明けの合唱","Sound Effects","audio/v-277.mp3"],"278":["今は、翼を休めて。","Voice Design V4・A","audio/v-278.mp3"],"279":["白竜の目覚め","Sound Effects","audio/v-279.mp3"],"280":["はい、よく頑張ったね。","Voice Design V4・A","audio/v-280.mp3"],"281":["いつでも開いてるよ！","Voice Design V4・A","audio/v-281.mp3"],"282":["背中は任せてくれ。","Voice Design V4・A","audio/v-282.mp3"],"289":["焼きたてだよ！","Voice Design V4・A","audio/v-289.mp3"],"290":["お部屋、空いてますよ！","Voice Design V4・A","audio/v-290.mp3"],"291":["お代は、拍手で！","Voice Design V4・A","audio/v-291.mp3"],"292":["石の軋み","Sound Effects","audio/v-292.mp3"],"293":["琥珀色の羽音","Sound Effects","audio/v-293.mp3"],"294":["熊の寝息","Sound Effects","audio/v-294.mp3"],"295":["岸までひと漕ぎさ！","Voice Design V4・A","audio/v-295.mp3"],"296":["旅犬の返事","Sound Effects","audio/v-296.mp3"],"s0":["剣士さんのポケット、パンの匂いだ。","Laura","audio/v-s0.mp3"],"s18":["なんだ、この冠が気に入ったのか。","Voice Design V4・A","audio/v-s18.mp3"],"s19":["見える？　あれが、本物の朝よ。","Laura","audio/v-s19.mp3"],"s20":["お母さんの歌が、ふたつ聞こえる。","Jessica","audio/v-s20.mp3"],"s38":["百年ぶりに、あの駅に列車が帰ってきたのだ。","Voice Design V4・A","audio/v-s38.mp3"],"s39":["赤い封筒、覚えてる？ 開けてごらん。","Voice Design V4・A","audio/v-s39.mp3"],"s58":["飛んでゆけ。わしの判決が届かぬところまで。","Voice Design V4・A","audio/v-s58.mp3"],"s59":["異議、一件。確かに記録しました。","Sarah","audio/v-s59.mp3"],"s60":["ボタンなら、まだひとつ余ってるよ。","Voice Design V4・B","audio/v-s60.mp3"],"s73":["どんなに偉い人でも、このお茶だけは私と半分こです。","Voice Design V4・B","audio/v-s73.mp3"],"s78":["百年前の光が、まだ旅をしてたのね。","Matilda","audio/v-s78.mp3"],"s79":["百年も隠してた顔なのにね。","Voice Design V4・B","audio/v-s79.mp3"],"s87":["春になったら、どこへでも飛んでけ。","Voice Design V4・B","audio/v-s87.mp3"],"s98":["敵を招くのが、それほどおかしいかな？","Voice Design V4・B","audio/v-s98.mp3"],"s99":["そうだよ、ただいま。やっと帰れたよ。","Voice Design V4・A","audio/v-s99.mp3"],"s100":["遅刻の理由？ この子、震えてたから。","Voice Design V4・A","audio/v-s100.mp3"],"s107":["あの日も、こんなふうに雪が降ってた。","Voice Design V4・A","audio/v-s107.mp3"],"s112":["ユノ。そうだ、それが私の名前だった。","Voice Design V4・B","audio/v-s112.mp3"],"s117":["あら、三つ目の星はどこへ？","Voice Design V4・A","audio/v-s117.mp3"],"s122":["答えは急がなくていい。春はまだ長いぞ。","Voice Design V4・B","audio/v-s122.mp3"],"s127":["おいおい、下巻から読んだら泣けんじゃないか！","Voice Design V4・C","audio/v-s127.mp3"],"s132":["おかえり。海の言葉でそう言っているのだよ。","Voice Design V4・B","audio/v-s132.mp3"],"s137":["たった一分だけ、買い戻したいんです。","Voice Design V4・A","audio/v-s137.mp3"],"s142":["どうか、隣で朝が来るのを見ていてください。","Voice Design V4・B","audio/v-s142.mp3"],"p0_0":["ねえ、覚えてる？","Voice Design V4・A","audio/v-p0_0.mp3"],"p0_1":["三年前のあの日も、君を置いていくつもりなんてなかった。","Voice Design V4・A","audio/v-p0_1.mp3"],"p1_0":["遅刻の理由？ この子、震えてたから。","Voice Design V4・A","audio/v-p1_0.mp3"],"p1_1":["今日は切符を届けに来たよ！","Laura","audio/v-p1_1.mp3"],"p2_0":["パンの耳、残ってる？","Laura","audio/v-p2_0.mp3"],"p2_1":["ほら、冷ましておいたよ。","Voice Design V4・A","audio/v-p2_1.mp3"],"p3_0":["朝になれば、俺もただの男に戻る。","Voice Design V4・A","audio/v-p3_0.mp3"],"p3_1":["港へ帰ろう。僕の足で。","Voice Design V4・A","audio/v-p3_1.mp3"],"p4_0":["妹には告げるな。","Voice Design V4・B","audio/v-p4_0.mp3"],"p4_1":["お兄様、どうしていつも、あなたが傷つくことを先に決めてしまうのですか？","Voice Design V4・B","audio/v-p4_1.mp3"],"p5_0":["針を止められるのは、一度だけよ。","Voice Design V4・A","audio/v-p5_0.mp3"],"p5_1":["わたくしにも、選ばせてください。","Voice Design V4・B","audio/v-p5_1.mp3"],"p6_0":["お願いですから、ちょっとだけ頭を上げてください。","Voice Design V4・A","audio/v-p6_0.mp3"],"p6_1":["もう返す時間かね。仕方がない。","Voice Design V4・C","audio/v-p6_1.mp3"],"p7_0":["お前は何を残したい？","Voice Design V4・B","audio/v-p7_0.mp3"],"p7_1":["そこの本は持っていかないでくれ。枕にちょうどいいんだ。","Voice Design V4・C","audio/v-p7_1.mp3"],"p8_0":["たった一分だけ、買い戻したいんです。","Voice Design V4・A","audio/v-p8_0.mp3"],"p8_1":["紙とインクを頼む。","Voice Design V4・B","audio/v-p8_1.mp3"],"p9_0":["ユノ。お前の名だ。","Voice Design V4・A","audio/v-p9_0.mp3"],"p9_1":["もう一度、その名をお聞かせくれないか。","Voice Design V4・B","audio/v-p9_1.mp3"],"p10_0":["今日だけは手が震えて、穴に入らん。","Voice Design V4・A","audio/v-p10_0.mp3"],"p10_1":["待ってくれ！","Voice Design V4・B","audio/v-p10_1.mp3"],"p11_0":["ほら、ぴったり！ あれ、どうして泣いてるの？","Voice Design V4・B","audio/v-p11_0.mp3"],"p11_1":["しっ、もう少し小さな声で。","Voice Design V4・B","audio/v-p11_1.mp3"],"p12_0":["星の穴、ぼくが縫うよ。","Voice Design V4・B","audio/v-p12_0.mp3"],"p12_1":["ならば今夜は、私の背中に乗るといい。","Voice Design V4・B","audio/v-p12_1.mp3"],"p13_0":["ボタンなら、まだひとつ余ってるよ。","Voice Design V4・B","audio/v-p13_0.mp3"],"p13_1":["ボタンのふりをしても、私の目はごまかせないわよ。","Voice Design V4・A","audio/v-p13_1.mp3"],"p14_0":["昨日、あなたが王様だって聞きました。","Voice Design V4・B","audio/v-p14_0.mp3"],"p14_1":["王の印も、帰国の証も、もう手元にはない。","Voice Design V4・A","audio/v-p14_1.mp3"],"p15_0":["白い糸が、あと少ししか残ってないんだ。","Voice Design V4・B","audio/v-p15_0.mp3"],"p15_1":["痛みを分ける方法なら知ってるわ。","Voice Design V4・A","audio/v-p15_1.mp3"],"p16_0":["七つの傷。誰をかばったの？","Voice Design V4・A","audio/v-p16_0.mp3"],"p16_1":["妹には告げるな。","Voice Design V4・B","audio/v-p16_1.mp3"],"p17_0":["すまない、途中で宛名が消えちゃってさ。","Voice Design V4・A","audio/v-p17_0.mp3"],"p17_1":["宛名より、窓の匂いを覚えろ。","Voice Design V4・A","audio/v-p17_1.mp3"],"p18_0":["なあ、もう明かりを消していいか？","Voice Design V4・B","audio/v-p18_0.mp3"],"p18_1":["眠れないのか、小さな星よ。","Voice Design V4・B","audio/v-p18_1.mp3"],"p19_0":["明日の俺に、借りとくよ。","Voice Design V4・A","audio/v-p19_0.mp3"],"p19_1":["お代は明日のあなたからいただきましょう。","Voice Design V4・A","audio/v-p19_1.mp3"],"p20_0":["右の瓶は薬。左の瓶は……","Voice Design V4・B","audio/v-p20_0.mp3"],"p20_1":["右の車両に瓶を、左の車両に手紙を。","Voice Design V4・B","audio/v-p20_1.mp3"],"p21_0":["あ、いた！","Voice Design V4・B","audio/v-p21_0.mp3"],"p21_1":["いいとも。今夜だけはそこがお前の城だ。","Voice Design V4・A","audio/v-p21_1.mp3"],"p22_0":["ひとつ、ふたつ。","Voice Design V4・C","audio/v-p22_0.mp3"],"p22_1":["三つ目の音は、あなたの声で。","Voice Design V4・C","audio/v-p22_1.mp3"],"p23_0":["今度こそ、ふたりで一緒に帰ろう。","Voice Design V4・A","audio/v-p23_0.mp3"],"p23_1":["行って、リト。今度は私が背中を押す。","Voice Design V4・A","audio/v-p23_1.mp3"],"p24_0":["今夜は、わたくしが船の舵を取ります。","Voice Design V4・B","audio/v-p24_0.mp3"],"p24_1":["船を出せ。","Voice Design V4・B","audio/v-p24_1.mp3"],"p25_0":["出てきていいぞ。","Voice Design V4・A","audio/v-p25_0.mp3"],"p25_1":["誰も僕を覚えていなかったら、どうしようかな。","Voice Design V4・A","audio/v-p25_1.mp3"]},"pairs":[[107,100,"any","p0_0","p0_1"],[100,0,"any","p1_0","p1_1"],[0,11,"any","p2_0","p2_1"],[18,99,"any","p3_0","p3_1"],[98,142,"any","p4_0","p4_1"],[107,142,"any","p5_0","p5_1"],[22,127,"any","p6_0","p6_1"],[122,127,"any","p7_0","p7_1"],[137,112,"any","p8_0","p8_1"],[49,112,"any","p9_0","p9_1"],[58,112,"any","p10_0","p10_1"],[60,79,"any","p11_0","p11_1"],[60,132,"any","p12_0","p12_1"],[60,117,"any","p13_0","p13_1"],[73,99,"any","p14_0","p14_1"],[87,88,"any","p15_0","p15_1"],[88,98,"any","p16_0","p16_1"],[39,25,"any","p17_0","p17_1"],[131,132,"any","p18_0","p18_1"],[135,137,"any","p19_0","p19_1"],[140,141,"any","p20_0","p20_1"],[32,18,"any","p21_0","p21_1"],[67,115,"any","p22_0","p22_1"],[100,107,"ally","p23_0","p23_1"],[142,98,"ally","p24_0","p24_1"],[18,99,"enemy","p25_0","p25_1"]],"fx":{"tap":"audio/fx-tap.mp3","choice":"audio/fx-choice.mp3","unseal":"audio/fx-unseal.mp3","reserve":"audio/fx-reserve.mp3","summon":"audio/fx-summon.mp3","hit":"audio/fx-hit.mp3","foil":"audio/fx-foil.mp3","turn":"audio/fx-turn.mp3","lose":"audio/fx-lose.mp3","win":"audio/fx-win.mp3","home":"audio/fx-home.mp3","battle":"audio/fx-battle.mp3","abyss":"audio/fx-abyss.mp3","armor":"audio/fx-armor.mp3","arrow":"audio/fx-arrow.mp3","block":"audio/fx-block.mp3","break":"audio/fx-break.mp3","chime":"audio/fx-chime.mp3","clock":"audio/fx-clock.mp3","dragon":"audio/fx-dragon.mp3","draw":"audio/fx-draw.mp3","fall":"audio/fx-fall.mp3","fire":"audio/fx-fire.mp3","frost":"audio/fx-frost.mp3","guard":"audio/fx-guard.mp3","heal":"audio/fx-heal.mp3","ice":"audio/fx-ice.mp3","inferno":"audio/fx-inferno.mp3","law":"audio/fx-law.mp3","paper":"audio/fx-paper.mp3","pulse":"audio/fx-pulse.mp3","royal":"audio/fx-royal.mp3","rush":"audio/fx-rush.mp3","smash":"audio/fx-smash.mp3","spell":"audio/fx-spell.mp3","star":"audio/fx-star.mp3","steel":"audio/fx-steel.mp3","surf":"audio/fx-surf.mp3","swirl":"audio/fx-swirl.mp3","trap":"audio/fx-trap.mp3","watch":"audio/fx-watch.mp3","wave":"audio/fx-wave.mp3","class0":"audio/fx-class0.mp3","class1":"audio/fx-class1.mp3","class2":"audio/fx-class2.mp3","class3":"audio/fx-class3.mp3","class4":"audio/fx-class4.mp3","class5":"audio/fx-class5.mp3","class6":"audio/fx-class6.mp3","reveal":"audio/fx-reveal.mp3","bloom":"audio/fx-bloom.mp3","last":"audio/fx-last.mp3","ward":"audio/fx-ward.mp3","forecast":"audio/fx-forecast.mp3","bless":"audio/fx-bless.mp3","veil":"audio/fx-veil.mp3","cast-arrow":"audio/fx-cast-arrow.mp3","cast-ashes":"audio/fx-cast-ashes.mp3","cast-bell":"audio/fx-cast-bell.mp3","cast-blood":"audio/fx-cast-blood.mp3","cast-bolt":"audio/fx-cast-bolt.mp3","cast-bubble":"audio/fx-cast-bubble.mp3","cast-chain":"audio/fx-cast-chain.mp3","cast-dagger":"audio/fx-cast-dagger.mp3","cast-drain":"audio/fx-cast-drain.mp3","cast-drum":"audio/fx-cast-drum.mp3","cast-ember":"audio/fx-cast-ember.mp3","cast-eruption":"audio/fx-cast-eruption.mp3","cast-frost":"audio/fx-cast-frost.mp3","cast-gears":"audio/fx-cast-gears.mp3","cast-hammer":"audio/fx-cast-hammer.mp3","cast-meteor":"audio/fx-cast-meteor.mp3","cast-mirror":"audio/fx-cast-mirror.mp3","cast-pages":"audio/fx-cast-pages.mp3","cast-petals":"audio/fx-cast-petals.mp3","cast-pierce":"audio/fx-cast-pierce.mp3","cast-prayer":"audio/fx-cast-prayer.mp3","cast-quill":"audio/fx-cast-quill.mp3","cast-rail":"audio/fx-cast-rail.mp3","cast-rocket":"audio/fx-cast-rocket.mp3","cast-salve":"audio/fx-cast-salve.mp3","cast-shatter":"audio/fx-cast-shatter.mp3","cast-spear":"audio/fx-cast-spear.mp3","cast-starfall":"audio/fx-cast-starfall.mp3","cast-stone":"audio/fx-cast-stone.mp3","cast-tide":"audio/fx-cast-tide.mp3","cast-venom":"audio/fx-cast-venom.mp3","cast-wall":"audio/fx-cast-wall.mp3","cast-whistle":"audio/fx-cast-whistle.mp3","cast-wind":"audio/fx-cast-wind.mp3","cast-wings":"audio/fx-cast-wings.mp3","cast-anvil":"audio/fx-cast-anvil.mp3","cast-arch":"audio/fx-cast-arch.mp3","cast-bark":"audio/fx-cast-bark.mp3","cast-blade":"audio/fx-cast-blade.mp3","cast-brass":"audio/fx-cast-brass.mp3","cast-charge":"audio/fx-cast-charge.mp3","cast-chord":"audio/fx-cast-chord.mp3","cast-claw":"audio/fx-cast-claw.mp3","cast-cloth":"audio/fx-cast-cloth.mp3","cast-coin":"audio/fx-cast-coin.mp3","cast-crow":"audio/fx-cast-crow.mp3","cast-crystal":"audio/fx-cast-crystal.mp3","cast-feast":"audio/fx-cast-feast.mp3","cast-flag":"audio/fx-cast-flag.mp3","cast-flame":"audio/fx-cast-flame.mp3","cast-gear":"audio/fx-cast-gear.mp3","cast-hatch":"audio/fx-cast-hatch.mp3","cast-hoof":"audio/fx-cast-hoof.mp3","cast-hour":"audio/fx-cast-hour.mp3","cast-icewind":"audio/fx-cast-icewind.mp3","cast-ink":"audio/fx-cast-ink.mp3","cast-key":"audio/fx-cast-key.mp3","cast-leaves":"audio/fx-cast-leaves.mp3","cast-pounce":"audio/fx-cast-pounce.mp3","cast-prism":"audio/fx-cast-prism.mp3","cast-quake":"audio/fx-cast-quake.mp3","cast-roar":"audio/fx-cast-roar.mp3","cast-shell":"audio/fx-cast-shell.mp3","cast-smoke":"audio/fx-cast-smoke.mp3","cast-solar":"audio/fx-cast-solar.mp3","cast-spark":"audio/fx-cast-spark.mp3","cast-splash":"audio/fx-cast-splash.mp3","cast-swarm":"audio/fx-cast-swarm.mp3","cast-violin":"audio/fx-cast-violin.mp3","cast-whale":"audio/fx-cast-whale.mp3","cast-wolf":"audio/fx-cast-wolf.mp3"}},VOICES=BANK.v;
@@ -5521,7 +5557,7 @@ function mixScene(){
  gain(sceneBus,level,level<1?.026:.131)
  gain(accent,presence(),spoken?.025:.112)
 }
-function clearSpoken(){spoken=null;mixScene()}
+function clearSpoken(){ritoRuntime.instance?.speech(null);spoken=null;mixScene()}
 function reportSound(){
  return {ctx,se:accent||sceneBus||se,talk,speaking:!!spoken,paused:!!spoken?.paused,position:spoken?.position()??0,stage:sceneBus?.gain.value,volume:se?.gain.value}
 }
@@ -5541,6 +5577,7 @@ function performSpeech(key,buffer,start,preview,advance){
   }
  }
  spoken=clip
+ if(screen==='battle')ritoRuntime().speech(clip,buffer)
  function launch(){
   if(spoken!==clip||muted())return
   if(offset>=buffer.duration-.006){clearSpoken();advance();return}
@@ -5726,7 +5763,7 @@ function titlePage(){
  '<div class="titleLinks">'+(saved?btn('home',icon('battle',18)+'CPU対戦'):'')+btn('story',icon('book',19)+'物語')+btn('packs',icon('deck',19)+'パック')+btn('builder',icon('edit',18)+'デッキ編成')+'</div>'+
  '</div></section>'
 }
-function topbar(){
+function topbar(){if(screen!=='battle')clearRegalia()
  const f=screen==='battle'||screen==='exchange'?classOf(session?.decks[0]):screen==='story'?chapterClass:-1
  document.addEventListener('error',e=>{
   const img=e.target
@@ -6619,7 +6656,7 @@ function step(){
  if(m&&R.attack(g,m.id,m.target)){commit(g.log.at(-1).line,'hit');return}
  R.end(g);auto=false;turnBusy=true;commit(R.who(g.active)+'のターンへ')
 }
-function showResult(announce=true){
+function showResult(announce=true){clearRegalia()
  flow.conclude=false;clearTimeout(resultTimer);sound.stop()
  auto=false;turnBusy=false
  let g=gNow(),s=g.win
@@ -7638,7 +7675,7 @@ function account(scene,before){
 // in order without ever running a rule twice, even across a pause or reload.
 Object.assign(icons,{hold:'M8 4v16M16 4v16',step:'M4 4l11 8-11 8zM19 4v16'})
 let flow,ATLAS
-function resetFlow(){
+function resetFlow(){ritoRuntime.instance?.reset();clearRegalia()
  if(ATLAS){ATLAS.stop();sound.stop();sound.holdSpeech(false)}
  clearTimeout(timer);clearTimeout(resultTimer)
  flow={queue:[],view:null,current:null,held:false,windup:null,delay:0,conclude:false}
@@ -7821,7 +7858,7 @@ function queueStep(){
  if(screen!=='battle'||modal.open||document.hidden||!session||flow.held)return
  let g=gNow()
  if(!inSequence()&&g.win!==null){
-  if(flow.conclude)resultTimer=setTimeout(()=>{if(g===gNow()&&!modal.open&&!document.hidden&&screen==='battle')showResult()},pref.fast?320:Math.max(flow.delay,1650))
+  if(flow.conclude&&regaliaFinal(g))return;if(flow.conclude)resultTimer=setTimeout(()=>{if(g===gNow()&&!modal.open&&!document.hidden&&screen==='battle')showResult()},pref.fast?320:Math.max(flow.delay,1650))
   return
  }
  if(online&&!inSequence())return
@@ -13428,13 +13465,551 @@ function leaderUse(){
  if(online){close(true);return roomSend({op:'gift'})}
  if(R.invoke(g)){close(true);commit(R.gifts[g.ps[0].cls],'leader')}
 }
+// The cinematic layer only reads battle state. Its lifetime is independent of the rules clock.
+function regaliaEnabled(){
+ return pref.motion&&!document.hidden&&!matchMedia('(prefers-reduced-motion:reduce)').matches
+}
+function clearRegalia(){
+ document.querySelectorAll('.regalia').forEach(n=>n.remove())
+}
+function leaderHalo(el,p,g){
+ if(!regaliaEnabled()||pref.fast||g.win!==null)return
+ const node=el.querySelector('.avatar')
+ if(!node)return
+ const halo=document.createElement('i')
+ halo.className='regHalo'
+ halo.setAttribute('aria-hidden','true')
+ halo.dataset.ready=String(!p.invoked&&p.turn>=3&&p.s===g.active)
+ halo.style.animationDelay=-(performance.now()%12000)+'ms'
+ node.prepend(halo)
+ const art=node.querySelector('img')
+ if(art)art.style.animationDelay=-(performance.now()%5600)+'ms'
+}
+function regaliaFinal(g){
+ if(flow.crowned||g.quit||g.timeout||g.win<0||!regaliaEnabled())return
+ if(!pref.fast&&document.querySelector('.regalia.invocation')&&!flow.waitedGift){
+  flow.waitedGift=true
+  timer=setTimeout(queueStep,930)
+  return true
+ }
+ flow.crowned=true
+ regaliaCue(g,g.win,true)
+}
+function regaliaCue(g,side,final=false){
+ const k=g.ps[side]?.cls,c=CLASSES[k]
+ if(!c||!regaliaEnabled())return
+ clearRegalia()
+ const fast=pref.fast,ms=fast?(final?295:275):(final?1570:1190)
+ const layer=document.createElement('div')
+ layer.className='regalia'+(final?' coronation':' invocation')+(fast?' swift':'')
+ layer.setAttribute('aria-hidden','true')
+ layer.style.cssText='--hue:'+c.color+';--life:'+ms+'ms'
+ layer.innerHTML='<canvas></canvas><div class="regBanner"><div class="regFace"><img alt="" src="'+ART.leaders[k]+'"></div><div class="regWords"><small>'+esc(c.name)+'　／　'+esc(c.leader)+'</small><strong>'+esc(final?(side?'敗北':'勝利'):R.gifts[k])+'</strong>'+(final?'<p>「'+esc(c.quote)+'」</p>':'')+'</div></div>'
+ document.body.append(layer)
+ 
+ ritoRuntime().mount(layer.querySelector('.regFace'),side,final?'win':'skill',false,k)
+ const canvas=layer.firstChild,ctx=canvas.getContext('2d')
+ const W=layer.clientWidth,H=layer.clientHeight,ratio=Math.min(devicePixelRatio,1.6,Math.sqrt(1800000/(W*H)))
+ canvas.width=W*ratio;canvas.height=H*ratio
+ const anchor=document.querySelector((final?!side:side)?'.enemy .avatar':'.self .avatar')
+ const rect=anchor?.getBoundingClientRect(),x=rect?rect.left+rect.width/2:W/2,y=rect?rect.top+rect.height/2:H/2
+ if(final&&anchor){
+  anchor.animate([{opacity:1,filter:'brightness(2)'},{opacity:.15,filter:'grayscale(1)'}],{duration:320,fill:'forwards'})
+  const face=anchor.querySelector('img')
+  if(face){
+   for(let j=0;j<12;j++){
+    const angle=j*Math.PI/6,dx=Math.cos(angle),dy=Math.sin(angle)
+    const edge=a=>(50+77*Math.cos(a))+'% '+(50+77*Math.sin(a))+'%'
+    const piece=new Image()
+    piece.src=face.currentSrc||face.src
+    piece.style.cssText='position:absolute;border-radius:50%;width:'+rect.width+'px;height:'+rect.height+'px;left:'+rect.left+'px;top:'+rect.top+'px;clip-path:polygon(47% 55%,'+edge(angle-.27)+','+edge(angle+.27)+')'
+    layer.append(piece)
+    piece.animate([{transform:'none',filter:'brightness(2)',opacity:1},{transform:'translate('+dx*110+'px,'+dy*99+'px) rotate('+j*13+'deg)',opacity:0}],{duration:510+j*16,fill:'forwards',easing:'ease-out'})
+   }
+  }
+ }
+ const r=(rect?.width||64)/2,unit=Math.min(W,H,720),tau=2*Math.PI
+ const start=performance.now(),limit=t=>Math.min(1,Math.max(0,t))
+ setTimeout(()=>layer.remove(),ms+60)
+ if(!ctx||fast)return
+ const line=(pts,color,width,fill=false)=>{
+  ctx.beginPath()
+  for(let i=0;i<pts.length;i+=2)ctx.lineTo(pts[i],pts[i+1])
+  ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+ }
+ function arc(radius,a,b,color,width){
+  ctx.beginPath();ctx.arc(0,0,radius,a,b);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()
+ }
+ function emblem(t){
+  const tint=c.color,gold='#ffe4a0'
+  ctx.save();ctx.translate(W*.5,H*.5);ctx.scale(unit/480,unit/480)
+  ctx.rotate(t*.56)
+  arc(199,0,tau,tint,1);arc(182,0,tau,gold,1.5)
+  for(let j=0;j<60;j++){
+   ctx.rotate(tau/60)
+   line([0,184,0,j%5?189:198],gold,j%5?.8:2)
+  }
+  ctx.rotate(-t*1.38)
+  for(let j=0;j<12;j++){
+   ctx.rotate(tau/12)
+   switch(k){
+    case 0: // 駅時計
+     line([0,99,-4,150,0,179,4,150,0,99],gold,1,tint+'84')
+     arc(157,0,.37,tint,3);break
+    case 1: // 樹枝状の氷晶
+     if(j%2)break
+     line([0,54,0,178],tint,4)
+     for(let h of [95,127,146])line([-24,h+22,0,h,24,h+22],'#d5fbff',2)
+     break
+    case 2: // 本のページ
+     ctx.save();ctx.rotate(.16*Math.sin(12*t+j));line([-29,102,23,114,32,176,-26,163,-29,102],gold,1,'#f6edc248')
+     for(let h=123;h<152;h+=7)line([-18,h,14,h+7],gold,1)
+     ctx.restore();break
+    case 3: // 潮の渦
+     ctx.beginPath();ctx.moveTo(0,73);ctx.bezierCurveTo(100,167,10,204,-6,147);ctx.bezierCurveTo(15,179,46,150,0,73);ctx.fillStyle='#92dfff88';ctx.fill();ctx.strokeStyle=tint;ctx.stroke();break
+    case 4: // 火の花弁
+     ctx.beginPath();ctx.moveTo(0,73);ctx.quadraticCurveTo(66,153,4,186+12*Math.sin(j+t*15));ctx.quadraticCurveTo(12,147,0,73);ctx.fillStyle=j%2?'#ff57249c':'#ffd680cb';ctx.fill();break
+    case 5: // 鏡片
+     line([0,76,-34,131,0,183,34,131,0,76],tint,2,j%2?'#8fb1ff80':'#f7ffff28')
+     line([0,76,0,183],'#fff',1);break
+    case 6: // 七灯
+     if(!j){ctx.save();for(let q=0;q<7;q++){ctx.rotate(tau/7);ctx.save();ctx.translate(0,145);arc(21,0,tau,gold,2);line([0,-33,5,-5,21,0,5,5,0,33,-5,5,-21,0,-5,-5,0,-33],gold,1,'#fff6c7');ctx.restore()}ctx.restore()}
+   }
+  }
+  if(k===0){ctx.rotate(-t*6);line([0,30,0,-172],gold,4);line([0,0,92,0],tint,7)}
+  ctx.restore()
+ }
+ function frame(now){
+  const t=(now-start)/ms
+  if(t>=1||!layer.isConnected||document.hidden||!pref.motion){layer.remove();return}
+  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H)
+  const pulse=limit(t*4),out=limit((1-t)*6)
+  ctx.save();ctx.translate(x,y)
+  ctx.globalAlpha=limit(1-t*2.1)
+  arc(r*(1+2*pulse),0,tau,c.color,4)
+  if(final){
+   for(let i=0;i<28;i++){
+    ctx.save();ctx.rotate(i*2.4)
+    ctx.translate(0,r+pulse*(42+i%6*19));ctx.rotate(i+t*6)
+    line([-6,0,4,-15,7,7,-6,0],'#ffedc3',1,i%2?'#ffc060':'#fdfaff')
+    ctx.restore()
+   }
+  }
+  ctx.restore()
+  ctx.globalAlpha=limit((t-.06)*6)*out
+  const glow=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,unit*.57)
+  glow.addColorStop(0,c.color+'ac');glow.addColorStop(1,c.color+'00')
+  ctx.fillStyle=glow;ctx.fillRect(0,0,W,H)
+  emblem(t)
+  ctx.globalCompositeOperation='lighter'
+  for(let j=0;j<62;j++){
+   const a=j*2.4,d=unit*(.14+((t*.85+j*.037)%1)*.59)
+   ctx.save();ctx.translate(W/2+Math.cos(a)*d,H/2+Math.sin(a)*d);ctx.rotate(a)
+   line([0,0,j%4?3:18,0],j%3?c.color:'#ffe8a6',j%2?1:2);ctx.restore()
+  }
+  ctx.globalCompositeOperation='source-over'
+  requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame)
+}
+
+/* Coordinates of the standard 600px leader portrait. Timings follow v-100. */
+function ritoPhoneme(seconds){
+ const keys=[[0,0],[.035,0],[.077,.31],[.141,0],[.194,0],[.253,.38],[.344,.68],[.422,.44],[.495,.29],[.57,.93],[.641,.42],[.682,.02],[.747,.78],[.813,.53],[.898,0],[1.102,0],[1.174,.98],[1.239,.52],[1.286,.24],[1.333,.32],[1.405,1],[1.482,.67],[1.563,.26],[1.664,0]]
+ for(let i=1;i<keys.length;i++){
+  if(seconds>keys[i][0])continue
+  const [x,a]=keys[i-1],[y,b]=keys[i],u=Math.max(0,(seconds-x)/(y-x))
+  return a+(b-a)*u*u*(3-2*u)
+ }
+ return 0
+}
+function buildRitoSkin(base,sheet,station){
+ const canvas=(w=600,h=w)=>Object.assign(document.createElement('canvas'),{width:w,height:h})
+ const clamp=x=>Math.min(1,Math.max(0,x))
+ const ease=x=>clamp(x)**2*(3-2*clamp(x))
+ const art=canvas(),src=art.getContext('2d',{willReadFrequently:true})
+ src.drawImage(base,0,0)
+ const raw=src.getImageData(0,0,600,600)
+ // One articulated foreground: the neck, face and costume stay registered.
+ const outlineBody=new Path2D('M0 342 Q33 317 136 310 L145 291 L167 286 Q172 264 199 218 L191 209 Q164 239 146 218 Q137 207 151 176 L137 194 Q129 160 181 120 Q132 132 150 96 Q165 78 204 74 Q220 44 263 32 L207 30 Q229 17 265 25 Q310 -2 361 10 L348 -5 L377 -5 Q392 17 388 43 Q407 35 420 0 Q422 29 406 43 Q456 33 469 105 Q519 146 500 188 Q496 159 473 141 Q517 213 442 231 Q471 212 447 192 L415 212 Q403 241 381 257 L379 277 L416 264 Q411 227 440 239 L450 246 Q460 239 469 250 L485 257 L466 279 L464 310 Q545 327 572 416 L600 406 L600 600 L0 600Z')
+ const subject=canvas(),paper=subject.getContext('2d')
+ paper.clip(outlineBody);paper.drawImage(art,0,0)
+ // The scarf is sampled separately so it can trail the shoulders.
+ const tail=canvas(177,222),tc=tail.getContext('2d')
+ const cloth=tc.createImageData(177,222)
+ const outline=new Path2D('M-1 101 Q51 97 88 147 Q106 187 125 196 L146 218 L175 235 L176 282 L153 304 L135 301 L115 283 L78 268 L62 216 Q43 210 27 222 L-1 247Z')
+ for(let x=0;x<177;x++)for(let y=0;y<222;y++){
+  const j=(y*177+x)*4,k=((y+94)*600+x)*4
+  if(!src.isPointInPath(outline,x,y+94))continue
+  const [r,g,b]=raw.data.subarray(k,k+3)
+  const alpha=clamp((r-b-45)/40)*clamp((r-g-31)/25)
+  cloth.data.set(raw.data.subarray(k,k+3),j);cloth.data[j+3]=255*alpha
+ }
+ tc.putImageData(cloth,0,0)
+ const backdrop=canvas(),back=backdrop.getContext('2d')
+ back.drawImage(station,0,0,600,600)
+ const streaming=tc.createImageData(177,222)
+ function flutter(t,impulse){
+  const out=streaming.data,s=cloth.data
+  for(let x=0;x<177;x++){
+   const u=ease(1-x/154),wind=(9+2.2*Math.sin(t*1.33))*Math.sin(2.81*t+x*.019)+2.8*Math.sin(4.51*t+x*.035)
+   const d=Math.max(-9,u*(wind+impulse)),dy=Math.floor(d),f=d-dy
+   for(let y=1;y<221;y++){
+    const i=(y*177+x)*4,k=i-708*dy
+    const a=(s[k+3]||0)*(1-f),b=(s[k-705]||0)*f
+    out[i+3]=a+b
+    if(a+b>0)for(let ch=0;ch<3;ch++)out[i+ch]=(a*s[k+ch]+b*s[k-708+ch])/(a+b)
+   }
+  }
+  tc.putImageData(streaming,0,0)
+ }
+ const maskPart=(i,path,dx,dy)=>{
+  const q=sheet.width*.5,mask=canvas(),m=mask.getContext('2d')
+  m.filter='blur(1.4px)';m.fill(new Path2D(path));m.filter='none'
+  m.clearRect(359,141,24,24)
+  m.globalCompositeOperation='source-in'
+  m.drawImage(sheet,i%2*q,Math.floor(i/2)*q,q,q,dx,dy,600,600)
+  return mask
+ }
+ const eyes=[0,1,2,3].map(i=>maskPart(i,'M278 127 L298 96 L318 86 L359 102 L381 105 L404 109 L427 127 L418 168 L402 172 L387 155 L382 136 L371 132 L354 141 L322 151 L291 144Z',i===0?6:3,i<2?1:2))
+ // Use the unshifted source for the bridge and nose. The generated
+ // mouths need a separate vertical registration below the original nose.
+ const lips=[0,1,2,3].map(i=>{
+  const part=maskPart(i,'M308 176 L329 166 L372 166 L393 175 L393 218 L368 241 L326 227Z',3,i===1?-12:-10)
+  return part
+ })
+ // Mouth keys use the upper lip as a hinge. Rebuild the entire region on
+ // every key, including the upper cheek and lower lip, before compositing.
+ const mouths=Array.from({length:32},(_,i)=>{
+  const a=i/31,o=canvas(100,99),c=o.getContext('2d')
+  c.translate(-302,-150)
+  c.drawImage(lips[1],0,0)
+  if(!i)return o
+  const w=.84+.16*a,top=187-14*a,bot=top+3+42*a
+  const buf=c.createImageData(100,99),rgb=raw.data
+  for(let j=0;j<99;j++)for(let i=0;i<100;i++){
+   const x=302+i,y=150+j
+   const mask=ease((x-305)/13)*ease((398-x)/10)*ease((y-164)/7)*ease((240-y)/13)
+   const weight=ease((x-304)/14)*ease((397-x)/10)
+   const dx=x-(353+2*a)
+   const z=dx*(1/w-1)+2*(1-a)
+   const from=y<top?173-(top-y)*9/(top-164):y<bot?173+(y-top)*45/(bot-top):y<bot+15?218+y-bot:233+(y-bot-15)*7/(225-bot)
+   const u=x+z*weight*mask,v=y+(from-y)*weight
+   const left=Math.floor(u),up=Math.floor(v),f=u-left,g=v-up
+   const k=(up*600+left)*4,l=(j*100+i)*4
+   for(let ch=0;ch<3;ch++){
+    const n=k+ch
+    buf.data[l+ch]=(rgb[n]*(1-f)+rgb[n+4]*f)*(1-g)+(rgb[n+2400]*(1-f)+rgb[n+2404]*f)*g
+   }
+   buf.data[l+3]=255*mask*(1-ease((y-bot-12)/11)*(1-a))
+  }
+  const paint=canvas(100,99)
+  paint.getContext('2d').putImageData(buf,0,0)
+  c.drawImage(paint,302,150)
+  return o
+ })
+ // Local motion tracks are baked once. The stationary borders are shared
+ // with the base, so there is no sliding cut across the neck or hairline.
+ function track(x,y,w,h,weight){
+  const points=[],maps=[]
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+   const [dx,dy]=weight(i/w,j/h)
+   if(Math.abs(dx)+Math.abs(dy)>.01)points.push([4*(j*w+i),4*((y+j)*600+x+i),dx,dy])
+  }
+  return (c,t)=>{
+   const key=Math.round((Math.min(1,Math.max(-1,t))+1)*20)
+   if(!maps[key]){
+    const a=canvas(w,h),p=a.getContext('2d'),im=p.createImageData(w,h),b=im.data,s=raw.data
+    for(const [id,src,dx,dy] of points){
+     const u=dx*(key/20-1),v=dy*(key/20-1),ix=Math.floor(u),iy=Math.floor(v),f=u-ix,g=v-iy
+     let k=src+ix*4+iy*2400
+     for(let ch=0;ch<3;ch++,k++)b[id+ch]=(s[k]*(1-f)+s[k+4]*f)*(1-g)+(s[k+2400]*(1-f)+s[k+2404]*f)*g
+     b[id+3]=255
+    }
+    p.putImageData(im,0,0);maps[key]=a
+   }
+   c.drawImage(maps[key],x,y)
+  }
+ }
+ const fall=(u,v)=>Math.sin(u*Math.PI)**2*Math.sin(v*Math.PI)**2
+ const hair=track(123,34,162,160,(u,v)=>[-4.6*fall(u,v),-8.8*fall(u,v)])
+ const braid=track(75,264,132,155,(u,v)=>[5.5*fall(u,v),2.1*fall(u,v)])
+ const pet=track(387,215,115,98,(u,v)=>[-3.5*fall(u,v),6.2*fall(u,v)])
+ const chest=track(184,308,307,179,(u,v)=>[0,6*fall(u,v)])
+ const chin=track(313,217,101,63,(u,v)=>[0,-3.6*fall(u,v)])
+ const eyeL=track(298,111,50,27,(u,v)=>[-3.2*fall(u,v),.4*fall(u,v)])
+ const eyeR=track(384,131,36,32,(u,v)=>[-3*fall(u,v),.4*fall(u,v)])
+ const plume=track(405,42,74,118,(u,v)=>[3.7*fall(u,v),-2*fall(u,v)])
+ const buffer=canvas(),c=buffer.getContext('2d')
+ return (dest,t,opt={})=>{
+  const {mode='idle',pointer=0,look=0,voice=0,pulse=0}=opt
+  const hurt=mode==='hurt',focus=mode==='skill',happy=mode==='win'||mode==='heal'
+  const age=opt.age??1
+  const strength=ease(age/.115)*(hurt?ease((.735-age)/.22):mode==='heal'?ease((1.89-age)/.3):1)
+  const breath=.82*Math.sin(t*1.96)+.18*Math.sin(t*3.92+.5)
+  const beat=t%9.6
+  const gesture=(a,b,c,d)=>ease((beat-a)/(b-a))*ease((d-beat)/(d-c))
+  const glance=gesture(1.46,1.72,2.59,3.05),listen=gesture(6.1,6.46,7.06,7.53)
+  const grin=gesture(2.07,2.45,2.79,3.34)
+  const attention=mode==='idle'&&!opt.speaking&&!opt.inspecting
+  c.clearRect(0,0,600,600);c.drawImage(subject,0,0)
+  c.save();c.clip(outlineBody)
+  // Wave propagates from the pinned end; adjacent strips share a boundary.
+  flutter(t,hurt?pulse*4:0)
+  hair(c,.66*Math.sin(t*2.8+.52)+.25*Math.sin(t*4.52))
+  plume(c,.87*Math.sin(t*2.8-.75))
+  braid(c,.8*Math.sin(t*1.96-.54))
+  chest(c,breath)
+  pet(c,.2*breath+.72*Math.pow(Math.max(0,Math.sin(t*2.2)),8)+gesture(1,1.24,1.52,1.94))
+  c.restore()
+  const squint=(s)=>ease(s/.07)*ease((.196-s)/.085)
+  const blink=Math.max(squint(t%4.72-3.05),squint(t%8.67-6.4),opt.blink?ease(age/.075)*ease((.39-age)/.1):0,happy?ease(pulse*1.8):0)
+  const overlay=(img,opacity)=>{if(opacity>0){c.globalAlpha=clamp(opacity);c.drawImage(img,0,0);c.globalAlpha=1}}
+  const gaze=pointer*.9+.14*Math.sin(.96*t)+(glance-listen)*.86
+  const dip=glance*.95+look*.5
+  c.save();c.translate(0,dip)
+  eyeL(c,gaze);eyeR(c,gaze)
+  c.restore()
+  if(hurt||focus)overlay(eyes[hurt?3:2],strength)
+  if(!hurt&&blink>0)overlay(eyes[focus?3:0],blink)
+  const a=clamp(voice+(happy?strength:attention?.61*grin:0))
+  chin(c,a-.55)
+  c.drawImage(mouths[Math.round(a*31)],302,150)
+  if(hurt||focus)overlay(lips[hurt?3:2],strength*(hurt?1:1-ease(a/.22)))
+  // Apply a single pose to the composed layers. Motion is centred on the
+  // lower ribs and amplified a little for small battle medallions.
+  const kick=hurt?pulse:0
+  const gain=(opt.intensity??1)*(dest.canvas.width<=200?1.28:1)
+  const lean=.013*Math.sin(t*1.42)+.008*Math.sin(t*2.19-.3)+.023*glance-.018*listen+.017*pointer
+  const lift=-5.3*breath+3.6*glance-2.2*listen+look*3.7
+  const tilt=gain*(lean+.017*(focus?strength:0)-.026*kick)
+  const scale=1.065+gain*(.009*breath+.009*listen+.014*(happy?strength:0))
+  const x=gain*(2.7*Math.sin(t*1.42-.53)+pointer*3-6*kick)
+  const y=gain*(lift+6*kick)
+  dest.save();dest.scale(dest.canvas.width/600,dest.canvas.height/600)
+  dest.drawImage(backdrop,0,0)
+  dest.translate(300+x,440+y+9);dest.rotate(tilt);dest.scale(scale,scale);dest.translate(-300,-440)
+  dest.drawImage(tail,0,94);dest.drawImage(buffer,0,0)
+  dest.restore()
+  return buffer
+ }
+}
+
+/* Anchors in the 600px leader illustrations. Local motion fades to zero at
+   the border of each region, preserving the painted background. */
+function buildLeaderSkin(k,art,size=600){
+ const n=size,s=n/600,make=()=>Object.assign(document.createElement('canvas'),{width:n,height:n})
+ const surface=make(),c=surface.getContext('2d',{willReadFrequently:true})
+ c.imageSmoothingQuality='high'; c.drawImage(art,0,0,n,n)
+ const src=c.getImageData(0,0,n,n).data,out=c.createImageData(n,n),dst=out.data
+ const dx=new Float32Array(n*n),dy=new Float32Array(n*n)
+ const sin=Math.sin,cos=Math.cos,clamp=x=>Math.min(1,Math.max(0,x))
+ const smooth=x=>clamp(x)**2*(3-2*clamp(x))
+ const maps=[]
+ function zone(x,y,w,h,r=.12,angle=0){
+  const index=[],weight=[],a=cos(angle),b=sin(angle)
+  const W=Math.abs(a*w)+Math.abs(b*h),H=Math.abs(b*w)+Math.abs(a*h)
+  for(let i=Math.max(0,Math.floor((y-H)*s));i<Math.min(n,(y+H)*s);i++)
+   for(let j=Math.max(0,Math.floor((x-W)*s));j<Math.min(n,(x+W)*s);j++){
+    const X=j/s-x,Y=i/s-y,u=(X*a+Y*b)/w,v=(Y*a-X*b)/h,d=u*u+v*v
+    if(d<1){index.push(i*n+j);weight.push(s*smooth((1-d)/(1-r*r)))}
+   }
+  const ids=Uint32Array.from(index),f=Float32Array.from(weight)
+  return (x,y)=>{for(let j=0;j<ids.length;j++){const i=ids[j];dx[i]-=x*f[j];dy[i]-=y*f[j]}}
+ }
+ const Z=(...args)=>maps.push(zone(...args))
+ const eyes=[],lips=[]
+ function feature(list,x,y,w,h,angle){
+  const a=cos(angle),b=sin(angle),samples=[]
+  for(let i=Math.floor((y-h*4-14)*s);i<(y+4*h+14)*s;i++)for(let j=Math.floor((x-w*1.5-12)*s);j<(x+w*1.5+12)*s;j++){
+   const X=j/s-x,Y=i/s-y,u=(X*a+Y*b)/w,v=Y*a-X*b
+   if(Math.abs(u)<1.6&&Math.abs(v)<h*4+11)samples.push([i*n+j,u,v])
+  }
+  list.push({samples,a,b,h,w})
+ }
+ const eye=(...args)=>feature(eyes,...args),lip=(...args)=>feature(lips,...args)
+ const colors=['','#b6eaff','#ffe899','#8ff6ff','#ff8236','#8bffe6','#ffe1a1']
+ if(k===1){
+  Z(249,172,226,238,.66);Z(157,407,286,188);Z(499,372,94,148,.47,.35)
+  Z(526,234,75,62,.78);Z(409,321,45,152,.14,-.27);Z(139,110,115,134);Z(550,207,42,47,.28);Z(553,254,36,28,.18)
+  eye(273,223,26,6,-.17);eye(354,196,15,5,-.47);lip(328,282,23,5,-.27)
+ }else if(k===2){
+  Z(313,183,235,211,.76);Z(357,344,264,202);Z(108,223,109,219,.16,.2)
+  Z(268,454,242,86,.24,.63);Z(469,508,186,87,.15,.5);Z(422,267,94,73)
+  eye(294,138,24,10,.02)
+ }else if(k===3){
+  Z(300,223,363,300,.78);Z(483,450,161,83,.45,.61);Z(170,511,235,104)
+  Z(443,547,201,66);Z(343,362,93,161,.1,.59);Z(98,364,108,187)
+  eye(265,225,15,7,-.46)
+ }else if(k===4){
+  Z(269,167,196,246,.72);Z(180,428,272,179);Z(506,388,107,189,.55,.18)
+  Z(482,226,98,65,.58,-.65);Z(521,106,111,119);Z(411,373,40,127)
+  lip(269,302,16,3,.36)
+ }else if(k===5){
+  Z(310,162,222,217,.72);Z(216,454,277,156);Z(238,327,35,61,.48)
+  Z(390,356,29,53,.44);Z(497,373,102,214);Z(133,290,122,172)
+  Z(80,99,77,85);Z(536,209,72,86)
+  eye(318,160,24,7,-.09);eye(402,173,16,6,.39);lip(384,220,21,6,.08)
+ }else{
+  Z(320,178,243,226,.68);Z(273,430,259,158);Z(377,505,130,104,.55,-.51)
+  Z(213,263,71,121);Z(441,187,78,140);Z(143,374,85,171,.16,.4)
+  eye(273,196,25,7,-.47);eye(379,165,26,7,-.06);lip(353,252,30,5,-.27)
+ }
+ const tint=colors[k]
+ function glow(x,y,r,col,alpha){
+  const g=c.createRadialGradient(x,y,0,x,y,r)
+  g.addColorStop(0,col);g.addColorStop(1,col+'00');c.globalAlpha=clamp(alpha);c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
+ }
+ return (dest,t,opt={})=>{
+  const {mode='idle',voice=0,age=1,pointer=0,look=0}=opt
+  const attack=mode==='skill',hurt=mode==='hurt',win=mode==='win',heal=mode==='heal'
+  const pulse=mode==="idle"?0:smooth(age/.12)*Math.exp(-Math.max(0,age-.16)*3.2)
+  const recoil=hurt?pulse:0,cast=attack?pulse:0
+  const beat=t*(k===3?1.24:1.74+.06*k),b=sin(beat)+.16*sin(2*beat+.2)
+  const sway=sin(t*1.29),wind=sin(t*2.29+.2)
+  const nod=Math.pow(Math.max(0,cos(.85*t+k)),7)
+  const rise=4*b+6*cast-7*recoil+(win?4:0)
+  const X=3*sway+2.8*pointer-7*recoil+3*cast,Y=-rise+5*nod+2*look
+  const blinkAt=x=>smooth(x/.086)*smooth((.25-x)/.12)
+  const blink=Math.max(blinkAt((t+k*.32)%4.23-2.65),blinkAt(t%9.63-5.37),opt.blink?blinkAt(age*.71):0,hurt?pulse:0,heal?.93*pulse:0)
+  const gain=n<=200?1.24:1
+  dx.fill(0);dy.fill(0)
+  const pose=(...pairs)=>{for(let j=0;j<maps.length;j++)maps[j](gain*pairs[2*j],gain*pairs[2*j+1])}
+  if(k===1)pose(X,Y,1.6*sway,-rise*1.5,3*wind,-5*b-8*cast,5*sin(t*2.6),8*sin(t*3.1)-7*cast,5*wind,2*b,-2*sway,-2*b,-6*(1+sin(t*10))*.5,6*sin(t*10),-3*wind,-4*sin(t*10))
+  if(k===2)pose(X,Y-4*nod,-sway,-rise,4*wind,4*b,-4*wind,7*sin(beat-.8),-3*sway,8*sin(beat-1.6),0,3*b+6*voice)
+  if(k===3)pose(5*sway+X*.65,-7*b-8*cast+6*recoil,3*wind,10*sin(beat-.9),9*wind,-8*sin(beat*2),-9*wind,6*b,2*sway,5*b+4*voice,-4*b,6*wind)
+  if(k===4)pose(X,Y+3*nod,2*sway,-rise,2*wind,-6*b-6*cast,2*wind,-6*b-6*cast,6*sway,-9*sin(t*3.4),3*wind,-6*sin(4*t))
+  if(k===5)pose(X,Y,2*sway,-rise*1.3,6*sin(beat-.9),0,5*sin(beat-1.3),0,7*sin(beat-.85),4*wind,4*wind,-3*b,3*sway,3*wind,-4*sway,-2*wind)
+  if(k===6)pose(X,Y+3*nod,2*sway,-rise*1.4,-1.7*sway,-5*b-4*pulse,4*wind,2*sway,3*wind,2*sway,-4*sway,-4*b)
+  // Remap source coordinates, so the original lash follows the closing lid.
+  for(const {samples,a,b,h,w} of eyes)for(const [i,u,v] of samples){
+   const U=u+(dx[i]*a+dy[i]*b)/(s*w),V=v+(-dx[i]*b+dy[i]*a)/s
+   const f=smooth((1.11-Math.abs(U))/.4),edge=h*(1-U*U)
+   const extent=Math.max(0,edge)
+   const close=blink*f*(k===3?.76:k===2?.92:.97)
+   const lid=extent*(2*close-1)
+   const d=V<lid ? 2*extent*close*clamp((V+3*h)/(lid+3*h)) : 2*extent*close*clamp((extent-V)/Math.max(.001,extent-lid))
+   const gaze=(pointer+sin(t*.96)*.65)*1.65*f*smooth(1-Math.abs(V)/h)*(1-blink)
+   dx[i]+=s*(b*d-a*gaze);dy[i]-=s*(a*d+b*gaze)
+  }
+  for(const {samples,a,b,h} of lips)for(const [i,u,v] of samples){
+   const V=v+(-dx[i]*b+dy[i]*a)/s
+   const d=(Math.tanh(V*.55)*voice*3+(win||heal?-2:0)*u*u)*smooth((1.08-Math.abs(u))/.45)*smooth(1-Math.abs(V)/(h*2.6))
+   dx[i]+=s*b*d;dy[i]-=s*a*d
+  }
+  for(let i=0,j=0;i<n;i++)for(let l=0;l<n;l++,j++){
+   const x=Math.min(n-1.001,Math.max(0,l+dx[j])),y=Math.min(n-1.001,Math.max(0,i+dy[j]))
+   const xx=x|0,yy=y|0,u=x-xx,v=y-yy,p=(yy*n+xx)*4,q=p+n*4
+   for(let ch=0;ch<3;ch++){
+    const A=src[p+ch],B=src[q+ch]
+    dst[j*4+ch]=(A+u*(src[p+4+ch]-A))*(1-v)+(B+u*(src[q+4+ch]-B))*v
+   }
+   dst[j*4+3]=255
+  }
+  c.putImageData(out,0,0);c.save();c.scale(s,s);c.globalCompositeOperation='screen'
+  if(k===3){
+   const x=216+gain*(5*sway+X*.65),y=30+gain*(-7*b-8*cast+6*recoil)
+   c.save();c.translate(x,y);c.rotate(.15+.16*sin(t*1.2));const beam=c.createLinearGradient(0,0,255,0)
+   beam.addColorStop(0,'#fff5b8');beam.addColorStop(1,'#ffd18800');c.fillStyle=beam;c.globalAlpha=.65
+   c.beginPath();c.moveTo(0,0);c.lineTo(270,-26);c.lineTo(270,32);c.fill();c.restore()
+   glow(x,y,39,'#fff5bd',.75+.2*sin(t*3))
+  }
+  if(k===4){glow(293+X*gain,179+Y*gain,24,'#ff590b',.2+.17*wind+.7*cast+(opt.blink?.8*blink:0));glow(513,191,133,'#ff6a13',.25+.13*wind)}
+  if(k===6)glow(95,88,178,tint,.21+.09*b)
+  if(k===5)glow(238+6*sin(beat-.9),331,24,tint,.26+.22*wind)
+  if(k===1)glow(526+5*sin(t*2.6),234+8*sin(t*3.1),61,tint,.32+.16*sway)
+  const count=[0,48,17,45,41,18,22][k]
+  for(let j=0;j<count;j++){
+   const speed=.095+.017*(j%6),f=(j*.618+t*speed)%1
+   let x=(j*73.7+18*sin(t+j))%620,y=610-f*620
+   if(k===1){y=620*f-10;x+=50*(.5-f)}
+   if(k===3){y=572-180*f+sin(j)*39;x+=55*f}
+   if(k===4)x=397+(j*37)%210+19*sin(t*3+j)
+   if(k===5)y=40+(j*47)%240+4*sin(t*2+j)
+   if((k===1||k>=5)&&x>208&&x<421&&y<330)continue
+   c.globalAlpha=Math.sin(f*Math.PI)*(.47+.45*cast);c.fillStyle=j%3?tint:'#ffffff'
+   c.beginPath();c.ellipse(x,y,.9+j%3,k===4?4:k===5?.8:1.8,-.36,0,Math.PI*2);c.fill()
+  }
+  if(attack||win||heal||hurt)glow(300,520,397,hurt?'#ff3424':heal?'#8effb2':tint,.63*pulse+(win?.15:0))
+  c.restore()
+  dest.drawImage(surface,0,0,dest.canvas.width,dest.canvas.height)
+  return surface
+ }
+}
+
+function ritoRuntime(){
+ if(ritoRuntime.instance)return ritoRuntime.instance
+ const targets=new Set(),reactions=[{},{}]
+ const cache=new Map()
+ let frame=0,previous=0,clip=null
+ function tick(now){
+  frame=0
+  for(const x of targets)if(!x.node.isConnected)targets.delete(x)
+  if(!targets.size)return
+  if(!pref.motion||matchMedia('(prefers-reduced-motion:reduce)').matches){
+   for(const x of targets)x.node.remove()
+   targets.clear();return
+  }
+  frame=requestAnimationFrame(tick)
+  if(document.hidden||now-previous<29)return
+  previous=now
+  let voice=0
+  if(clip&&!clip.paused&&clip.remaining()>0){
+   const data=clip.pcm,i=Math.floor(clip.position()*clip.rate)
+   let amp=0
+   for(let j=i;j<Math.min(i+1024,data.length);j+=4)amp+=data[j]*data[j]
+   voice=clip.key==='100'?ritoPhoneme(clip.position()):Math.min(1,Math.sqrt(amp/256)*6)
+  }
+  for(const x of targets){
+   const rx=reactions[x.side],age=(now-rx.at)/1000
+   const mode=x.mode||(age<rx.secs?rx.mode:x.critical?'skill':'idle')
+   if(!x.draw)continue
+   const speaking=clip&&clip.id===CLASSES[x.k].id&&clip.side===x.side
+   x.draw(x.ctx,now*.001+x.side*1.36,{mode,voice:speaking?voice:0,speaking,age:Number.isFinite(age)?age:1,pulse:Number.isFinite(age)?Math.exp(-age*3.2):0})
+   x.node.style.visibility='visible'
+  }
+ }
+ function mount(parent,side,mode,critical=false,k=0){
+  if(!parent||!pref.motion||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+  const img=parent.querySelector('img')
+  if(!CLASSES[k]||!img||parent.querySelector('.ritoLive'))return
+  const n=mode?320:160
+  const node=Object.assign(document.createElement('canvas'),{width:n,height:n,className:'ritoLive'})
+  const ctx=node.getContext('2d')
+  if(!ctx)return
+  ctx.imageSmoothingQuality='high'
+  node.style.visibility='hidden';node.setAttribute('aria-hidden','true')
+  const target={side,mode,critical,node,ctx,k}
+  img.after(node);targets.add(target)
+  const key=k? k+'-'+n:'rito'
+  if(!cache.has(key)){
+   const urls=k?[ART.leaders[k]]:[ART.leaders[0],'art/rito-faces.webp','art/rito-roof.webp']
+   cache.set(key,Promise.all(urls.map(async url=>{
+    const im=new Image();im.src=url;await im.decode();return im
+   })).then(images=>k?buildLeaderSkin(k,images[0],n):buildRitoSkin(...images)))
+  }
+  cache.get(key).then(draw=>target.draw=draw).catch(()=>{node.remove();targets.delete(target);cache.delete(key)})
+  if(!frame)frame=requestAnimationFrame(tick)
+ }
+ return ritoRuntime.instance={mount,react(side,mode,secs){reactions[side]={mode,secs,at:performance.now()}},
+  speech(c,b){if(!c){clip=null;return}
+   clip=null
+   const id=Number(c.key.replace(/^s/,""))
+   const actors=[...targets].filter(x=>CLASSES[x.k].id===id&&x.node.isConnected)
+   if(!actors.length||!b)return
+   c.id=id;c.side=(actors.find(x=>x.side===ritoRuntime.instance.actor)||actors.find(x=>x.mode)||actors[0]).side
+   clip=c;clip.pcm=b.getChannelData(0);clip.rate=b.sampleRate
+  },reset(){reactions[0]={};reactions[1]={};clip=null}}
+}
+
 function fieldLook(g){
  const arena=$('.arena')
  for(const p of g.ps){
  const c=CLASSES[p.cls],el=$(p.s?'.enemy.pilot':'.self.pilot')
  if(!c||!el)continue
  el.style.setProperty('--tone',c.color)
- el.classList.toggle('critical',p.hp<=8)
+ ritoRuntime().mount(el.querySelector('.avatar'),p.s,null,p.hp<=8,p.cls);leaderHalo(el,p,g);el.classList.toggle('critical',p.hp<=8)
  arena.style.setProperty(p.s?'--north':'--south',c.color)
  arena.dataset[p.s?'north':'south']=p.cls
  }
@@ -13442,28 +14017,30 @@ function fieldLook(g){
  arena.dataset.sleeve=ledger.sleeve||0
 }
 function beat(scene){
+ ritoRuntime().actor=scene.s
+ for(const p of scene.view.ps){
+  const delta=p.hp-scene.before.ps[p.s].hp
+  if(delta)ritoRuntime().react(p.s,delta>0?'heal':'hurt',delta>0?1.35:.72)
+  else if(scene.kind==='leader'&&scene.s===p.s)ritoRuntime().react(p.s,'skill',1.24)
+ }
  const g=scene.view
  if(scene.kind==='leader'){
  const c=CLASSES[g.ps[scene.s].cls]
  sound.say(c.id,false,.06);sound.fx('foil')
- if(pref.motion){
- const tag=document.createElement('div');tag.className='proclaim'
- tag.style.setProperty('--tone',c.color)
- tag.innerHTML=portrait(session.decks[scene.s])+'<span>'+c.leader+'<br><b>'+scene.title+'</b></span>'
- document.body.append(tag)
- setTimeout(()=>tag.remove(),pref.fast?580:1300)
- }
+ regaliaCue(g,scene.s)
  }
  if(!pref.motion||matchMedia('(prefers-reduced-motion:reduce)').matches)return
  for(let p of g.ps){
  const n=scene.before.ps[p.s].hp-p.hp
+ if(n<0&&!pref.fast){
+  const restored=$(p.s?'.enemy .avatar':'.self .avatar')
+  restored?.animate([{boxShadow:'0 0 4px 2px #b1ffd7'},{boxShadow:'0 0 22px 7px #64ffc4',filter:'brightness(1.4)'},{filter:'none'}],{duration:610})
+ }
  if(n<=0)continue
  const victim=$(p.s?'.enemy .avatar':'.self .avatar')
  victim?.animate([{filter:'brightness(2.8)',scale:'1.17'},{filter:'sepia(1) saturate(6)',scale:'.88'},{filter:'none',scale:'1'}],{duration:450})
  if(n>=4||p.hp<=0)$('.arena').animate([0,-5,4,-2,1,0].map(x=>({translate:x+'px 0'})),{duration:238})
  if(p.hp<=0){
- const burst=document.createElement('div');burst.className='finalCut';burst.textContent='終撃　−'+n
- document.body.append(burst);setTimeout(()=>burst.remove(),pref.fast?560:1150)
  sound.fx('break',.82)
  }else if(p.hp<=8&&p.hp+n>8&&CLASSES[p.cls]&&scene.kind!=='leader')sound.say(CLASSES[p.cls].id,true,.22)
  }
