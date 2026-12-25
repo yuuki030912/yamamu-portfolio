@@ -27,3 +27,14 @@
 - [ ] **ポケポケ** [【ポケポケ】ランクマ生配信！一桁目指して頑張る！！](https://www.youtube.com/watch?v=qDxWOp7Glk4) (qDxWOp7Glk4) — 2026-08-15 — 生配信のため記事化しない（2026-08-26 方針）
 - [ ] **ポケポケ** [【ポケポケ】ランクマ生配信！一桁目指して頑張る！！](https://www.youtube.com/watch?v=gmb8JQAkwSA) (gmb8JQAkwSA) — 2026-08-14 — 生配信のため記事化しない（2026-08-26 方針）
 - [ ] **ポケポケ** [【ポケポケ】ランクマ生配信！一桁目指して頑張る！！](https://www.youtube.com/watch?v=qM_nTgnk354) (qM_nTgnk354) — 2026-08-14 — 生配信のため記事化しない（2026-08-26 方針）
+- [ ] **その他** [最新AI2つに同じ命令で3Dライブを作らせたら、差がヤバすぎたｗｗｗ【Claude Opus 5.6 vs GPT-6.3】](https://www.youtube.com/watch?v=OJKI6ZkTMuw) (OJKI6ZkTMuw) — 2026-12-24 — 要手動
+- [ ] **その他** [YouTubeのバナーを動画にしたら、クセが強すぎたｗｗｗ【AIで動画バナー作成】](https://www.youtube.com/watch?v=9FPF5Qzey8k) (9FPF5Qzey8k) — 2026-12-23 — 要手動
+- [ ] **その他** [【Claude x GPT】東大王でも勝てない最強のしりとりAIが完成したから挑戦者求むｗｗｗ](https://www.youtube.com/watch?v=7raJBZ5Q560) (7raJBZ5Q560) — 2026-12-23 — 要手動
+- [ ] **その他** [AIでカードの絵を動かしたら、カッコよすぎるカードが完成したｗｗｗ【PixAI × Codex】](https://www.youtube.com/watch?v=Zw4ecZB-Pks) (Zw4ecZB-Pks) — 2026-12-21 — 要手動
+- [ ] **その他** [【YouTubeゲームルームで世界取る!! 第2弾】AIに「10秒で終わるミニゲーム集」を作らせたら、シンプルなのに止まらないゲームになったｗｗｗ](https://www.youtube.com/watch?v=w7SHfZ8X-2E) (w7SHfZ8X-2E) — 2026-12-20 — 要手動
+- [ ] **その他** [AIが作ったゴルフゲームにダメ出しして、3時間で全部直させた結果【GPT-6.3 Astra × Codex】](https://www.youtube.com/watch?v=56JJh3aWwDs) (56JJh3aWwDs) — 2026-12-20 — 要手動
+- [ ] **その他** [【YouTubeゲームルームで世界取る!! 第1弾】AIに音ゲーを作らせたら、作者もクリアできない激ムズゲームになったｗｗｗ](https://www.youtube.com/watch?v=Z9q9duGOQYM) (Z9q9duGOQYM) — 2026-12-20 — 要手動
+- [ ] **その他** [最新AIにオリジナルカードゲームを作らせたら、クソ面白いゲームが爆誕したｗｗｗ【GPT-6.3 Astra × NovelAI】](https://www.youtube.com/watch?v=ZKufmPojGkM) (ZKufmPojGkM) — 2026-12-19 — 要手動
+- [ ] **その他** [【Claude×GPT】イラスト1枚をAIだけでLive2D VTuberにしたら37分で動いたｗｗｗ](https://www.youtube.com/watch?v=Q9v08YoLmdY) (Q9v08YoLmdY) — 2026-12-18 — 要手動
+- [ ] **その他** [【GPT-6.3 Astra×Tripo】素人がAIだけで3D VTuberになったら安すぎたｗｗｗ](https://www.youtube.com/watch?v=OPKoMjB0eBo) (OPKoMjB0eBo) — 2026-12-17 — 要手動
+- [ ] **その他** [【AI彼女】半年かけて作った"AI彼女"と話したら、会話が自然すぎたｗｗｗ【AITuberミカ】](https://www.youtube.com/watch?v=M-AQi6lPCqQ) (M-AQi6lPCqQ) — 2026-12-16 — 要手動
