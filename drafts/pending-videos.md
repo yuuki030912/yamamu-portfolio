@@ -27,3 +27,16 @@
 - [ ] **ポケポケ** [【ポケポケ】ランクマ生配信！一桁目指して頑張る！！](https://www.youtube.com/watch?v=qDxWOp7Glk4) (qDxWOp7Glk4) — 2026-08-15 — 生配信のため記事化しない（2026-08-26 方針）
 - [ ] **ポケポケ** [【ポケポケ】ランクマ生配信！一桁目指して頑張る！！](https://www.youtube.com/watch?v=gmb8JQAkwSA) (gmb8JQAkwSA) — 2026-08-14 — 生配信のため記事化しない（2026-08-26 方針）
 - [ ] **ポケポケ** [【ポケポケ】ランクマ生配信！一桁目指して頑張る！！](https://www.youtube.com/watch?v=qM_nTgnk354) (qM_nTgnk354) — 2026-08-14 — 生配信のため記事化しない（2026-08-26 方針）
+- [ ] **その他** [武器がガチャで決まる世界 3話](https://www.youtube.com/watch?v=q-mPGp0ADGA) (q-mPGp0ADGA) — 2027-01-01 — 要手動
+- [ ] **その他** [【Claude Opus 5.6】小さなリスは巨大なウシに勝てる！？モンスターバトルの3Dアニメ【AIアニメ】](https://www.youtube.com/watch?v=MXrrSsgrnPs) (MXrrSsgrnPs) — 2027-01-01 — 要手動
+- [ ] **その他** [武器がガチャで決まる世界 2話](https://www.youtube.com/watch?v=3bnoDo2iErs) (3bnoDo2iErs) — 2026-12-31 — 要手動
+- [ ] **その他** [【Claude Opus 5.6】最新AIが作ったモンスターバトルの3Dアニメがこちら【AIアニメ】](https://www.youtube.com/watch?v=1freVzoF2Qs) (1freVzoF2Qs) — 2026-12-30 — 要手動
+- [ ] **その他** [武器がガチャで決まる世界 1話](https://www.youtube.com/watch?v=T0R0pbcW1aA) (T0R0pbcW1aA) — 2026-12-29 — 要手動
+- [ ] **その他** [【Claude Opus 5.6】最新AIで2日間丸々作業させたゲームがこちら【個人ゲーム開発】](https://www.youtube.com/watch?v=sgHGbb2Cpj8) (sgHGbb2Cpj8) — 2026-12-26 — 要手動
+- [ ] **その他** [最新AI2つに同じ命令で3Dライブを作らせたら、差がヤバすぎたｗｗｗ【Claude Opus 5.6 vs GPT-6.3】](https://www.youtube.com/watch?v=OJKI6ZkTMuw) (OJKI6ZkTMuw) — 2026-12-24 — 要手動
+- [ ] **その他** [YouTubeのバナーを動画にしたら、クセが強すぎたｗｗｗ【AIで動画バナー作成】](https://www.youtube.com/watch?v=9FPF5Qzey8k) (9FPF5Qzey8k) — 2026-12-23 — 要手動
+- [ ] **その他** [【Claude x GPT】東大王でも勝てない最強のしりとりAIが完成したから挑戦者求むｗｗｗ](https://www.youtube.com/watch?v=7raJBZ5Q560) (7raJBZ5Q560) — 2026-12-23 — 要手動
+- [ ] **その他** [AIでカードの絵を動かしたら、カッコよすぎるカードが完成したｗｗｗ【PixAI × Codex】](https://www.youtube.com/watch?v=Zw4ecZB-Pks) (Zw4ecZB-Pks) — 2026-12-21 — 要手動
+- [ ] **その他** [【YouTubeゲームルームで世界取る!! 第2弾】AIに「10秒で終わるミニゲーム集」を作らせたら、シンプルなのに止まらないゲームになったｗｗｗ](https://www.youtube.com/watch?v=w7SHfZ8X-2E) (w7SHfZ8X-2E) — 2026-12-20 — 要手動
+- [ ] **その他** [AIが作ったゴルフゲームにダメ出しして、3時間で全部直させた結果【GPT-6.3 Astra × Codex】](https://www.youtube.com/watch?v=56JJh3aWwDs) (56JJh3aWwDs) — 2026-12-20 — 要手動
+- [ ] **その他** [【YouTubeゲームルームで世界取る!! 第1弾】AIに音ゲーを作らせたら、作者もクリアできない激ムズゲームになったｗｗｗ](https://www.youtube.com/watch?v=Z9q9duGOQYM) (Z9q9duGOQYM) — 2026-12-20 — 要手動
