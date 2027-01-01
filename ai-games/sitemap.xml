@@ -262,6 +262,17 @@
     </image:image>
   </url>
 
+  <url>
+    <loc>https://yamamu-youtube.jp/ai-games/play/mofu-shooter.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://yamamu-youtube.jp/ai-games/assets/ogp-mofu-shooter.png</image:loc>
+      <image:title>モフシューター</image:title>
+    </image:image>
+  </url>
+
   <!-- ことだまショット（有料ゲーム） -->
   <url>
     <loc>https://yamamu-youtube.jp/ai-games/premium/kotodama-shot.html</loc>
